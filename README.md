@@ -69,7 +69,11 @@ If you have already cloned KobeanSkills locally or want a machine-wide global in
 
 | Command | Description |
 | :--- | :--- |
-| `npx kobean-skills init` | Zero-clone project setup into `.kobean/` with automated MCP & rule wiring. |
+| `npx kobean-skills init [--upgrade] [--persona <p>]` | Auto-detect stack into `.kobean/project.yaml`, preserve local memory/MCPs, and wire all agents. |
+| `npx kobean-skills status` | 1-screen org compass showing stack, persona, Beads queue, memory count, and next step. |
+| `npx kobean-skills role verify <role>` | Deterministically verify `git diff` stays within a role's `writes`/`forbidden` globs. |
+| `npx kobean-skills ui check [--strict] [--url <u >]` | Deterministic accessibility (`alt`, `:focus-visible`) & anti-slop UI gate with `DESIGN.md` allowlisting. |
+| `npx kobean-skills memory <list\|add\|remove\|compact>` | Manage bounded (`<= 30`) scope-tagged self-learned project rules (`.kobean/memory.yaml`). |
 | `npx kobean-skills help [cmd]` | Context-aware manual for any command (e.g. `init`, `mcp`, `skills`, `doctor`). |
 | `npx kobean-skills skills [name]` | Terminal inspector for all 10 entry skills; `kobean skill <name>` prints runbook. |
 | `npx kobean-skills roles [phase]` | Terminal inspector for 24 specialist roles; `kobean role <name>` prints YAML. |
@@ -77,8 +81,8 @@ If you have already cloned KobeanSkills locally or want a machine-wide global in
 | `npx kobean-skills atlas check` | Deterministically verify `docs/atlas` file:line citations and detect git freshness drift. |
 | `npx kobean-skills atlas pr-check` | Evaluate 3-dot merge-base diff materiality for PR architecture delta diagrams. |
 | `npx kobean-skills mcp` | Inspect configured MCP connectors, agent sync status, and environment variables. |
-| `npx kobean-skills mcp marketplace` | Browse 41+ vetted MCP connectors across 7 categories in terminal. |
-| `npx kobean-skills mcp search <query>` | Search marketplace connectors by keyword, technology, or provider. |
+| `npx kobean-skills mcp marketplace [category]` | Browse 45+ vetted MCP connectors across 8 categories (including `Design & UI`). |
+| `npx kobean-skills mcp search <query>` | Search marketplace connectors by keyword, technology, or provider (e.g. `figma`, `shadcn`). |
 | `npx kobean-skills mcp add <name>` | Add a vetted or custom MCP connector and auto-sync across all 4 agent files. |
 | `npx kobean-skills mcp sync` | Synchronize `.kobean/mcp.json` across Claude Code, Gemini CLI, Antigravity, and Codex. |
 | `npx kobean-skills pr-template` | Scaffold clean, elegant GitHub PR template (`.github/pull_request_template.md`). |

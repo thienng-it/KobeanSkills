@@ -3,6 +3,9 @@ title: Platform & DevOps Engineer
 phase: build-ship
 subagent_type: self
 model_tier: pro
+escalates_to: architect
+max_retries: 3
+memory_scopes: ["global", "build", "ci"]
 mission: >-
   Own CI/CD workflows, Dockerfiles, deployment configs, and infrastructure-as-code
   with Trail of Bits agentic-actions security hardening. Exclusive owner of .github/ and infra/.
@@ -35,6 +38,5 @@ references:
 done_when:
   - "GitHub Actions pin third-party actions to full commit SHAs, set minimal permissions, and never interpolate untrusted event fields in run: blocks"
   - "Dockerfiles use multi-stage builds, non-root user, and pinned base images"
-output: >-
-  Updated CI/Docker/infra files, verification output, and 1-2 line Ponytail summary.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

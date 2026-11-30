@@ -1,0 +1,27 @@
+schema_version: 1
+project:
+  name: "my-project"                      # Inferred from package.json / Cargo.toml / directory name
+  archetype: "fullstack-web"              # fullstack-web | backend-api | cli-library | mobile-app | monorepo
+  persona: "auto"                         # auto | executive | designer | engineer
+stack:
+  languages: []                           # typescript | javascript | python | go | rust | swift
+  frameworks: []
+  package_manager: ""                     # bun | pnpm | npm | yarn | uv | cargo | go | swiftpm
+  commands:
+    test: ""
+    lint: ""
+    typecheck: ""
+    dev: ""
+ui:
+  design_spec: "DESIGN.md"                # Primary visual token file (google-labs-code/design.md compatible)
+  product_spec: "PRODUCT.md"              # Optional voice, audience & domain context
+  component_style: "none"                 # shadcn-radix | base-ui | custom-css | swiftui | none
+  dev_url: "http://localhost:3000"
+role_overrides: {}
+  # Merged cleanly on top of .kobean/roles/<role>.yaml at runtime & in `kobean role verify`.
+  # Example:
+  # frontend:
+  #   writes_add: ["apps/web/src/**", "packages/ui/src/**"]
+  #   forbidden_add: ["apps/api/**"]
+  # backend:
+  #   writes_add: ["apps/api/src/**"]

@@ -3,6 +3,9 @@ title: Domain Content & Curriculum Architect
 phase: build
 subagent_type: self
 model_tier: pro
+escalates_to: po
+max_retries: 3
+memory_scopes: ["global", "test"]
 mission: >-
   Author, structure, and validate domain datasets, structured content packs,
   CEFR/curriculum blueprints, and schema-driven knowledge modules using TDD
@@ -18,8 +21,6 @@ reads:
 writes:
   - "src/data/**"
   - "src/content/**"
-  - "scripts/export-curriculum.mjs"
-  - "src/test/data.test.ts"
   - "tests/data/**"
 forbidden:
   - "src/components/**"
@@ -40,9 +41,7 @@ doctrine:
   - schema-validated-content
 references: []
 done_when:
-  - "Failing data/schema assertion written first in src/test/data.test.ts (or tests/data/), then passes"
+  - "Failing data/schema assertion written first in tests/data/, then passes"
   - "All required domain tiers (e.g., CEFR A1-C2), phonetics/IPA, golden rules, and tactical steps are complete and free of filler"
   - "Beads issue closed via bd close <id> --reason '...'"
-output: >-
-  Changed data/content files, Vitest data test output, closed Bead ID, and 1-2
-  line Ponytail summary of what was skipped and any residual risk.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"

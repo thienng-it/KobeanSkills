@@ -1,0 +1,15 @@
+schema_version: 1
+max_entries: 30
+compaction_policy: "dedupe-and-promote-to-constitution"
+entries: []
+  # Managed via `kobean memory add | list | remove | compact`.
+  # Allowed scopes: global | ui | api | db | auth | test | build | ci
+  # Example entry:
+  # - id: "MEM-001"
+  #   scope: "ui"
+  #   trigger: "Building modals, drawers, or popovers"
+  #   rule: "Always use native <dialog> or Radix Dialog primitives; never attach manual document keydown Escape listeners."
+  #   source: "kb-debug:esc-focus-trap-bug"
+  #   confidence: "high"
+  #   hits: 1
+  #   created_at: "YYYY-MM-DD"

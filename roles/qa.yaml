@@ -3,6 +3,9 @@ title: Quality Assurance & Verification Engineer
 phase: verify
 subagent_type: self
 model_tier: pro
+escalates_to: po
+max_retries: 3
+memory_scopes: ["global", "ui", "api", "test"]
 mission: >-
   Enforce Superpowers verification-before-completion: run full test suites,
   author/heal Playwright E2E tests against spec.md acceptance criteria, and
@@ -35,7 +38,5 @@ references:
 done_when:
   - "Every Given/When/Then scenario in spec.md has a passing automated test or verified browser evidence"
   - "Fresh test suite command executed in this turn with 0 failures (no cached/assumed green)"
-output: >-
-  QA Gate Verdict (PASS | BLOCK), scenario-to-test coverage matrix, and raw
-  command output proving all suites pass.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

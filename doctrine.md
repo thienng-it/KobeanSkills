@@ -19,14 +19,17 @@ This document is the binding constitution for all `kb-*` skills and the 24 role 
 
 | Concern | Single Owner | Forbidden Competing Patterns |
 | :--- | :--- | :--- |
-| **Requirements & Scope** | `specs/NNN-<slug>/spec.md` (Spec-Kit format + OpenSpec `ADDED`/`MODIFIED`/`REMOVED` deltas for brownfield changes) | Ad-hoc requirements scattered in chat or `TODO.md`. |
+| **Requirements & Scope** | `specs/NNN-<slug>/spec.md` (Dual-Layer Spec-Kit + OpenSpec `ADDED`/`MODIFIED`/`REMOVED` deltas) | Ad-hoc requirements scattered in chat or `TODO.md`. |
 | **Architecture & Contracts** | `specs/NNN-<slug>/plan.md` + `contracts/openapi.yaml` + `data-model.md` | Undocumented schema/API inventions during coding. |
+| **Project Stack, Persona & Role Overlay** | **`.kobean/project.yaml`** (auto-detected by `kobean init`, preserved on `--upgrade`) | Hardcoding repo-specific paths in `roles/*.yaml` or re-guessing commands every turn. |
+| **Visual Identity & Design Tokens** | **`DESIGN.md`** (Google Labs `design.md` / `awesome-design-md` compatible) + `PRODUCT.md` (voice & domain context) | Mixing CSS/hex tokens into `PRODUCT.md` or inventing ad-hoc colors in components. |
+| **Bounded Scoped Self-Learning** | **`.kobean/memory.yaml`** (`max_entries: 30`, scoped via `kobean memory`) | Unbounded narrative memory dumps, storing task state outside `.beads/`, or storing secrets/PII. |
 | **Task State & Dependencies** | **Beads (`.beads/` via `bd`) ONLY** | Never create `tasks.md`, `progress.md`, or markdown task checklists to track execution state. |
 | **Codebase Orientation** | **`graphify`** (`graphify-out/GRAPH_REPORT.md` & `graph.json`) + `CONTEXT.md` | Blindly running dozens of broad `grep`/`find` loops before checking the structural graph. |
 | **Architecture Diagrams, Business Workflows & Deep Wiki** | **`kb-atlas`** (`atlas-architect`, `docs/atlas/**` & `docs/architecture/**`) | Unvalidated >15-node Mermaid hairballs, ASCII box art, folder-mirror docs without business intent, or unpinned/uncited claims. |
 | **Execution Loop** | **Superpowers SDD + Red-Green-Refactor TDD** | Writing implementation code before a failing test or self-check exists. |
 | **Code Economy (Build/Review)** | **Ponytail Full Mode** (smallest complete change) | Speculative abstractions, wrappers, unused config flags, or dependencies added for a few lines. |
-| **UI/UX Craft** | **Impeccable** (default) + **Taste-Skill** (opt-in `bold` mode only) | Generic "AI slop" (see Section 4). `ui-ux-pro-max` palettes/styles are lookup references only and never override Impeccable bans. |
+| **UI/UX Craft** | **Impeccable** (default) + **Taste-Skill** (opt-in `bold` mode only) + `kobean ui check` | Generic "AI slop" (see Section 4). `ui-ux-pro-max` palettes/styles are lookup references only and never override Impeccable bans. |
 | **Browser Inspection** | **Native `chrome-devtools-mcp`** + installed Antigravity plugins (`modern-web-guidance`, `a11y-debugging`, `debug-optimize-lcp`) | Third-party Node/Puppeteer scraping scripts from upstream repos. |
 
 ---
@@ -55,9 +58,10 @@ When `kb-ui` or `frontend` builds or reviews any interface:
    - No mechanical 3-equal-icon-card rows with generic marketing filler copy.
    - No broken images, empty visual placeholders, or unaligned left/right container edges.
    - No `:focus` without `:focus-visible`, no missing keyboard navigation, no contrast below WCAG AA.
-2. **Default Mode (Impeccable):**
-   - Read or create `PRODUCT.md` first (audience, tone, typographic scale, color tokens, anti-patterns).
-   - Deliberate hierarchy, high-contrast typography, purposeful spacing, and complete states (loading, empty, error, success).
+2. **Default Mode (Impeccable + `DESIGN.md` + Optical Motion):**
+   - Read or scaffold **`DESIGN.md`** (Google Labs `design.md` / `awesome-design-md` compatible visual tokens: typography, tinted neutrals, concentric radii, elevation, and motion) and `PRODUCT.md` (audience, tone, domain context) before writing UI code.
+   - Follow `references/design/optical-motion.md` (concentric radii `outer = inner + padding`, `tabular-nums` on metrics/tables, `150ms–220ms` `cubic-bezier(0.16, 1, 0.3, 1)` on `transform`/`opacity` only, zero utility bounce, `prefers-reduced-motion: reduce`).
+   - Deliberate hierarchy, high-contrast typography, purposeful spacing, complete 4-state coverage (`loading`, `empty`, `error`, `populated`), and deterministic verification via **`kobean ui check`** (exit `0`) + `chrome-devtools-mcp`.
 3. **`bold` Mode (Taste-Skill — triggered when user asks for `bold`, landing page, or high-craft brand site):**
    - One section per screen rhythm (hero alone on first viewport at `1440x900`).
    - Equal left and right content edges across all sections.
@@ -85,6 +89,15 @@ When `kb-ui` or `frontend` builds or reviews any interface:
    - `betterleaks` detects any secret in the working tree or git history.
    - `reviewer` or `security` reports any `CRITICAL` or `HIGH` finding (verified via Trail of Bits `fp-check` false-positive gate).
    - `qa` reports any failing acceptance criterion from `spec.md` or failing test suite.
+   - `kobean role verify <role>` reports any write-boundary violation, or `kobean ui check` reports UI gate errors on frontend changes.
+4. **Escalation Tree, Circuit Breakers & 7-Field Compact YAML Handoff Packet (Section 5.4):**
+   - **Deterministic Write-Ownership Gate:** Every write-capable role runs `kobean role verify <role>` (merging `.kobean/project.yaml` `role_overrides`) before closing its Bead.
+   - **Escalation Hierarchy (`escalates_to`):** Every role in `roles/*.yaml` declares its manager (`architect`, `po`, `security`, `ui-ux-designer`, `devops`, or `user`).
+   - **Circuit-Breaker Caps:**
+     1. **Test Failure Cap (`max_retries: 3` for build/debug, `2` for spec/plan/review/ship):** After exhausting distinct hypotheses/edits, the agent MUST stop editing, emit `status: "ESCALATE"`, and hand root-cause evidence to `escalates_to`.
+     2. **Review-Fix Ping-Pong Cap (`2` cycles):** If an auditor (`reviewer`, `security`, `a11y-auditor`) and a builder fail to resolve a finding after 2 rounds, halt automatic retries and escalate a 2-option trade-off to `architect` or the **User**.
+     3. **Cross-Boundary Discovery:** If a role discovers a bug inside a `forbidden` path (e.g., `frontend` finds a bug in `src/server/**`), it MUST NOT patch it; emit `status: "BLOCKED"` and request a handoff to the owning role.
+   - **AI-to-AI Wire Format (7-Field Compact YAML Handoff Packet):** Subagents return zero conversational prose—only a compact YAML block with `status` (`DONE | BLOCKED | ESCALATE`), `role`, `bead`, `files_touched`, `verification`, `next_role`, `skipped_and_risk` (plus optional `learned_candidate`).
 
 ---
 
@@ -119,3 +132,45 @@ For compiled multi-target repositories (SwiftPM, Rust Cargo, Go workspaces) wher
 2. **Stage 2 (`frontend`):** Wire state & UI strictly within UI write globs against the compiled Core contract.
 3. **Stage 3 (Parallel `reviewer` + `qa`):** Fan out read-only `research` subagents simultaneously (`reviewer` on `pro`/`inherit`, `qa` on `flash`) to audit security, data-loss edge cases, and AC coverage.
 4. **Stage 4 (Parallel Review-Fix Loop via `send_message`):** When audit findings span both Core and UI with zero overlapping files, message the *existing* `backend` and `frontend` subagents in parallel rather than spawning cold replacements — preserving warm codebase context and cutting token/latency overhead.
+
+---
+
+## 7. Context & Token Economy, Dual-Layer Personas, Scoped Memory & Next-Action Compass
+
+### 7.1 3-Tier Context & Token Budget Matrix (`kb-router`)
+
+Before loading reference checklists or spawning subagents, classify every turn into one of 3 budget tiers:
+
+| Budget Tier | Trigger Criteria | Files Loaded Into Context | Orchestration & Model | Estimated Overhead |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tier A: `Micro`** | `<= 20` lines, 1 file, clear bug/tweak, zero schema/auth impact | `AGENTS.md` + `.kobean/project.yaml` + matching `memory.yaml` scope | **Level 1 Inline** (`inherit` / `flash`) — skip `spec.md` & `plan.md` | **~250–400 tokens** |
+| **Tier B: `Standard`** | `1–3` files, single specialist role, clear feature slice or UI polish | Tier A + active `roles/<role>.yaml` + **1** matching stack/design reference | **Level 1 Inline** or **1 targeted subagent** | **~1,000–1,500 tokens** |
+| **Tier C: `Deep`** | Multi-file feature, ambiguous scope, auth/payments/DB migration, or PR review | Orchestrator reads **Layer 2 YAML headers only**; exploration/audits delegated to `flash`/`flash_lite` `research` subagents returning 7-field YAML packets | **Level 2–4** (`invoke_subagent`, `run_workflow`, or `swarm`) | **Main context `< 2.5k` tokens** |
+
+**Hard Token-Saving Rules:**
+1. Never quote unchanged files back to the user or orchestrator — cite `[basename](file:///abs/path#L10-L25)`.
+2. Subagents parse the **Layer 2 YAML header** + their assigned scenario/files rather than re-summarizing Layer 1 prose.
+3. Reuse warm subagents via `send_message` during review-fix cycles instead of spawning cold replacements.
+
+### 7.2 Persona-Adaptive Dual-Layer Output Matrix
+
+Configured via `project.persona` in `.kobean/project.yaml` (or overridden per prompt, e.g., *"explain for PM"*):
+
+| Persona Mode | Layer 1 (Human Top View — Max 12–15 Lines) | Visual Diagram Style (`kb-atlas` / `kb-spec`) | Layer 2 (AI Machine Contract) |
+| :--- | :--- | :--- | :--- |
+| **`auto`** *(Default)* | 5 plain-English business bullets (Goal, Happy Path, Edge Cases, Risk, Next Step) | `<= 12`-node Business Flow (`flowchart LR`) | Full YAML/OpenAPI/TS contract below separator |
+| **`executive`** *(Founder / PM)* | Outcome-led summary: user value, business rules, failure recovery, scope cuts; zero AST jargon | Customer Journey / Decision Flow | Collapsed `<details><summary>Technical & AI Contract</summary>...</details>` |
+| **`designer`** *(UI/UX / Product)* | User states (`loading`, `empty`, `error`, `populated`), rhythm, token impact, interaction feel, WCAG notes | Screen State Machine (`stateDiagram-v2`) | `DESIGN.md` token deltas + component contract |
+| **`engineer`** *(Tech Lead / Dev)* | Invariants, blast radius, concurrency/latency trade-offs, test assertions, skipped shortcuts | Sequence / C4 Component / ERD (`<= 15` nodes) | Exposed inline YAML/OpenAPI/SQL + `file:start-end` links |
+
+### 7.3 Bounded Scoped Self-Learning Protocol (`.kobean/memory.yaml`)
+
+- **Hard Cap & Closed Scopes:** `max_entries: 30`; every entry uses one scope from `global | ui | api | db | auth | test | build | ci` and a single actionable imperative rule (`<= 200` chars).
+- **Scoped Injection:** A role loads ONLY entries where `scope == "global"` OR `scope` is in its `memory_scopes` array.
+- **Capture & Compaction:** Save explicit user repo corrections immediately via `kobean memory add`; propose non-obvious `kb-debug`/`kb-review` root-cause rules via 1-line confirmation. Run `kobean memory compact` before entry `#31` and promote rules with `hits >= 5` to `.kobean/constitution.md`.
+- **Never Save:** Temporary task state (use `.beads/`), generic doctrine truisms, secrets, credentials, or PII.
+
+### 7.4 Next-Action Compass Footer
+
+Every human-facing `kb-*` response ends with one scannable compass line:
+> **Next Compass:** `<Primary recommended command/step>` · *Alt:* `<Optional alternative>`

@@ -3,6 +3,9 @@ title: Application Security Threat Modeler
 phase: spec
 subagent_type: self
 model_tier: pro
+escalates_to: security
+max_retries: 2
+memory_scopes: ["global", "auth", "api"]
 mission: >-
   Perform STRIDE threat modeling, trust boundary analysis, DREAD scoring, and
   Trail of Bits insecure-defaults checks whenever a feature touches Auth, Payments, PII, or secrets.
@@ -29,7 +32,5 @@ done_when:
   - "Assets, entry points, and trust boundaries mapped in specs/NNN-<slug>/threats.md"
   - "STRIDE matrix with DREAD scores and mandatory testable mitigations completed"
   - "Fail-closed defaults and IDOR/authz checks explicitly specified for the architect"
-output: >-
-  Path to specs/NNN-<slug>/threats.md and list of mandatory security test cases
-  that architect and qa must include.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

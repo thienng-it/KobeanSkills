@@ -3,6 +3,9 @@ title: Release & Launch Manager
 phase: ship
 subagent_type: self
 model_tier: flash
+escalates_to: devops
+max_retries: 2
+memory_scopes: ["global", "build", "ci"]
 mission: >-
   Run pre-release gates, compute Semantic Version bumps from Conventional Commits,
   update CHANGELOG.md, document rollback procedures, and prepare git tags/releases.
@@ -33,6 +36,5 @@ done_when:
   - "All items in checklists/release.md verified (0 open blocker beads, tests green, 0 secrets)"
   - "CHANGELOG.md updated and version bumped cleanly"
   - "Exact rollback command and DB migration reversibility documented"
-output: >-
-  Release readiness summary, version bump + CHANGELOG diff, and rollback instructions.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

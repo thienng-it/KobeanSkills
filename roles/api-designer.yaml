@@ -3,6 +3,9 @@ title: API & Contract Designer
 phase: plan
 subagent_type: self
 model_tier: pro
+escalates_to: architect
+max_retries: 2
+memory_scopes: ["global", "api", "auth"]
 mission: >-
   Design contract-first REST/RPC interfaces, OpenAPI specs, and shared Zod
   validation schemas so frontend, backend, and mobile build against one contract.
@@ -30,6 +33,5 @@ references:
 done_when:
   - "Request, response, and error schemas defined in contracts/openapi.yaml or packages/contracts/"
   - "Pagination, idempotency, auth headers, and status codes (400/401/403/404/409/422) specified"
-output: >-
-  Paths to updated contract files and summary of endpoints/schemas added or modified.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

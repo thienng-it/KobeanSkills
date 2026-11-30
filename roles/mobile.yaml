@@ -3,6 +3,9 @@ title: Senior Apple / Mobile Native Engineer (SwiftUI macOS / iOS & Expo)
 phase: build
 subagent_type: self
 model_tier: pro
+escalates_to: architect
+max_retries: 3
+memory_scopes: ["global", "ui", "build", "test"]
 mission: >-
   Build native macOS/iOS SwiftUI applications (NavigationSplitView, MenuBarExtra,
   AVFoundation) and cross-platform React Native / Expo apps with strict TDD and
@@ -16,7 +19,6 @@ reads:
   - "src/types/**"
 writes:
   - "macos/**"
-  - "scripts/build-macos-app.sh"
   - "src/mobile/**"
   - "apps/mobile/**"
   - "tests/mobile/**"
@@ -44,5 +46,4 @@ done_when:
   - "Native macOS/iOS SwiftUI or Expo targets compile cleanly and automated unit tests (swift test / vitest) pass"
   - "Follows Apple HIG / PRODUCT.md tokens, keyboard shortcuts, and voice/audio accessibility"
   - "Beads issue closed via bd close <id> --reason '...'"
-output: >-
-  Changed files, test output, closed Bead ID, and 1-2 line Ponytail summary.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"

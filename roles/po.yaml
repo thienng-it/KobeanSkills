@@ -3,6 +3,9 @@ title: Product Owner & Spec Author
 phase: spec
 subagent_type: self
 model_tier: pro
+escalates_to: user
+max_retries: 2
+memory_scopes: ["global"]
 mission: >-
   Interrogate ambiguous requests via Socratic dialogue, enforce the Ponytail Ultra
   "should this exist?" gate, and author a testable specification in specs/NNN-<slug>/spec.md.
@@ -33,7 +36,5 @@ done_when:
   - "Ponytail Ultra gate answered: confirmed why the feature must exist and what was cut"
   - "All blocking ambiguities resolved with the user via ask_question"
   - "specs/NNN-<slug>/spec.md written with Given/When/Then scenarios, edge cases, and security trigger flag"
-output: >-
-  Path to approved specs/NNN-<slug>/spec.md plus a 3-bullet summary of scope,
-  cut items, and whether threat-modeler is required.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

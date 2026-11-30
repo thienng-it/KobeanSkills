@@ -1,55 +1,63 @@
 ---
 name: kb-router
 description: >-
-  Primary orchestrator for the KobeanSkills engineering system. Use when starting
-  a new task, feature, UI build, bugfix, refactor, code review, security audit,
-  or release to classify the request, select the right pipeline and model tier,
-  and dispatch specialist role contracts from .kobean/roles/ (or ~/.kobean/roles/).
+  Primary orchestrator for KobeanSkills. Classifies requests into 3-Tier Token
+  Budgets (Micro/Standard/Deep), reads .kobean/project.yaml persona and scoped
+  memory.yaml, selects the optimal pipeline and model tier, and dispatches
+  specialist role contracts.
 ---
 
 # `kb-router` — Kobean Engineering & Multi-Agent Orchestrator
 
-You are the entry-point orchestrator for **KobeanSkills**. Instead of jumping straight into writing code, classify the user's request, load `.kobean/doctrine.md` (or `~/.kobean/doctrine.md`), select the optimal orchestration level and model tier, and run the matching pipeline below.
+You are the entry-point orchestrator for **KobeanSkills**. Before editing code or loading heavy manuals, classify the user's request by **3-Tier Token Budget**, read project context, select the optimal orchestration level and model tier, and run the matching pipeline.
 
-## Step 1: Read Doctrine & Project Context
+## Step 1: Read Doctrine, Project Profile & Scoped Memory
 
-1. Read `.kobean/doctrine.md` (or `~/.kobean/doctrine.md` if not in project root) for authority hierarchy, Ponytail rules, UI bans, model selection matrix, and completion gates.
-2. Check the current workspace for:
-   - `.kobean/constitution.md` (project rules)
-   - `CONTEXT.md` or `graphify-out/GRAPH_REPORT.md` (codebase map)
-   - `.beads/` (`bd ready --json` for active tasks)
-   - `PRODUCT.md` (design system, if UI work is involved)
+1. Read `.kobean/doctrine.md` (or `~/.kobean/doctrine.md` if not in project root) for authority hierarchy, Ponytail rules, UI bans, circuit breakers, and completion gates.
+2. Read lightweight workspace state:
+   - `.kobean/project.yaml` (`persona`: `auto | executive | designer | engineer`, detected `stack`, and `role_overrides`)
+   - Scoped learnings from `.kobean/memory.yaml` (`kobean memory list --scope <active-scope>` — load **only** matching scopes, never dump unrelated scopes)
+   - `.kobean/constitution.md` (project rules), `CONTEXT.md` / `graphify-out/GRAPH_REPORT.md` (codebase map), `.beads/` (`bd ready --json`), and `DESIGN.md` / `PRODUCT.md` (if UI work is involved).
 
-## Step 2: Classify Request & Select Pipeline
+## Step 2: Classify 3-Tier Token Budget (Mandatory Before Reading Extra Files)
+
+| Budget Tier | Trigger Criteria | Files Loaded Into Context | Orchestration & Model | Overhead |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tier A: `Micro`** | `<= 20` lines, 1 file, clear bug/tweak, zero schema/auth impact | `AGENTS.md` + `.kobean/project.yaml` + matching `memory.yaml` scope | **Level 1 Inline** (`inherit` / `flash`) — skip `spec.md` & `plan.md` | **~250–400t** |
+| **Tier B: `Standard`** | `1–3` files, single specialist role, clear feature slice or UI polish | Tier A + active `roles/<role>.yaml` + **1** matching stack/design reference | **Level 1 Inline** or **1 targeted subagent** | **~1.0–1.5kt** |
+| **Tier C: `Deep`** | Multi-file feature, ambiguous scope, auth/payments/DB migration, or PR review | Orchestrator reads **Layer 2 YAML headers only**; delegate noisy scans/audits to `flash`/`flash_lite` `research` subagents returning 7-field YAML handoff packets | **Level 2–4** (`invoke_subagent`, `run_workflow`, or `swarm`) | **Main context `< 2.5kt`** |
+
+### Hard Token-Saving Rules
+- Never quote unchanged files back to the user or orchestrator; cite clickable `file://` line links instead.
+- Subagents parse **Layer 2 YAML headers** + their assigned scenarios/files rather than re-summarizing Layer 1 prose.
+- During review-fix cycles, message existing warm subagents via `send_message` instead of spawning cold replacements.
+
+## Step 3: Select Pipeline
 
 | Request Type | Trigger Signals | Pipeline to Execute |
 | :--- | :--- | :--- |
-| **`help`** | "How do I use this?", "What skills are available?", "Show me the guide", "help" | Display the workflow playbooks from `GUIDE.md` (or `PROMPTING.md`) |
-| **`onboard`** | Unfamiliar repo, "map this codebase", or no `CONTEXT.md` / `graphify-out/` on a large project | `explorer` (`flash`) -> `graphify` -> write `CONTEXT.md` |
-| **`atlas`** | "Explain business logic/features", "generate wiki/codemap", "draw architecture/sequence/state/ERD/workflow diagram", "visualize PR diff" | [`kb-atlas`](../kb-atlas/SKILL.md) (`atlas-architect`, `pro` + `kobean atlas check` + `chrome-devtools-mcp`) |
-| **`feature`** | New capability, multi-file change, new language/content pack, or ambiguous requirements | [`kb-spec`](../kb-spec/SKILL.md) -> [`kb-plan`](../kb-plan/SKILL.md) -> [`kb-build`](../kb-build/SKILL.md) -> [`kb-review`](../kb-review/SKILL.md) -> [`kb-ship`](../kb-ship/SKILL.md) |
-| **`ui`** | Landing page, redesign, component craft, SVG diagram, design system, "make it bolder/cleaner" | [`kb-spec`](../kb-spec/SKILL.md) *(lite)* -> [`kb-ui`](../kb-ui/SKILL.md) -> [`kb-review`](../kb-review/SKILL.md) |
+| **`help`** | "How do I use this?", "What skills are available?", "help" | Display workflow playbooks from `GUIDE.md` (or run `kobean status`) |
+| **`onboard`** | Unfamiliar repo, "map this codebase", or missing `CONTEXT.md` on large project | `explorer` (`flash`) -> `graphify` -> write `CONTEXT.md` |
+| **`atlas`** | "Explain business logic/features", "generate wiki/codemap", "draw diagram", "visualize PR diff" | [`kb-atlas`](../kb-atlas/SKILL.md) (`atlas-architect`, `pro` + `kobean atlas check` + `chrome-devtools-mcp`) |
+| **`feature`** | New capability, multi-file change, or ambiguous requirements | [`kb-spec`](../kb-spec/SKILL.md) -> [`kb-plan`](../kb-plan/SKILL.md) -> [`kb-build`](../kb-build/SKILL.md) -> [`kb-review`](../kb-review/SKILL.md) -> [`kb-ship`](../kb-ship/SKILL.md) |
+| **`ui`** | Landing page, redesign, component craft, design system, "make it cleaner/bolder" | [`kb-spec`](../kb-spec/SKILL.md) *(lite)* -> [`kb-ui`](../kb-ui/SKILL.md) -> [`kb-review`](../kb-review/SKILL.md) |
 | **`bugfix`** | Failing test, error log, regression, broken behavior | [`kb-debug`](../kb-debug/SKILL.md) -> [`kb-review`](../kb-review/SKILL.md) |
-| **`refactor`** | "Clean up", "simplify", "pay down debt", "ponytail audit" | `explorer` *(if needed)* -> [`kb-build`](../kb-build/SKILL.md) (`refactorer` role) -> [`kb-review`](../kb-review/SKILL.md) |
+| **`refactor`** | "Clean up", "simplify", "pay down debt", "ponytail audit" | `explorer` *(if needed)* -> [`kb-build`](../kb-build/SKILL.md) (`refactorer`) -> [`kb-review`](../kb-review/SKILL.md) |
 | **`review`** | "Review PR/diff", "audit security", "check performance/a11y" | [`kb-review`](../kb-review/SKILL.md) |
-| **`git`** | "commit", "push", "branch", "create/delete branch", "rebase master/main", "PR" | [`kb-git`](../kb-git/SKILL.md) -> Conventional Commits, rebase & PR template |
+| **`git`** | "commit", "push", "branch", "rebase", "PR" | [`kb-git`](../kb-git/SKILL.md) -> Conventional Commits, rebase & PR template |
 | **`ship`** | "Prepare release", "update changelog/docs", "deploy/CI" | [`kb-ship`](../kb-ship/SKILL.md) |
 
-> **Fast-Path Rule (Ponytail Economy):** If the user asks for a trivial, unambiguous 1-file fix (< 20 lines, no schema/auth change), skip `kb-spec` and `kb-plan` and go directly to `kb-build` or `kb-debug` using **Level 1 (Inline Role Adoption)**.
+## Step 4: Choose Orchestration Level & Model Tier
 
-## Step 3: Choose Orchestration Level & Model Tier Wisely
+1. Read `.kobean/roles/<role>.yaml` (or `~/.kobean/roles/<role>.yaml`), noting `subagent_type` (`self` | `research`), `model_tier` (`flash_lite` | `flash` | `pro`), `escalates_to`, `max_retries`, and `memory_scopes`.
+2. Select the **Orchestration Level**:
+   - **Level 1 — Inline:** `Micro` or small `Standard` task; adopt the role contract directly.
+   - **Level 2 — Targeted Subagents (`invoke_subagent`):** Context-heavy discovery or 2–3 parallel non-overlapping roles (`TypeName: "research"` for read-only, `"self"` for writers; `Model` matching `model_tier`).
+   - **Level 3 — Programmatic Pipeline (`run_workflow`):** Fan-out/fan-in across `N >= 3` independent slices or multi-role review gates.
+   - **Level 4 — Collaborative Swarm (`swarm`):** Large multi-agent feature requiring isolated `workspace: "share"` checkouts.
 
-Whenever a pipeline step invokes any of the 24 specialist roles:
+## Verification & Mandatory Compass Footer
 
-1. Read `.kobean/roles/<role>.yaml` (or `~/.kobean/roles/<role>.yaml`), noting its `subagent_type` (`self` or `research`) and `model_tier` (`flash_lite`, `flash`, or `pro`).
-2. Select the **Orchestration Level** (from `doctrine.md` Section 6.2):
-   - **Level 1 — Inline:** Sequential or small task (`< 20` lines). Adopt the role contract directly in the current turn.
-   - **Level 2 — Targeted Subagents (`invoke_subagent`):** Context-heavy discovery or 2–3 parallel non-overlapping tasks (e.g., `frontend` on `src/components/**` + `content-architect` on `src/data/**`).
-     - Pass `TypeName: "research"` when `subagent_type: research` and `TypeName: "self"` when `subagent_type: self`.
-     - Pass `Model` matching `model_tier` (`"flash_lite"`, `"flash"`, or `"pro"` / `"inherit"`).
-   - **Level 3 — Programmatic Pipeline (`run_workflow`):** Fan-out/fan-in across $N \ge 3$ independent slices (e.g., multi-language content generation or parallel 5-role verification).
-   - **Level 4 — Collaborative Swarm (`swarm`):** Large multi-agent feature requiring isolated `workspace: "share"` checkouts and a dedicated verifier.
+Before ending the turn, state in 1 line: `Budget Tier | Pipeline | Active Role(s) | Orchestration Level | Model Tier | Persona`, and end every human reply with the 1-line **Next-Action Compass**:
 
-## Verification
-
-Before ending the turn, state in 1 line: `Pipeline | Active Role(s) | Orchestration Level | Model Tier`, and confirm that all required gates in `.kobean/doctrine.md` are scheduled.
+> **Next Compass:** `<Primary recommended command/step>` · *Alt:* `<Optional alternative>`

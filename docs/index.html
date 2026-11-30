@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,24 +9,24 @@
       try {
         var stored = localStorage.getItem('kobean-theme');
         var meta = document.querySelector('meta[name="color-scheme"]');
-        var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         var theme = (stored === 'light' || stored === 'dark') ? stored : sys;
         if (meta) meta.content = theme;
         document.documentElement.setAttribute('data-theme', theme);
       } catch (_) {}
     })();
   </script>
-  <title>KobeanSkills v0.3 — Multi-Agent AI Organization &amp; Minimalist UI/UX System</title>
+  <title>KobeanSkills v0.3 — Autonomous AI Engineering Organization</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23D97706%22/><text y=%2268%22 x=%2250%22 text-anchor=%22middle%22 font-family=%22system-ui,-apple-system,sans-serif%22 font-size=%2256%22 font-weight=%22800%22 fill=%22%23FFFFFF%22>K</text></svg>">
   <style>
     /* ============================================================
-       DESIGN.md Tokens & Optical Geometry (KobeanSkills v0.3.0)
+       DESIGN.md — Minimalist Precision + Restrained GPU Motion
        ============================================================ */
     :root {
       color-scheme: light dark;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
       --rail: 1080px;
       --r-outer: 14px;
       --r-inner: 8px;
@@ -36,51 +36,53 @@
     :root[data-theme="light"] {
       --bg: #FAF9F6;
       --surface: #FFFFFF;
-      --surface-subtle: #F3F1EC;
-      --surface-hover: #ECE9E2;
-      --header-bg: rgba(250, 249, 246, 0.86);
+      --surface-2: #F3F1EC;
+      --header-bg: rgba(250, 249, 246, 0.84);
+      --dot: rgba(17, 19, 21, 0.08);
       --border: rgba(17, 19, 21, 0.09);
-      --border-strong: rgba(17, 19, 21, 0.16);
+      --border-strong: rgba(17, 19, 21, 0.18);
       --ink: #111315;
-      --ink-secondary: #4B525C;
-      --ink-muted: #6B7280;
+      --ink-2: #4B525C;
+      --ink-3: #6B7280;
       --accent: #B45309;
-      --accent-soft: rgba(180, 83, 9, 0.09);
-      --accent-border: rgba(180, 83, 9, 0.24);
+      --accent-soft: rgba(180, 83, 9, 0.10);
       --ok: #059669;
-      --ok-soft: rgba(5, 150, 105, 0.09);
+      --ok-soft: rgba(5, 150, 105, 0.10);
       --info: #0284C7;
-      --info-soft: rgba(2, 132, 199, 0.09);
-      --code-bg: #14171D;
+      --info-soft: rgba(2, 132, 199, 0.10);
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --code-bg: #11141A;
       --code-ink: #F3F4F6;
-      --code-muted: #9CA3AF;
+      --code-dim: #8A93A2;
       --shadow-sm: 0 1px 2px rgba(17, 19, 21, 0.04);
-      --shadow-header: 0 1px 0 rgba(17, 19, 21, 0.07);
+      --shadow-float: 0 20px 50px rgba(17, 19, 21, 0.16);
     }
 
     :root[data-theme="dark"] {
       --bg: #0B0D10;
       --surface: #11141A;
-      --surface-subtle: #161B23;
-      --surface-hover: #1D232E;
+      --surface-2: #161B23;
       --header-bg: rgba(11, 13, 16, 0.84);
+      --dot: rgba(255, 255, 255, 0.07);
       --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --ink: #F3F4F6;
-      --ink-secondary: #A1A8B3;
-      --ink-muted: #757D8A;
+      --ink-2: #A1A8B3;
+      --ink-3: #757D8A;
       --accent: #F59E0B;
-      --accent-soft: rgba(245, 158, 11, 0.12);
-      --accent-border: rgba(245, 158, 11, 0.28);
+      --accent-soft: rgba(245, 158, 11, 0.13);
       --ok: #10B981;
-      --ok-soft: rgba(16, 185, 129, 0.12);
+      --ok-soft: rgba(16, 185, 129, 0.13);
       --info: #38BDF8;
-      --info-soft: rgba(56, 189, 248, 0.12);
-      --code-bg: #080A0D;
+      --info-soft: rgba(56, 189, 248, 0.13);
+      --danger: #F43F5E;
+      --danger-soft: rgba(244, 63, 94, 0.13);
+      --code-bg: #07090C;
       --code-ink: #F3F4F6;
-      --code-muted: #8B93A1;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
-      --shadow-header: 0 1px 0 rgba(255, 255, 255, 0.07);
+      --code-dim: #7F8897;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -90,490 +92,383 @@
       font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
 
     .sr-only:where(:not(:focus-within, :active)) {
-      position: absolute !important;
-      width: 1px !important; height: 1px !important;
-      overflow: hidden !important; clip-path: inset(50%) !important;
-      white-space: nowrap !important; border: 0 !important;
+      position: absolute !important; width: 1px !important; height: 1px !important;
+      overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important;
     }
-
     .skip-link {
-      position: absolute;
-      width: 1px; height: 1px;
-      overflow: hidden; clip-path: inset(50%);
-      white-space: nowrap; border: 0;
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
     }
-
     .skip-link:focus {
-      position: fixed; top: 12px; left: 12px; z-index: 200;
+      position: fixed; top: 12px; left: 12px; z-index: 300;
       width: auto; height: auto; overflow: visible; clip-path: none;
-      padding: 8px 16px; border-radius: var(--r-inner);
+      padding: 8px 14px; border-radius: var(--r-inner);
       background: var(--surface); color: var(--ink);
       border: 2px solid var(--accent); font-weight: 600; text-decoration: none;
     }
-
     :is(a, button, input, summary, [tabindex="0"]):focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline: 2px solid var(--accent); outline-offset: 2px;
     }
 
-    .rail {
-      width: 100%;
-      max-width: var(--rail);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .rail { width: 100%; max-width: var(--rail); margin: 0 auto; padding: 0 24px; }
 
-    /* Sticky Minimal Top Header */
+    /* Top Sticky Glass Header */
     header.topbar {
-      position: sticky; top: 0; z-index: 100;
-      height: 60px;
+      position: sticky; top: 0; z-index: 100; height: 60px;
       background: var(--header-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: var(--shadow-header);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
       display: flex; align-items: center;
     }
-    .topbar-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      text-decoration: none; color: var(--ink); font-weight: 650; letter-spacing: -0.02em;
-    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 680; letter-spacing: -0.02em; }
     .brand-mark {
-      width: 28px; height: 28px; border-radius: 7px;
-      background: var(--accent); color: #FFFFFF;
-      display: grid; place-items: center; font-weight: 800; font-size: 14px;
-      font-family: var(--sans);
+      width: 26px; height: 26px; border-radius: 7px; background: var(--accent); color: #FFFFFF;
+      display: grid; place-items: center; font-weight: 800; font-size: 13.5px;
     }
-    .brand-ver {
+    .ver-pill {
       font-family: var(--mono); font-size: 11px; font-weight: 600;
       padding: 2px 7px; border-radius: var(--r-pill);
-      background: var(--accent-soft); color: var(--accent);
-      font-variant-numeric: tabular-nums;
+      background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums;
     }
-    nav.zoom-nav {
-      display: flex; align-items: center; gap: 4px;
-    }
+    nav.zoom-nav { display: flex; align-items: center; gap: 2px; }
     nav.zoom-nav a {
-      text-decoration: none; color: var(--ink-secondary);
-      font-size: 13.5px; font-weight: 500;
-      padding: 6px 12px; border-radius: var(--r-inner);
-      transition: color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+      text-decoration: none; color: var(--ink-2); font-size: 13px; font-weight: 500;
+      padding: 6px 11px; border-radius: var(--r-inner);
+      transition: color 130ms var(--ease), background-color 130ms var(--ease);
     }
-    nav.zoom-nav a.active,
-    nav.zoom-nav a:hover { color: var(--ink); background: var(--surface-subtle); }
+    nav.zoom-nav a:hover, nav.zoom-nav a.active { color: var(--ink); background: var(--surface-2); }
     nav.zoom-nav a.active { font-weight: 600; }
 
     .top-actions { display: flex; align-items: center; gap: 8px; }
+    .cmdk-trigger {
+      display: inline-flex; align-items: center; gap: 10px;
+      height: 34px; padding: 0 10px; border-radius: var(--r-inner);
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink-3);
+      font-size: 12.5px; cursor: pointer;
+      transition: border-color 130ms var(--ease), color 130ms var(--ease), transform 110ms var(--ease);
+    }
+    .cmdk-trigger:hover { border-color: var(--border-strong); color: var(--ink); }
+    .cmdk-trigger:active { transform: scale(0.98); }
+    kbd {
+      font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: 4px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-2);
+    }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: var(--r-inner);
-      border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary);
+      width: 34px; height: 34px; border-radius: var(--r-inner);
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
       display: grid; place-items: center; cursor: pointer; text-decoration: none;
-      transition: transform 120ms var(--ease-out), color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+      transition: transform 110ms var(--ease), color 130ms var(--ease), border-color 130ms var(--ease);
     }
     .icon-btn:hover { color: var(--ink); border-color: var(--border-strong); }
     .icon-btn:active { transform: scale(0.97); }
-    .icon-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .icon-btn svg { width: 15px; height: 15px; fill: currentColor; }
 
-    /* Sections & Typography */
-    section.band {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--border);
-      scroll-margin-top: 64px;
-    }
+    /* Sections & Concise Typography */
+    section.band { padding: 64px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 62px; }
     section.band:last-of-type { border-bottom: none; }
 
-    .zoom-tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--accent); margin-bottom: 12px;
+    .kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent);
+      margin-bottom: 10px;
     }
-    .zoom-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-    }
+    .kicker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     h1 {
-      font-size: clamp(32px, 4.4vw, 48px);
-      line-height: 1.12; letter-spacing: -0.032em; font-weight: 700;
-      text-wrap: balance; max-width: 22ch;
+      font-size: clamp(32px, 4.4vw, 48px); line-height: 1.09; letter-spacing: -0.035em;
+      font-weight: 720; text-wrap: balance; max-width: 19ch;
     }
     h2 {
-      font-size: clamp(22px, 2.6vw, 28px);
-      line-height: 1.22; letter-spacing: -0.025em; font-weight: 680;
-      text-wrap: balance; margin-bottom: 10px;
+      font-size: clamp(22px, 2.5vw, 28px); line-height: 1.2; letter-spacing: -0.025em;
+      font-weight: 680; text-wrap: balance; margin-bottom: 6px;
     }
-    h3 {
-      font-size: 16px; line-height: 1.35; letter-spacing: -0.01em; font-weight: 650;
-    }
-    p.lead {
-      font-size: 16.5px; line-height: 1.6; color: var(--ink-secondary);
-      max-width: 62ch; text-wrap: pretty; margin-top: 16px;
-    }
-    p.section-lead {
-      font-size: 15px; color: var(--ink-secondary);
-      max-width: 66ch; text-wrap: pretty; margin-bottom: 28px;
-    }
-    code {
-      font-family: var(--mono); font-size: 0.88em;
-      padding: 2px 5px; border-radius: 5px;
-      background: var(--surface-subtle); color: var(--ink);
-    }
+    h3 { font-size: 15px; line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; }
+    .sub { font-size: 15.5px; color: var(--ink-2); max-width: 56ch; text-wrap: pretty; margin-top: 10px; }
+    .sec-sub { font-size: 14.5px; color: var(--ink-2); max-width: 56ch; margin-bottom: 24px; }
+    code { font-family: var(--mono); font-size: 0.87em; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); }
 
-    /* Hero Entrance (optical-motion.md: 280ms GPU-only) */
-    [data-enter] {
-      animation: fadeUp 300ms var(--ease-out) both;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    [data-enter] { animation: fadeUp 300ms var(--ease) both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Hero Install Bar (Concentric Radii: 14px outer, 8px inner, 6px inset) */
+    /* Hero Row + Concentric Install Shell */
+    .hero-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
     .install-shell {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-outer);
+      padding: 6px; width: 100%; max-width: 470px; box-shadow: var(--shadow-sm);
+    }
+    .tab-row { display: flex; gap: 4px; padding: 2px 2px 6px; }
+    .mini-tab {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+      padding: 4px 9px; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: var(--ink-3); cursor: pointer;
+      transition: color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+    .mini-tab:hover { color: var(--ink); }
+    .mini-tab[aria-selected="true"] { background: var(--surface-2); color: var(--ink); border-color: var(--border); font-weight: 600; }
+    .cmd-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--code-bg); color: var(--code-ink); border-radius: var(--r-inner); padding: 10px 12px;
+    }
+    .cmd-bar pre { font-family: var(--mono); font-size: 12.5px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .cmd-bar pre::-webkit-scrollbar { display: none; }
+    .copy-btn {
+      flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.08); color: #FFFFFF;
+      cursor: pointer; transition: background-color 120ms var(--ease), transform 110ms var(--ease);
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .copy-btn:active { transform: scale(0.97); }
+
+    /* ============================================================
+       STAGE 1: INTERACTIVE ANIMATED SVG PIPELINE + LIVE TERMINAL
+       ============================================================ */
+    .stage-shell {
       margin-top: 28px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--r-outer);
-      padding: 6px;
-      max-width: 680px;
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
     }
-    .install-tabs {
-      display: flex; align-items: center; gap: 4px;
-      padding: 2px 4px 6px;
+    .stage-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-2);
     }
-    .pill-tab {
-      font-family: var(--mono); font-size: 12px; font-weight: 500;
-      padding: 5px 10px; border-radius: 6px;
-      border: 1px solid transparent; background: transparent; color: var(--ink-muted);
-      cursor: pointer;
-      transition: color 140ms var(--ease-out), background-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+    .scenario-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .scen-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: var(--r-inner);
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+      font-size: 12.5px; font-weight: 550; cursor: pointer;
+      transition: transform 110ms var(--ease), border-color 130ms var(--ease), color 130ms var(--ease), background-color 130ms var(--ease);
     }
-    .pill-tab:hover { color: var(--ink); }
-    .pill-tab[aria-selected="true"] {
-      background: var(--surface-subtle); color: var(--ink); border-color: var(--border); font-weight: 600;
-    }
-    .pill-tab:active { transform: scale(0.98); }
+    .scen-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+    .scen-btn[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+    .scen-btn:active { transform: scale(0.98); }
+    .scen-tier { font-family: var(--mono); font-size: 10.5px; opacity: 0.78; }
 
-    .install-cmd-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: var(--code-bg); color: var(--code-ink);
-      border-radius: var(--r-inner);
-      padding: 12px 14px;
+    .stage-body {
+      display: grid; grid-template-columns: 1.35fr 1fr;
     }
-    .install-cmd-row pre {
-      font-family: var(--mono); font-size: 13px; overflow-x: auto; white-space: nowrap;
-      scrollbar-width: none;
-    }
-    .install-cmd-row pre::-webkit-scrollbar { display: none; }
-    .copy-chip {
-      flex-shrink: 0;
-      font-family: var(--sans); font-size: 12.5px; font-weight: 600;
-      padding: 6px 12px; border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.08); color: #FFFFFF;
-      cursor: pointer;
-      transition: background-color 130ms var(--ease-out), transform 120ms var(--ease-out);
-    }
-    .copy-chip:hover { background: rgba(255, 255, 255, 0.16); }
-    .copy-chip:active { transform: scale(0.97); }
-
-    .hero-actions {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 16px; border-radius: var(--r-inner);
-      font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
-      border: 1px solid var(--border);
-      transition: transform 130ms var(--ease-out), border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--ink); color: var(--bg); border-color: var(--ink);
-    }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-ghost {
-      background: var(--surface); color: var(--ink);
-    }
-    .btn-ghost:hover { border-color: var(--border-strong); background: var(--surface-subtle); }
-
-    /* Big-Picture 4-Stage Flow */
-    .flow-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-      margin-top: 40px;
-    }
-    .flow-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-outer);
+    .svg-canvas {
       padding: 18px;
-      display: flex; flex-direction: column; gap: 8px;
-      transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .flow-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    }
-    .flow-num {
-      font-family: var(--mono); font-size: 11.5px; font-weight: 700;
-      color: var(--accent); font-variant-numeric: tabular-nums;
-    }
-    .flow-card p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5; }
-
-    /* Tabular Metrics Bar */
-    .metrics-bar {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-outer);
-      overflow: hidden;
-    }
-    .metric {
-      padding: 16px 18px;
+      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
       border-right: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 270px;
     }
-    .metric:last-child { border-right: none; }
-    .metric-val {
-      font-family: var(--mono); font-size: 22px; font-weight: 700;
-      font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
-    }
-    .metric-lbl { font-size: 12.5px; color: var(--ink-secondary); margin-top: 2px; }
+    svg.flow-svg { width: 100%; height: auto; max-height: 250px; display: block; }
+    .svg-track { fill: none; stroke: var(--border-strong); stroke-width: 1.75; stroke-dasharray: 4 4; opacity: 0.45; transition: opacity 200ms var(--ease), stroke 200ms var(--ease); }
+    .svg-track.active { stroke: var(--accent); opacity: 1; stroke-width: 2.25; animation: dashFlow 900ms linear infinite; }
+    @keyframes dashFlow { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
 
-    /* Segmented Control (Zoom 2 & Zoom 4) */
+    .svg-node rect { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.25; transition: stroke 200ms var(--ease), fill 200ms var(--ease); }
+    .svg-node.dim { opacity: 0.34; }
+    .svg-node.active rect { stroke: var(--accent); stroke-width: 1.8; fill: var(--surface); }
+    .svg-node.done rect { stroke: var(--ok); stroke-width: 1.6; }
+    .svg-node text.n-title { fill: var(--ink); font-family: var(--sans); font-size: 11.5px; font-weight: 650; }
+    .svg-node text.n-sub { fill: var(--ink-3); font-family: var(--mono); font-size: 9.5px; }
+
+    .live-term {
+      background: var(--code-bg); color: var(--code-ink);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+      font-family: var(--mono); font-size: 12px; line-height: 1.65;
+    }
+    .term-head {
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--code-dim); font-size: 11px; padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 10px;
+    }
+    .term-dots { display: flex; gap: 5px; }
+    .term-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+    .term-lines { min-height: 160px; white-space: pre-wrap; }
+    .t-line { opacity: 0; transform: translateY(4px); animation: lineIn 200ms var(--ease) forwards; }
+    @keyframes lineIn { to { opacity: 1; transform: translateY(0); } }
+    .t-ok { color: #34D399; }
+    .t-acc { color: #FBBF24; }
+    .t-dim { color: var(--code-dim); }
+
+    .metrics-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
+    .m-cell { padding: 12px 16px; border-right: 1px solid var(--border); display: flex; align-items: baseline; gap: 8px; }
+    .m-cell:last-child { border-right: none; }
+    .m-val { font-family: var(--mono); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .m-lbl { font-size: 12px; color: var(--ink-3); }
+
+    /* ============================================================
+       STAGE 2 & 3: VISUAL SHOWCASES (UI DIFF + DUAL-LAYER PERSONAS)
+       ============================================================ */
     .seg-bar {
       display: inline-flex; flex-wrap: wrap; gap: 4px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px;
-      margin-bottom: 20px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px; margin-bottom: 18px;
     }
     .seg-btn {
-      font-size: 13.5px; font-weight: 550;
-      padding: 7px 14px; border-radius: 7px;
-      border: none; background: transparent; color: var(--ink-secondary);
-      cursor: pointer;
-      transition: color 140ms var(--ease-out), background-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+      font-size: 13px; font-weight: 550; padding: 6px 13px; border-radius: 7px;
+      border: none; background: transparent; color: var(--ink-2); cursor: pointer;
+      transition: color 130ms var(--ease), background-color 130ms var(--ease), transform 110ms var(--ease);
     }
     .seg-btn:hover { color: var(--ink); }
-    .seg-btn[aria-selected="true"] {
-      background: var(--surface); color: var(--ink);
-      box-shadow: var(--shadow-sm); font-weight: 650;
-    }
+    .seg-btn[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); font-weight: 650; }
     .seg-btn:active { transform: scale(0.98); }
 
-    .panel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-outer);
-      padding: 24px;
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-outer); padding: 20px;
     }
-
-    /* Clean Tables */
-    .table-wrap { overflow-x: auto; margin-top: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td {
-      text-align: left; padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th {
-      font-family: var(--mono); font-size: 11.5px; text-transform: uppercase;
-      letter-spacing: 0.05em; color: var(--ink-muted); font-weight: 600;
-    }
-    tr:last-child td { border-bottom: none; }
-
-    /* Split Master-Detail (Playbooks & Anatomy) */
-    .split-view {
-      display: grid; grid-template-columns: 280px 1fr; gap: 16px;
-      align-items: start;
-    }
-    .list-nav {
-      display: flex; flex-direction: column; gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-outer);
-      padding: 6px;
-    }
-    .list-item {
-      text-align: left; width: 100%;
-      padding: 10px 12px; border-radius: var(--r-inner);
-      border: 1px solid transparent; background: transparent; color: var(--ink-secondary);
-      font-size: 13.5px; font-weight: 500; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      transition: background-color 130ms var(--ease-out), color 130ms var(--ease-out), transform 110ms var(--ease-out);
-    }
-    .list-item:hover { background: var(--surface-subtle); color: var(--ink); }
-    .list-item[aria-selected="true"] {
-      background: var(--surface-subtle); color: var(--ink);
-      border-color: var(--border); font-weight: 650;
-    }
-    .list-item:active { transform: scale(0.99); }
-    .list-item-tag {
-      font-family: var(--mono); font-size: 11px; color: var(--ink-muted);
-    }
-
-    .code-box {
-      background: var(--code-bg); color: var(--code-ink);
-      border-radius: var(--r-inner);
-      padding: 14px 16px; margin: 14px 0;
-      font-family: var(--mono); font-size: 12.5px; line-height: 1.6;
-      overflow-x: auto; position: relative;
-    }
-    .code-box-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 10px; padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11.5px; color: var(--code-muted);
-    }
-
-    .step-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px;
-    }
-    .step-cell {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--r-inner);
-      padding: 12px; font-size: 13px; color: var(--ink-secondary);
-    }
-    .step-cell strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 13px; }
-
-    /* Explorer Toolbar & Cards */
-    .explorer-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 14px;
-    }
-    .search-input {
-      flex: 1; min-width: 240px; max-width: 420px;
-      height: 38px; padding: 0 12px;
-      border-radius: var(--r-inner);
-      border: 1px solid var(--border);
-      background: var(--surface); color: var(--ink);
-      font-size: 13.5px;
-    }
-    .search-input::placeholder { color: var(--ink-muted); }
-    .count-meta {
-      font-family: var(--mono); font-size: 12px; color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .chip-row {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
-    }
-    .chip {
-      font-size: 12.5px; font-weight: 500;
-      padding: 5px 11px; border-radius: var(--r-pill);
-      border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary);
-      cursor: pointer;
-      transition: background-color 130ms var(--ease-out), color 130ms var(--ease-out), border-color 130ms var(--ease-out);
-    }
-    .chip:hover { color: var(--ink); border-color: var(--border-strong); }
-    .chip[aria-pressed="true"] {
-      background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600;
-    }
-
-    .card-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px;
-    }
-    .item-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-outer);
-      padding: 16px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      transition: transform 150ms var(--ease-out), border-color 150ms var(--ease-out);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .item-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .badge {
-      font-family: var(--mono); font-size: 11px; font-weight: 600;
-      padding: 2px 8px; border-radius: var(--r-pill);
-      background: var(--surface-subtle); color: var(--ink);
+      display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink);
     }
     .badge-ok { background: var(--ok-soft); color: var(--ok); }
     .badge-accent { background: var(--accent-soft); color: var(--accent); }
     .badge-info { background: var(--info-soft); color: var(--info); }
-    .item-desc { font-size: 13px; color: var(--ink-secondary); line-height: 1.5; margin-top: 4px; }
-    .item-meta { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); margin-top: 8px; }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
 
-    .cmd-copy-btn {
-      width: 100%; text-align: left;
-      padding: 8px 10px; border-radius: var(--r-inner);
-      border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink);
-      font-family: var(--mono); font-size: 11.5px; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      transition: border-color 130ms var(--ease-out), transform 110ms var(--ease-out);
+    /* Interactive UI Before/After Preview Stage */
+    .preview-stage {
+      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+      border: 1px solid var(--border); border-radius: var(--r-outer);
+      padding: 24px; display: flex; align-items: center; justify-content: center;
+      min-height: 230px;
     }
-    .cmd-copy-btn:hover { border-color: var(--border-strong); }
-    .cmd-copy-btn:active { transform: scale(0.99); }
-    .cmd-copy-btn span.cmd-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .cmd-copy-btn span.cmd-lbl { flex-shrink: 0; font-family: var(--sans); font-size: 11px; color: var(--accent); font-weight: 600; }
+    .mock-card {
+      width: 100%; max-width: 340px; padding: 18px; border-radius: 14px;
+      transition: transform 220ms var(--ease), opacity 220ms var(--ease);
+    }
+    .mock-slop {
+      background: linear-gradient(135deg, #3b0764, #1e1b4b); color: #f8fafc;
+      border: 2px solid #c084fc; box-shadow: 0 12px 32px rgba(192, 132, 252, 0.28);
+    }
+    .mock-clean {
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    }
+    .gate-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .gate-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: var(--r-inner);
+      background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px;
+    }
 
-    /* Native Details Accordion */
-    details.clean-details {
-      margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-outer);
-      padding: 16px 20px;
+    /* Persona IDE Preview Frame */
+    .doc-frame {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-outer); overflow: hidden;
     }
-    details.clean-details summary {
-      cursor: pointer; font-weight: 650; font-size: 14.5px; list-style: none;
+    .doc-frame-bar {
       display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
     }
-    details.clean-details summary::-webkit-details-marker { display: none; }
-    details.clean-details summary::after {
-      content: "+"; font-family: var(--mono); font-size: 16px; color: var(--ink-muted);
+    .doc-frame-body { padding: 20px; min-height: 175px; }
+    .doc-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--ink-2); }
+    .doc-bullets li { display: flex; gap: 10px; }
+    .doc-bullets li::before { content: "→"; color: var(--accent); font-family: var(--mono); font-weight: 700; }
+    .doc-code {
+      background: var(--code-bg); color: var(--code-ink); border-radius: var(--r-inner);
+      padding: 14px; font-family: var(--mono); font-size: 12px; line-height: 1.6; overflow-x: auto;
     }
-    details.clean-details[open] summary::after { content: "−"; }
 
-    footer.site-footer {
-      padding: 36px 0 48px;
-      border-top: 1px solid var(--border);
-      font-size: 13px; color: var(--ink-muted);
+    /* ============================================================
+       STAGE 4: COMPACT SMALL PIECES EXPLORER + ANATOMY
+       ============================================================ */
+    .explorer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .search-box {
+      flex: 1; min-width: 220px; max-width: 360px; height: 36px; padding: 0 12px;
+      border-radius: var(--r-inner); border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 13px;
     }
-    .footer-inner {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chip {
+      font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: var(--r-pill);
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); cursor: pointer;
+      transition: background-color 120ms var(--ease), color 120ms var(--ease);
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .footer-links a { color: var(--ink-secondary); text-decoration: none; }
-    .footer-links a:hover { color: var(--ink); }
+    .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
 
-    /* Responsive Breakpoints (1024px, 768px, 390px) */
-    @media (max-width: 960px) {
-      .flow-grid { grid-template-columns: repeat(2, 1fr); }
-      .metrics-bar { grid-template-columns: repeat(2, 1fr); }
-      .metric:nth-child(2) { border-right: none; }
-      .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--border); }
-      .split-view { grid-template-columns: 1fr; }
-      .step-strip { grid-template-columns: 1fr; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    .mini-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-outer);
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: transform 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .mini-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    }
+    .mini-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .mini-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+    .mini-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 6px; }
+    .cmd-pill {
+      width: 100%; text-align: left; padding: 7px 9px; border-radius: var(--r-inner);
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      font-family: var(--mono); font-size: 11px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: border-color 120ms var(--ease), transform 110ms var(--ease);
+    }
+    .cmd-pill:hover { border-color: var(--border-strong); }
+    .cmd-pill:active { transform: scale(0.99); }
+    .cmd-pill span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cmd-pill span:last-child { flex-shrink: 0; font-family: var(--sans); font-weight: 600; color: var(--accent); }
+
+    /* Anatomy Strip */
+    .anatomy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+
+    /* Native <dialog> Raycast-style ⌘K Command Palette */
+    dialog#cmdk {
+      margin: 12vh auto auto; padding: 0; width: min(600px, calc(100vw - 32px));
+      border: 1px solid var(--border-strong); border-radius: var(--r-outer);
+      background: var(--surface); color: var(--ink); box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+    dialog#cmdk::backdrop { background: rgba(0, 0, 0, 0.48); backdrop-filter: blur(4px); }
+    .cmdk-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .cmdk-head input {
+      flex: 1; border: none; background: transparent; color: var(--ink); font-size: 14.5px;
+    }
+    .cmdk-head input:focus-visible { outline: none; }
+    .cmdk-list { max-height: 360px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+    .cmdk-row {
+      width: 100%; text-align: left; padding: 9px 12px; border-radius: var(--r-inner);
+      border: none; background: transparent; color: var(--ink); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px;
+    }
+    .cmdk-row:hover, .cmdk-row.sel { background: var(--surface-2); }
+    .cmdk-foot {
+      padding: 8px 14px; border-top: 1px solid var(--border); background: var(--surface-2);
+      font-size: 11.5px; color: var(--ink-3); display: flex; justify-content: space-between;
+    }
+
+    footer.site-footer { padding: 32px 0 44px; font-size: 12.5px; color: var(--ink-3); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .footer-inner a { color: var(--ink-2); text-decoration: none; }
+    .footer-inner a:hover { color: var(--ink); }
+
+    @media (max-width: 920px) {
+      .stage-body, .two-col { grid-template-columns: 1fr; }
+      .svg-canvas { border-right: none; border-bottom: 1px solid var(--border); }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
       nav.zoom-nav { display: none; }
-      section.band { padding: 48px 0; }
+      section.band { padding: 44px 0; }
       .rail { padding: 0 16px; }
-      .flow-grid { grid-template-columns: 1fr; }
-      .icon-btn { width: 44px; height: 44px; }
     }
-
-    /* Mandatory Reduced Motion Fallback (optical-motion.md #30) */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important; scroll-behavior: auto !important;
       }
     }
   </style>
@@ -582,25 +477,29 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <div id="live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Sticky Glass Top Bar -->
+  <!-- Sticky Top Bar -->
   <header class="topbar">
     <div class="rail topbar-inner">
       <a href="#big-picture" class="brand">
         <span class="brand-mark" aria-hidden="true">K</span>
         <span>KobeanSkills</span>
-        <span class="brand-ver">v0.3.0</span>
+        <span class="ver-pill">v0.3</span>
       </a>
 
-      <nav class="zoom-nav" aria-label="Zoom levels from big picture to small pieces">
-        <a href="#big-picture" class="active">1. Big Picture</a>
-        <a href="#how-it-thinks">2. How It Thinks</a>
-        <a href="#playbooks">3. Playbooks</a>
-        <a href="#explorer">4. Explorer</a>
-        <a href="#anatomy">5. Anatomy</a>
+      <nav class="zoom-nav" aria-label="Page navigation">
+        <a href="#big-picture" class="active">Pipeline</a>
+        <a href="#visual-craft">UI Craft</a>
+        <a href="#personas">Personas</a>
+        <a href="#explorer">Explorer</a>
+        <a href="#anatomy">Anatomy</a>
       </nav>
 
       <div class="top-actions">
-        <button type="button" class="icon-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <button type="button" class="cmdk-trigger" onclick="openCmdK()" aria-label="Open command search">
+          <span>Search 104 items</span>
+          <kbd>&#8984;K</kbd>
+        </button>
+        <button type="button" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle light or dark theme" title="Toggle theme">
           <svg id="theme-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
         </button>
         <a href="https://github.com/thienng-it/KobeanSkills" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub repository" title="GitHub">
@@ -612,596 +511,658 @@
 
   <main id="main-content" tabindex="-1">
     <!-- ============================================================
-         ZOOM 1: BIG PICTURE
+         01 · BIG PICTURE: LIVE ANIMATED PIPELINE SIMULATOR
          ============================================================ -->
     <section id="big-picture" class="band">
       <div class="rail" data-enter>
-        <div class="zoom-tag"><span class="zoom-dot" aria-hidden="true"></span>Zoom 01 · The Big Picture</div>
-        <h1>One self-contained AI engineering organization for every repo.</h1>
-        <p class="lead">
-          Plug <strong>KobeanSkills</strong> into any codebase in one command. It auto-detects your stack, routes work across <strong>10 progressive skills</strong> and <strong>24 isolated roles</strong>, enforces minimalist UI craft via <code>DESIGN.md</code>, and works natively across <strong>Antigravity</strong>, <strong>Gemini CLI</strong>, <strong>Claude Code</strong>, and <strong>Codex CLI</strong>.
-        </p>
-
-        <!-- Zero-Clone Install Bar -->
-        <div class="install-shell">
-          <div class="install-tabs" role="tablist" aria-label="Install method">
-            <button type="button" class="pill-tab" role="tab" aria-selected="true" onclick="setInstall('bunx', this)">bunx</button>
-            <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="setInstall('npx', this)">npx</button>
-            <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="setInstall('curl', this)">curl</button>
-            <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="setInstall('docker', this)">docker</button>
+        <div class="hero-top">
+          <div>
+            <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>01 · Big Picture</div>
+            <h1>An AI engineering org in one <code>.kobean/</code> folder.</h1>
+            <p class="sub">Auto-detects your stack, saves tokens with 3-tier routing, enforces <code>DESIGN.md</code> craft, and verifies every role with deterministic gates.</p>
           </div>
-          <div class="install-cmd-row">
-            <pre><span id="install-cmd">bunx github:thienng-it/KobeanSkills init</span></pre>
-            <button type="button" class="copy-chip" onclick="copyText(document.getElementById('install-cmd').textContent, this)">Copy</button>
+
+          <div class="install-shell">
+            <div class="tab-row" role="tablist" aria-label="Install method">
+              <button type="button" class="mini-tab" role="tab" aria-selected="true" onclick="setInstall('bunx', this)">bunx</button>
+              <button type="button" class="mini-tab" role="tab" aria-selected="false" onclick="setInstall('npx', this)">npx</button>
+              <button type="button" class="mini-tab" role="tab" aria-selected="false" onclick="setInstall('curl', this)">curl</button>
+              <button type="button" class="mini-tab" role="tab" aria-selected="false" onclick="setInstall('docker', this)">docker</button>
+            </div>
+            <div class="cmd-bar">
+              <pre><span id="install-cmd">bunx github:thienng-it/KobeanSkills init</span></pre>
+              <button type="button" class="copy-btn" onclick="copyText(document.getElementById('install-cmd').textContent, this)">Copy</button>
+            </div>
           </div>
         </div>
 
-        <div class="hero-actions">
-          <a href="#explorer" class="btn btn-primary">Explore Skills, Roles, MCPs &amp; CLI</a>
-          <a href="./atlas/workflow-explainer.html" class="btn btn-ghost">Open 3-View Workflow Atlas &rarr;</a>
-        </div>
+        <!-- Live Animated Pipeline Stage -->
+        <div class="stage-shell">
+          <div class="stage-toolbar">
+            <div class="scenario-pills" role="tablist" aria-label="Simulate a prompt">
+              <button type="button" class="scen-btn" role="tab" aria-selected="true" onclick="runSim('micro', this)">
+                <span>Fix 1-line bug</span><span class="scen-tier">Micro · ~300t</span>
+              </button>
+              <button type="button" class="scen-btn" role="tab" aria-selected="false" onclick="runSim('ui', this)">
+                <span>Design Dashboard</span><span class="scen-tier">Standard · kb-ui</span>
+              </button>
+              <button type="button" class="scen-btn" role="tab" aria-selected="false" onclick="runSim('deep', this)">
+                <span>Build Invite Auth</span><span class="scen-tier">Deep · Parallel</span>
+              </button>
+            </div>
+            <button type="button" class="mini-tab" onclick="runSim(activeSim)" aria-label="Replay animation">↻ Replay</button>
+          </div>
 
-        <!-- 4-Stage Big Picture Flow -->
-        <div class="flow-grid" aria-label="Four-stage architecture flow">
-          <article class="flow-card">
-            <span class="flow-num">01 / AUTO-SENSE INIT</span>
-            <h3>Zero-Config Onboarding</h3>
-            <p>Detects languages, frameworks, and test runners into <code>.kobean/project.yaml</code> without overwriting local rules on upgrades.</p>
-          </article>
-          <article class="flow-card">
-            <span class="flow-num">02 / SMART ROUTING</span>
-            <h3>3-Tier Token Budgeting</h3>
-            <p><code>kb-router</code> chooses <strong>Micro</strong> (~300 tokens), <strong>Standard</strong>, or <strong>Deep</strong> subagent fan-out based on blast radius.</p>
-          </article>
-          <article class="flow-card">
-            <span class="flow-num">03 / ISOLATED ROLES</span>
-            <h3>24 Specialist Contracts</h3>
-            <p>Non-overlapping write globs, 7-field YAML handoffs, and circuit breakers (<code>max_retries</code> → <code>escalates_to</code>).</p>
-          </article>
-          <article class="flow-card">
-            <span class="flow-num">04 / HARD GATES</span>
-            <h3>Deterministic Proof</h3>
-            <p><code>role verify</code>, <code>ui check</code>, <code>atlas check</code>, and bounded <code>memory.yaml</code> (&le; 30 scoped rules) verify work before shipping.</p>
-          </article>
-        </div>
+          <div class="stage-body">
+            <!-- Dynamic SVG Topology -->
+            <div class="svg-canvas">
+              <svg class="flow-svg" viewBox="0 0 600 230" role="img" aria-label="Live animated KobeanSkills routing topology">
+                <!-- Tracks -->
+                <path id="tr-in" class="svg-track" d="M 108 115 L 154 115" />
+                <path id="tr-micro" class="svg-track" d="M 248 115 C 290 115, 290 42, 336 42" />
+                <path id="tr-ui" class="svg-track" d="M 248 115 L 336 115" />
+                <path id="tr-deep" class="svg-track" d="M 248 115 C 290 115, 290 188, 336 188" />
+                <path id="tr-out-1" class="svg-track" d="M 454 42 C 482 42, 482 115, 502 115" />
+                <path id="tr-out-2" class="svg-track" d="M 454 115 L 502 115" />
+                <path id="tr-out-3" class="svg-track" d="M 454 188 C 482 188, 482 115, 502 115" />
 
-        <!-- Tabular Metrics -->
-        <div class="metrics-bar" aria-label="System metrics">
-          <div class="metric"><div class="metric-val">10</div><div class="metric-lbl">Progressive Entry Skills</div></div>
-          <div class="metric"><div class="metric-val">24</div><div class="metric-lbl">Verified Role Contracts</div></div>
-          <div class="metric"><div class="metric-val">45</div><div class="metric-lbl">MCP Connectors (8 Categories)</div></div>
-          <div class="metric"><div class="metric-val">&le; 30</div><div class="metric-lbl">Bounded Scoped Memory Rules</div></div>
+                <!-- Nodes -->
+                <g id="n-prompt" class="svg-node">
+                  <rect x="12" y="88" width="96" height="54" rx="10" />
+                  <text class="n-title" x="60" y="112" text-anchor="middle">Prompt</text>
+                  <text class="n-sub" x="60" y="128" text-anchor="middle">Natural intent</text>
+                </g>
+
+                <g id="n-router" class="svg-node">
+                  <rect x="154" y="88" width="94" height="54" rx="10" />
+                  <text class="n-title" x="201" y="112" text-anchor="middle">kb-router</text>
+                  <text class="n-sub" x="201" y="128" text-anchor="middle">Token budget</text>
+                </g>
+
+                <g id="n-micro" class="svg-node">
+                  <rect x="336" y="18" width="118" height="48" rx="10" />
+                  <text class="n-title" x="395" y="39" text-anchor="middle">Inline Fix</text>
+                  <text class="n-sub" x="395" y="54" text-anchor="middle">Skip spec · ~300t</text>
+                </g>
+
+                <g id="n-ui" class="svg-node">
+                  <rect x="336" y="91" width="118" height="48" rx="10" />
+                  <text class="n-title" x="395" y="112" text-anchor="middle">kb-ui + DESIGN</text>
+                  <text class="n-sub" x="395" y="127" text-anchor="middle">Optical + ui check</text>
+                </g>
+
+                <g id="n-deep" class="svg-node">
+                  <rect x="336" y="164" width="118" height="48" rx="10" />
+                  <text class="n-title" x="395" y="185" text-anchor="middle">Parallel Roles</text>
+                  <text class="n-sub" x="395" y="200" text-anchor="middle">po · back · front</text>
+                </g>
+
+                <g id="n-gate" class="svg-node">
+                  <rect x="502" y="88" width="88" height="54" rx="10" />
+                  <text class="n-title" x="546" y="112" text-anchor="middle">Gates</text>
+                  <text class="n-sub" x="546" y="128" text-anchor="middle">PASS + mem</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Synchronized Live Terminal -->
+            <div class="live-term">
+              <div>
+                <div class="term-head">
+                  <div class="term-dots"><span></span><span></span><span></span></div>
+                  <span id="term-label">kobean live trace</span>
+                </div>
+                <div id="term-lines" class="term-lines"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); font-size:11px;">
+                <span class="t-dim">Antigravity · Claude · Codex</span>
+                <a href="./atlas/workflow-explainer.html" style="color:var(--accent); text-decoration:none; font-weight:600;">3-View Atlas &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="m-cell"><span class="m-val">10</span><span class="m-lbl">Skills</span></div>
+            <div class="m-cell"><span class="m-val">24</span><span class="m-lbl">Isolated Roles</span></div>
+            <div class="m-cell"><span class="m-val">45</span><span class="m-lbl">MCP Connectors</span></div>
+            <div class="m-cell"><span class="m-val">&le; 30</span><span class="m-lbl">Scoped Memory</span></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         ZOOM 2: HOW IT THINKS (4 CORE ENGINES)
+         02 · VISUAL UI CRAFT: SHOW, DON'T TELL (SLOP VS DESIGN.MD)
          ============================================================ -->
-    <section id="how-it-thinks" class="band">
+    <section id="visual-craft" class="band">
       <div class="rail">
-        <div class="zoom-tag"><span class="zoom-dot" aria-hidden="true"></span>Zoom 02 · How It Thinks</div>
-        <h2>Smart context, calm UI craft, and safe self-learning.</h2>
-        <p class="section-lead">Switch between the four core engines introduced in <strong>v0.3.0</strong> to see how KobeanSkills stays fast, affordable, and reliable as your codebase grows.</p>
+        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>02 · Minimalist UI Craft</div>
+        <h2>Zero AI slop. Verified by <code>kobean ui check</code>.</h2>
+        <p class="sec-sub">Toggle the live preview to see how <code>DESIGN.md</code> and <code>optical-motion.md</code> transform generic LLM output.</p>
 
-        <div class="seg-bar" role="tablist" aria-label="Core architecture engines">
-          <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="renderEngine('tokens', this)">3-Tier Token Budget</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="renderEngine('personas', this)">Dual-Layer Personas</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="renderEngine('ui', this)">Minimalist UI &amp; DESIGN.md</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="renderEngine('memory', this)">Bounded Self-Learning</button>
+        <div class="seg-bar" role="tablist" aria-label="UI quality comparison">
+          <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="setUiDemo('after', this)">After · Kobean DESIGN.md</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setUiDemo('before', this)">Before · Generic AI Slop</button>
         </div>
 
-        <div id="engine-panel" class="panel-card" role="tabpanel"></div>
+        <div class="two-col">
+          <div class="preview-stage" id="ui-preview-box"></div>
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <h3 style="font-family:var(--mono); font-size:13.5px;">$ kobean ui check --strict</h3>
+              <span id="ui-gate-badge" class="badge badge-ok">PASS</span>
+            </div>
+            <div id="ui-gate-list" class="gate-list"></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ============================================================
-         ZOOM 3: ENGINEERING PLAYBOOKS (MASTER-DETAIL)
+         03 · DUAL-LAYER PERSONAS: ONE FEATURE, 4 VIEWS
          ============================================================ -->
-    <section id="playbooks" class="band">
+    <section id="personas" class="band">
       <div class="rail">
-        <div class="zoom-tag"><span class="zoom-dot" aria-hidden="true"></span>Zoom 03 · Daily Workflows</div>
-        <h2>Pick a playbook, copy the prompt, ship cleanly.</h2>
-        <p class="section-lead">Natural-language prompts route automatically through <code>kb-router</code>. Select any workflow on the left to inspect its exact trigger prompt and deterministic gates.</p>
+        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>03 · Dual-Layer Output</div>
+        <h2>Simple for humans. Exact schemas for AI.</h2>
+        <p class="sec-sub">Click a persona to see the same <strong>Team Invite</strong> spec adapt automatically via <code>.kobean/project.yaml</code>.</p>
 
-        <div class="split-view">
-          <div id="playbook-nav" class="list-nav" role="tablist" aria-label="Engineering playbooks"></div>
-          <div id="playbook-detail" class="panel-card" role="tabpanel"></div>
+        <div class="seg-bar" role="tablist" aria-label="Reader persona">
+          <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="setPersona('executive', this)">Founder / PM</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setPersona('designer', this)">Designer</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setPersona('engineer', this)">Engineer</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setPersona('ai', this)">AI Machine YAML</button>
+        </div>
+
+        <div class="doc-frame">
+          <div class="doc-frame-bar">
+            <span id="persona-file">specs/001-invites/spec.md · Layer 1 (executive)</span>
+            <span id="persona-tokens" class="badge badge-ok">~90 tokens</span>
+          </div>
+          <div id="persona-body" class="doc-frame-body"></div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         ZOOM 4: SMALL PIECES EXPLORER (UNIFIED REFERENCE)
+         04 · SMALL PIECES EXPLORER (104 BUILDING BLOCKS)
          ============================================================ -->
     <section id="explorer" class="band">
       <div class="rail">
-        <div class="zoom-tag"><span class="zoom-dot" aria-hidden="true"></span>Zoom 04 · The Small Pieces</div>
-        <h2>Interactive Reference Explorer</h2>
-        <p class="section-lead">Inspect every building block on demand—<strong>10 entry skills</strong>, <strong>24 specialist roles</strong>, <strong>45 MCP connectors</strong>, and <strong>25 zero-dependency CLI commands</strong>—without scrolling through a wall of cards.</p>
+        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>04 · Small Pieces</div>
+        <h2>Inspect every skill, role, MCP, and CLI command.</h2>
+        <p class="sec-sub">Click any card to copy its command—or press <kbd>&#8984;K</kbd> from anywhere to jump instantly.</p>
 
-        <div class="seg-bar" role="tablist" aria-label="Explorer collections">
-          <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="setExplorerTab('skills', this)">Skills (10)</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setExplorerTab('roles', this)">Roles (24)</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setExplorerTab('mcp', this)">MCP Marketplace (45)</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setExplorerTab('cli', this)">CLI Commands (25)</button>
+        <div class="seg-bar" role="tablist" aria-label="Small pieces collections">
+          <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="setExp('skills', this)">Skills (10)</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setExp('roles', this)">Roles (24)</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setExp('mcp', this)">MCPs (45)</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setExp('cli', this)">CLI (25)</button>
         </div>
 
-        <!-- Live CLI Preview (shown only when CLI tab active) -->
-        <div id="cli-preview-wrap" hidden>
-          <div class="code-box" style="margin-top:0; margin-bottom:18px;">
-            <div class="code-box-head">
-              <div style="display:flex; flex-wrap:wrap; gap:6px;" role="tablist" aria-label="CLI output demos">
-                <button type="button" class="pill-tab" role="tab" aria-selected="true" onclick="showCliDemo('status', this)">kobean status</button>
-                <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="showCliDemo('roleverify', this)">kobean role verify</button>
-                <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="showCliDemo('uicheck', this)">kobean ui check</button>
-                <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="showCliDemo('memory', this)">kobean memory</button>
-                <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="showCliDemo('atlas', this)">kobean atlas check</button>
-              </div>
-              <button type="button" class="copy-chip" onclick="copyText(document.getElementById('cli-demo-out').textContent, this)">Copy</button>
-            </div>
-            <pre id="cli-demo-out"></pre>
-          </div>
+        <div class="explorer-top">
+          <input type="search" id="exp-search" class="search-box" aria-label="Filter items" placeholder="Filter by name, scope, or flag..." oninput="renderExp()">
+          <span id="exp-count" class="ver-pill"></span>
         </div>
 
-        <div class="explorer-bar">
-          <input type="search" id="explorer-search" class="search-input" aria-label="Filter items" placeholder="Search skills, roles, MCPs, or CLI flags..." oninput="renderExplorer()">
-          <span id="explorer-count" class="count-meta"></span>
-        </div>
-
-        <div id="explorer-chips" class="chip-row" role="group" aria-label="Filter by category"></div>
-        <div id="explorer-grid" class="card-grid"></div>
+        <div id="exp-chips" class="chip-row" role="group" aria-label="Category filter"></div>
+        <div id="exp-grid" class="grid-cards"></div>
       </div>
     </section>
 
     <!-- ============================================================
-         ZOOM 5: PROJECT ANATOMY & DOCTRINE
+         05 · ANATOMY: UPGRADE-SAFE REPO MAP
          ============================================================ -->
     <section id="anatomy" class="band">
       <div class="rail">
-        <div class="zoom-tag"><span class="zoom-dot" aria-hidden="true"></span>Zoom 05 · Anatomy &amp; Governance</div>
-        <h2>Single owner per file. Zero drift on upgrades.</h2>
-        <p class="section-lead">Click any file in a Kobean-enabled repository to inspect who owns it, whether <code>kobean init --upgrade</code> preserves it, and what rules it enforces.</p>
+        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>05 · Repo Anatomy</div>
+        <h2>Upgrade the engine. Keep your project memory.</h2>
+        <p class="sec-sub">Running <code>kobean init --upgrade</code> refreshes skills and roles while strictly preserving your local files.</p>
 
-        <div class="split-view">
-          <div id="anatomy-nav" class="list-nav" role="tablist" aria-label="Repository files"></div>
-          <div id="anatomy-detail" class="panel-card" role="tabpanel"></div>
+        <div class="anatomy-grid">
+          <article class="mini-card">
+            <div><div class="mini-card-head"><span class="badge">.kobean/project.yaml</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Auto-detected stack, test commands, human <code>persona</code>, and role folder overrides.</p></div>
+          </article>
+          <article class="mini-card">
+            <div><div class="mini-card-head"><span class="badge">.kobean/memory.yaml</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Bounded (&le; 30) scope-tagged repo learnings injected selectively by role.</p></div>
+          </article>
+          <article class="mini-card">
+            <div><div class="mini-card-head"><span class="badge">DESIGN.md</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Portable visual tokens &amp; geometry. Auto-allowlists brand hex colors in <code>ui check</code>.</p></div>
+          </article>
+          <article class="mini-card">
+            <div><div class="mini-card-head"><span class="badge">.kobean/mcp.json</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Single source of truth compiled into Claude, Antigravity, Gemini, and Codex configs.</p></div>
+          </article>
+          <article class="mini-card">
+            <div><div class="mini-card-head"><span class="badge">.beads/</span><span class="badge badge-info">Task Graph</span></div><p class="mini-desc">Dependency-ordered issue queue via <code>bd</code>. Zero ad-hoc <code>tasks.md</code> drift.</p></div>
+          </article>
+          <article class="mini-card">
+            <div><div class="mini-card-head"><span class="badge">.kobean/{skills,roles}</span><span class="badge badge-accent">Upgradable</span></div><p class="mini-desc">Air-gapped 10 entry skills, 24 v2 role contracts, and <code>doctrine.md</code>.</p></div>
+          </article>
         </div>
-
-        <details class="clean-details">
-          <summary>Single-Owner Conflict Resolution Matrix (doctrine.md)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Concern</th><th>Single Authoritative Owner</th><th>Forbidden Competing Pattern</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Requirements</strong></td><td><code>specs/NNN-&lt;slug&gt;/spec.md</code> (Dual-Layer)</td><td>Ad-hoc requirements scattered in chat or <code>TODO.md</code>.</td></tr>
-                <tr><td><strong>Task State</strong></td><td><strong>Beads (<code>.beads/</code> via <code>bd</code>) ONLY</strong></td><td>Creating <code>tasks.md</code> or <code>progress.md</code> checklists.</td></tr>
-                <tr><td><strong>Visual Identity</strong></td><td><code>DESIGN.md</code> + <code>optical-motion.md</code> + <code>kobean ui check</code></td><td>Unverified AI-slop gradients, missing <code>alt</code> or <code>:focus-visible</code>.</td></tr>
-                <tr><td><strong>Project Stack</strong></td><td><code>.kobean/project.yaml</code> (preserved on upgrade)</td><td>Hardcoding repo paths inside core <code>roles/*.yaml</code>.</td></tr>
-                <tr><td><strong>Repo Learnings</strong></td><td><code>.kobean/memory.yaml</code> (&le; 30 scope-tagged entries)</td><td>Appending unbounded prose logs into <code>CLAUDE.md</code> / <code>AGENTS.md</code>.</td></tr>
-                <tr><td><strong>Role Isolation</strong></td><td><code>kobean role verify &lt;role&gt;</code> + 7-field YAML handoffs</td><td>Honor-system subagents editing forbidden paths or looping forever.</td></tr>
-                <tr><td><strong>Diagrams &amp; Wiki</strong></td><td><code>kb-atlas</code> + <code>kobean atlas check</code></td><td>&gt; 15-node Mermaid hairballs or uncited architecture claims.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="rail footer-inner">
-      <span>KobeanSkills <strong>v0.3.0</strong> · Zero-dependency Node CLI · Air-gapped &amp; MIT Licensed</span>
-      <div class="footer-links">
+      <span><strong>KobeanSkills v0.3.0</strong> · Zero-dependency Node CLI · MIT License</span>
+      <div style="display:flex; gap:16px;">
         <a href="https://github.com/thienng-it/KobeanSkills" target="_blank" rel="noopener">GitHub</a>
-        <a href="./atlas/workflow-explainer.html">Interactive Workflow Atlas</a>
-        <a href="#big-picture">Back to Top &uarr;</a>
+        <a href="./atlas/workflow-explainer.html">3-View Atlas</a>
+        <a href="#big-picture">Top &uarr;</a>
       </div>
     </div>
   </footer>
 
+  <!-- Raycast-Style Native <dialog> ⌘K Command Palette -->
+  <dialog id="cmdk" aria-label="Command palette">
+    <div class="cmdk-head">
+      <input type="search" id="cmdk-input" placeholder="Search 10 skills, 24 roles, 45 MCPs, 25 CLI commands..." oninput="renderCmdK()">
+      <kbd>ESC</kbd>
+    </div>
+    <div id="cmdk-list" class="cmdk-list"></div>
+    <div class="cmdk-foot">
+      <span>Click or press Enter to copy command</span>
+      <span id="cmdk-count"></span>
+    </div>
+  </dialog>
+
   <script>
     const liveStatus = document.getElementById('live-status');
-    function announce(msg) {
-      if (!liveStatus) return;
-      liveStatus.textContent = '';
-      setTimeout(() => { liveStatus.textContent = msg; }, 25);
-    }
+    const announce = (m) => { if (!liveStatus) return; liveStatus.textContent = ''; setTimeout(() => { liveStatus.textContent = m; }, 20); };
 
-    // 1. Theme Toggle
+    // Theme
     const metaScheme = document.querySelector('meta[name="color-scheme"]');
     const sunSvg = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 0 1-1.41 1.41L4.22 5.64zm12.73 12.73a1 1 0 0 1 1.41-1.41l1.42 1.41a1 1 0 1 1-1.42 1.42l-1.41-1.42zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM5.64 19.78a1 1 0 0 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.41 1.42zm12.73-12.73a1 1 0 0 1-1.41-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41z"/>';
     const moonSvg = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
     function applyTheme(t, save) {
       document.documentElement.setAttribute('data-theme', t);
       if (metaScheme) metaScheme.content = t;
-      const icon = document.getElementById('theme-icon');
-      if (icon) icon.innerHTML = t === 'dark' ? sunSvg : moonSvg;
+      const ic = document.getElementById('theme-icon');
+      if (ic) ic.innerHTML = t === 'dark' ? sunSvg : moonSvg;
       if (save) { try { localStorage.setItem('kobean-theme', t); } catch (_) {} }
     }
     function toggleTheme() {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next, true);
-      announce('Switched to ' + next + ' theme');
+      applyTheme(next, true); announce('Switched to ' + next + ' theme');
     }
-    applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark', false);
 
-    // 2. Copy Helper
     function copyText(text, btn) {
-      const done = () => {
-        if (btn) {
-          const orig = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(() => { btn.textContent = orig; }, 1400);
-        }
-        announce('Copied to clipboard');
-      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => {});
+        navigator.clipboard.writeText(text).then(() => {
+          if (btn) { const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = o; }, 1200); }
+          announce('Copied command');
+        }).catch(() => {});
       }
     }
 
-    // 3. Install Tabs
-    const INSTALL_CMDS = {
+    // Install Switcher
+    const INSTALLS = {
       bunx: 'bunx github:thienng-it/KobeanSkills init',
       npx: 'npx github:thienng-it/KobeanSkills init',
       curl: 'curl -fsSL https://raw.githubusercontent.com/thienng-it/KobeanSkills/main/setup.sh | bash',
       docker: 'docker run --rm -v "$(pwd):/workspace" ghcr.io/thienng-it/kobean-skills:latest kobean init'
     };
-    function setInstall(key, btn) {
-      document.querySelectorAll('.install-tabs .pill-tab').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-      document.getElementById('install-cmd').textContent = INSTALL_CMDS[key];
+    function setInstall(k, btn) {
+      btn.parentElement.querySelectorAll('.mini-tab').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      document.getElementById('install-cmd').textContent = INSTALLS[k];
     }
 
-    // 4. Zoom 2: Core Engines
-    const ENGINES = {
-      tokens: `
-        <h3>3-Tier Context &amp; Token Budget Matrix</h3>
-        <p class="item-desc" style="margin-top:6px;">Every prompt is classified before reading extra references, saving ~65% of inter-agent token overhead.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Tier</th><th>Trigger</th><th>Loaded Context</th><th>Orchestration</th></tr></thead>
-            <tbody>
-              <tr><td><span class="badge badge-ok">Micro</span></td><td>&le; 20 lines, 1 file, clear scope</td><td><code>AGENTS.md</code> + <code>project.yaml</code> + scoped memory (~300 tokens)</td><td>Level 1 Inline (skip spec/plan)</td></tr>
-              <tr><td><span class="badge badge-info">Standard</span></td><td>1–3 files, 1 specialist role</td><td>Active <code>roles/&lt;role&gt;.yaml</code> + 1 matching reference + scoped memory</td><td>Inline or 1 targeted subagent</td></tr>
-              <tr><td><span class="badge badge-accent">Deep</span></td><td>Multi-module, auth/DB, or PR review</td><td>Layer 2 YAML headers + <code>flash</code>/<code>flash_lite</code> scouts returning 7-field packets</td><td>Level 2–4 (<code>invoke_subagent</code> / <code>run_workflow</code> / <code>swarm</code>)</td></tr>
-            </tbody>
-          </table>
-        </div>`,
-      personas: `
-        <h3>Dual-Layer Artifacts: Human-Simple Top + AI-Dense Schema</h3>
-        <p class="item-desc" style="margin-top:6px;">Set <code>persona</code> in <code>.kobean/project.yaml</code> so humans read plain business logic in 20 seconds while subagents parse exact YAML/OpenAPI contracts below.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Persona</th><th>Layer 1 (Human Top View)</th><th>Layer 2 (AI Machine Contract)</th></tr></thead>
-            <tbody>
-              <tr><td><code>auto</code></td><td>5 plain-English business bullets + &le;12-node flow</td><td>Inline YAML/OpenAPI/TS schema + <code>file:line</code> links</td></tr>
-              <tr><td><code>executive</code></td><td>User outcomes, business rules, failure recovery, zero jargon</td><td>Collapsed technical contract block</td></tr>
-              <tr><td><code>designer</code></td><td>Loading/empty/error/populated states, rhythm, WCAG notes</td><td><code>DESIGN.md</code> token deltas + component contract</td></tr>
-              <tr><td><code>engineer</code></td><td>Invariants, blast radius, concurrency &amp; test assertions</td><td>Full inline schemas + deterministic gate commands</td></tr>
-            </tbody>
-          </table>
-        </div>`,
-      ui: `
-        <h3>Minimalist UI/UX System: DESIGN.md + Optical Math + Hard Gates</h3>
-        <p class="item-desc" style="margin-top:6px;">Separates visual tokens (<code>DESIGN.md</code>) from brand voice (<code>PRODUCT.md</code>), applies 30 optical &amp; motion laws, and verifies every screen deterministically.</p>
-        <div class="step-strip">
-          <div class="step-cell"><strong>1. DESIGN.md First</strong>Portable token spec compatible with Google Labs <code>design.md</code> &amp; <code>awesome-design-md</code> presets.</div>
-          <div class="step-cell"><strong>2. Optical &amp; Motion Laws</strong>Concentric radii (<code>R_outer = R_inner + pad</code>), 4/8px grid, GPU-only <code>transform/opacity</code>, zero utility bounce.</div>
-          <div class="step-cell"><strong>3. Design MCPs + ui check</strong>Opt-in <code>figma-context</code>, <code>agentation</code>, <code>shadcn</code>, <code>21st-dev</code> + deterministic <code>kobean ui check</code> gate.</div>
-        </div>`,
-      memory: `
-        <h3>Upgrade-Safe Project Overlay &amp; Bounded Scoped Self-Learning</h3>
-        <p class="item-desc" style="margin-top:6px;">Learns repo-specific lessons without bloating <code>AGENTS.md</code> or losing customizations during upgrades.</p>
-        <div class="step-strip">
-          <div class="step-cell"><strong>.kobean/project.yaml</strong>Auto-detected stack, test runner, <code>persona</code>, and role folder overrides. Never overwritten by <code>init --upgrade</code>.</div>
-          <div class="step-cell"><strong>.kobean/memory.yaml</strong>Hard-capped at <strong>&le; 30</strong> single-line rules tagged by scope (<code>ui</code>, <code>api</code>, <code>db</code>, <code>auth</code>, <code>test</code>, <code>build</code>, <code>ci</code>).</div>
-          <div class="step-cell"><strong>Scoped Injection</strong><code>frontend</code> only reads <code>global</code> + <code>ui</code> + <code>test</code> lessons. Run <code>kobean memory compact</code> to promote mature rules.</div>
-        </div>`
-    };
-    function renderEngine(key, btn) {
-      if (btn) {
-        btn.closest('.seg-bar').querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    // Stage 1: Animated SVG Pipeline Simulator
+    const SIMS = {
+      micro: {
+        label: 'Tier A · Micro Express (~300 tokens)',
+        tracks: ['tr-in', 'tr-micro', 'tr-out-1'],
+        nodes: ['n-prompt', 'n-router', 'n-micro', 'n-gate'],
+        lines: [
+          { cls: 't-dim', txt: '$ prompt: "Fix typo in EmptyState button"' },
+          { cls: 't-acc', txt: '[kb-router] Tier A Micro (1 file, <20 lines) -> Inline' },
+          { cls: 't-dim', txt: '[edit] src/components/EmptyState.tsx (+1/-1)' },
+          { cls: 't-ok',  txt: '[✓] PASS · 0 spec overhead · 310 tokens used' }
+        ]
+      },
+      ui: {
+        label: 'Tier B · Standard UI Craft (kb-ui)',
+        tracks: ['tr-in', 'tr-ui', 'tr-out-2'],
+        nodes: ['n-prompt', 'n-router', 'n-ui', 'n-gate'],
+        lines: [
+          { cls: 't-dim', txt: '$ prompt: "Design analytics dashboard"' },
+          { cls: 't-acc', txt: '[kb-ui] Loaded DESIGN.md + optical-motion.md + scope=ui' },
+          { cls: 't-dim', txt: '[frontend] Built 4 states + tabular-nums + :focus-visible' },
+          { cls: 't-ok',  txt: '[✓] kobean ui check --strict -> PASS (0 errors, 0 warnings)' },
+          { cls: 't-ok',  txt: '[✓] kobean role verify frontend -> PASS (2 files in bounds)' }
+        ]
+      },
+      deep: {
+        label: 'Tier C · Deep Parallel Organization',
+        tracks: ['tr-in', 'tr-deep', 'tr-out-3'],
+        nodes: ['n-prompt', 'n-router', 'n-deep', 'n-gate'],
+        lines: [
+          { cls: 't-dim', txt: '$ prompt: "Build expiring team invite system"' },
+          { cls: 't-acc', txt: '[kb-spec] Dual-Layer spec.md + STRIDE threats.md -> .beads/' },
+          { cls: 't-dim', txt: '[parallel] backend (src/server/**) + frontend (src/web/**)' },
+          { cls: 't-ok',  txt: '[✓] role verify + betterleaks (0 leaks) + 18/18 tests PASS' },
+          { cls: 't-ok',  txt: '[memory] Saved MEM-005 [auth] -> .kobean/memory.yaml' }
+        ]
       }
-      document.getElementById('engine-panel').innerHTML = ENGINES[key];
-    }
-
-    // 5. Zoom 3: Playbooks Master-Detail
-    const PLAYBOOKS = [
-      { id: 'feature', tag: 'End-to-End', title: 'Build a Feature (Spec -> Ship)', prompt: 'Use kb-router to build an email invitation system with 72h expiring tokens.', steps: ['kb-spec: Ponytail Ultra gate + Dual-Layer spec.md + threats.md', 'kb-plan: OpenAPI/DB contracts + dependency-ordered .beads/ tasks', 'kb-build + kb-review: TDD, role verify, betterleaks & security fp-check'] },
-      { id: 'ui', tag: 'kb-ui', title: 'Minimalist UI/UX Craft', prompt: 'Use kb-ui to design the analytics dashboard following DESIGN.md and optical-motion laws.', steps: ['Read/scaffold DESIGN.md + load references/design/optical-motion.md', 'Build all 4 states (loading CLS=0, empty, error, populated) + :focus-visible', 'Pass kobean ui check (exit 0) + chrome-devtools-mcp 390px–1440px QA'] },
-      { id: 'debug', tag: 'Iron Law', title: 'Root-Cause Debugging', prompt: 'Use kb-debug to investigate this failing test and add a regression test first.', steps: ['Reproduce failure first & trace callers via graphify AST graph', 'Write failing regression test (Red) -> smallest root-cause fix (Green)', 'Cap at 3 retries before escalating; capture repo lesson in memory.yaml'] },
-      { id: 'review', tag: 'Gates', title: 'Pre-PR Review & Security', prompt: 'Use kb-review to audit this branch for bugs, secrets, and UI regressions.', steps: ['Run betterleaks, osv-scanner, kobean role verify & kobean ui check', 'Fan out reviewer, security (fp-check), and a11y-auditor in parallel', 'Enforce max 2 review-fix cycles before escalating to architect/User'] },
-      { id: 'atlas', tag: 'kb-atlas', title: 'Architecture Diagrams & Wiki', prompt: 'Use kb-atlas to map our checkout flow and generate an interactive HTML explainer.', steps: ['Extract ground truth via graphify AST (<= 15 nodes per diagram)', 'Pin HEAD SHA & file:start-end citations in docs/atlas/atlas.json', 'Verify every citation deterministically with kobean atlas check --strict'] },
-      { id: 'mcp', tag: '45 Presets', title: 'Zero-Drift MCP Sync', prompt: 'bunx kobean-skills mcp add figma-context && bunx kobean-skills mcp add agentation', steps: ['Add vetted presets to single source of truth (.kobean/mcp.json)', 'Auto-sync Claude (.mcp.json), Antigravity/Gemini & Codex (TOML)', 'Audit missing .env keys safely with kobean mcp without leaking values'] }
-    ];
-    function renderPlaybooks(activeId) {
-      const nav = document.getElementById('playbook-nav');
-      nav.innerHTML = PLAYBOOKS.map((p) => `
-        <button type="button" class="list-item" role="tab" aria-selected="${p.id === activeId}" onclick="renderPlaybooks('${p.id}')">
-          <span>${p.title}</span><span class="list-item-tag">${p.tag}</span>
-        </button>`).join('');
-      const cur = PLAYBOOKS.find((p) => p.id === activeId) || PLAYBOOKS[0];
-      document.getElementById('playbook-detail').innerHTML = `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-          <h3>${cur.title}</h3><span class="badge badge-accent">${cur.tag}</span>
-        </div>
-        <div class="code-box">
-          <div class="code-box-head"><span>Trigger Prompt / Command</span><button type="button" class="copy-chip" onclick="copyText(${JSON.stringify(cur.prompt)}, this)">Copy</button></div>
-          <pre>${cur.prompt}</pre>
-        </div>
-        <div class="step-strip">
-          ${cur.steps.map((s, i) => `<div class="step-cell"><strong>Step ${i + 1}</strong>${s}</div>`).join('')}
-        </div>`;
-    }
-
-    // 6. Zoom 4: Unified Small Pieces Explorer (10 Skills, 24 Roles, 45 MCPs, 25 CLI)
-    const SKILLS = [
-      { id: 'kb-router', cat: 'Core', desc: 'Classifies requests into Micro/Standard/Deep token tiers, reads project.yaml persona & memory.yaml, and routes pipelines.', cmd: 'bunx kobean-skills skill router' },
-      { id: 'kb-spec', cat: 'Plan', desc: 'Ponytail Ultra existence check, Socratic clarification, Dual-Layer spec.md, and conditional STRIDE threats.md.', cmd: 'bunx kobean-skills skill spec' },
-      { id: 'kb-plan', cat: 'Plan', desc: 'Architecture contracts, data-model.md, Dual-Layer plan.md, and dependency-ordered .beads/ issues via bd.', cmd: 'bunx kobean-skills skill plan' },
-      { id: 'kb-build', cat: 'Build', desc: 'Subagent TDD execution, scoped memory injection, kobean role verify boundary guards, and 7-field YAML handoffs.', cmd: 'bunx kobean-skills skill build' },
-      { id: 'kb-ui', cat: 'Design', desc: 'Minimalist UI craft with DESIGN.md, optical-motion.md, Design MCPs, kobean ui check, and chrome-devtools-mcp QA.', cmd: 'bunx kobean-skills skill ui' },
-      { id: 'kb-atlas', cat: 'Docs', desc: '10-mode <=15-node architecture diagrams, business workflows, HTML explainers, and kobean atlas check citations.', cmd: 'bunx kobean-skills skill atlas' },
-      { id: 'kb-debug', cat: 'Verify', desc: 'Iron Law root-cause debugging: reproduce first, regression test first, 3-retry circuit breaker, memory.yaml capture.', cmd: 'bunx kobean-skills skill debug' },
-      { id: 'kb-review', cat: 'Verify', desc: 'Multi-role review gate: Ponytail diff audit, Trail of Bits fp-check, betterleaks, osv-scanner, and kobean ui check.', cmd: 'bunx kobean-skills skill review' },
-      { id: 'kb-git', cat: 'Ship', desc: 'Branch lifecycle, Conventional Commits, linear rebase on main, safe push, and structured GitHub PR templates.', cmd: 'bunx kobean-skills skill git' },
-      { id: 'kb-ship', cat: 'Ship', desc: 'Release readiness, kobean status & ui check gates, Diataxis docs, ADRs, changelogs, and rollback plans.', cmd: 'bunx kobean-skills skill ship' }
-    ];
-
-    const ROLES = [
-      { id: 'explorer', cat: 'discover', tier: 'flash', sub: 'research', esc: 'architect', retries: 2, scopes: 'global' },
-      { id: 'po', cat: 'spec', tier: 'pro', sub: 'self', esc: 'user', retries: 2, scopes: 'global' },
-      { id: 'threat-modeler', cat: 'spec', tier: 'pro', sub: 'self', esc: 'security', retries: 2, scopes: 'global, auth, api' },
-      { id: 'architect', cat: 'plan', tier: 'pro', sub: 'self', esc: 'po', retries: 2, scopes: 'global, api, db, build' },
-      { id: 'api-designer', cat: 'plan', tier: 'pro', sub: 'self', esc: 'architect', retries: 2, scopes: 'global, api, auth' },
-      { id: 'data-engineer', cat: 'plan', tier: 'pro', sub: 'self', esc: 'architect', retries: 3, scopes: 'global, db, test' },
-      { id: 'ui-ux-designer', cat: 'design', tier: 'pro', sub: 'self', esc: 'po', retries: 2, scopes: 'global, ui' },
-      { id: 'atlas-architect', cat: 'design', tier: 'pro', sub: 'self', esc: 'architect', retries: 2, scopes: 'global' },
-      { id: 'frontend', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', retries: 3, scopes: 'global, ui, test' },
-      { id: 'content-architect', cat: 'build', tier: 'pro', sub: 'self', esc: 'po', retries: 3, scopes: 'global, test' },
-      { id: 'backend', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', retries: 3, scopes: 'global, api, db, auth, test' },
-      { id: 'mobile', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', retries: 3, scopes: 'global, ui, build, test' },
-      { id: 'ml-engineer', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', retries: 3, scopes: 'global, api, test' },
-      { id: 'devops', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', retries: 3, scopes: 'global, build, ci' },
-      { id: 'refactorer', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', retries: 3, scopes: 'global, build, test' },
-      { id: 'debugger', cat: 'verify', tier: 'pro', sub: 'self', esc: 'architect', retries: 3, scopes: 'global, ui, api, db, auth, test, build' },
-      { id: 'reviewer', cat: 'verify', tier: 'pro', sub: 'research', esc: 'architect', retries: 2, scopes: 'global, ui, api, db, auth, test' },
-      { id: 'security', cat: 'verify', tier: 'pro', sub: 'research', esc: 'user', retries: 2, scopes: 'global, auth, api, db, ci' },
-      { id: 'supply-chain', cat: 'verify', tier: 'flash', sub: 'research', esc: 'security', retries: 2, scopes: 'global, build, ci' },
-      { id: 'performance', cat: 'verify', tier: 'flash', sub: 'research', esc: 'architect', retries: 2, scopes: 'global, ui, api, db' },
-      { id: 'a11y-auditor', cat: 'verify', tier: 'flash', sub: 'research', esc: 'ui-ux-designer', retries: 2, scopes: 'global, ui' },
-      { id: 'qa', cat: 'verify', tier: 'pro', sub: 'self', esc: 'po', retries: 3, scopes: 'global, ui, api, test' },
-      { id: 'tech-writer', cat: 'ship', tier: 'flash', sub: 'self', esc: 'po', retries: 2, scopes: 'global' },
-      { id: 'release-manager', cat: 'ship', tier: 'flash', sub: 'self', esc: 'devops', retries: 2, scopes: 'global, build, ci' }
-    ];
-
-    const MCPS = [
-      { id: 'figma-context', cat: 'Design & UI', env: 'FIGMA_API_KEY', desc: 'Extracts clean Figma AutoLayout, spacing, and token trees for one-shot UI implementation.' },
-      { id: 'agentation', cat: 'Design & UI', env: '', desc: 'Live localhost visual annotation toolbar & MCP bridge to pin UI bugs for exact selector fixes.' },
-      { id: 'shadcn', cat: 'Design & UI', env: '', desc: 'Official shadcn/ui component registry inspection and minimalist primitive installation.' },
-      { id: '21st-dev', cat: 'Design & UI', env: 'TWENTY_FIRST_API_KEY', desc: 'Search and pull vetted shadcn-compatible React & Tailwind minimalist UI blocks.' },
-      { id: 'postgres', cat: 'Databases', env: 'DATABASE_URL', desc: 'PostgreSQL query runner and schema introspection.' },
-      { id: 'sqlite', cat: 'Databases', env: '', desc: 'Local SQLite database querying and index inspection.' },
-      { id: 'mysql', cat: 'Databases', env: 'MYSQL_URL', desc: 'MySQL relational query execution and schema analysis.' },
-      { id: 'supabase', cat: 'Databases', env: 'SUPABASE_URL', desc: 'Supabase Postgres tables, Edge Functions, Auth, and Storage.' },
-      { id: 'neon', cat: 'Databases', env: 'NEON_API_KEY', desc: 'Neon serverless Postgres branching and migrations.' },
-      { id: 'redis', cat: 'Databases', env: 'REDIS_URL', desc: 'Redis cache, pub/sub, and data structure inspection.' },
-      { id: 'mongodb', cat: 'Databases', env: 'MONGODB_URI', desc: 'MongoDB collections, aggregation pipelines, and schemas.' },
-      { id: 'clickhouse', cat: 'Databases', env: 'CLICKHOUSE_HOST', desc: 'ClickHouse real-time analytical SQL queries.' },
-      { id: 'pinecone', cat: 'Databases', env: 'PINECONE_API_KEY', desc: 'Managed vector index search and embeddings upsert.' },
-      { id: 'qdrant', cat: 'Databases', env: 'QDRANT_URL', desc: 'Vector similarity search with payload filtering.' },
-      { id: 'github', cat: 'Dev Tools', env: 'GITHUB_TOKEN', desc: 'Pull requests, issues, commits, branches, and search.' },
-      { id: 'gitlab', cat: 'Dev Tools', env: 'GITLAB_TOKEN', desc: 'Merge requests, CI pipelines, and project issues.' },
-      { id: 'linear', cat: 'Dev Tools', env: 'LINEAR_API_KEY', desc: 'Linear issues, cycles, milestones, and backlog triage.' },
-      { id: 'jira', cat: 'Dev Tools', env: 'JIRA_API_TOKEN', desc: 'Atlassian Jira sprints, epics, and board management.' },
-      { id: 'docker', cat: 'Dev Tools', env: '', desc: 'Docker containers, images, compose, and logs.' },
-      { id: 'kubernetes', cat: 'Dev Tools', env: '', desc: 'Cluster pods, deployments, services, and logs.' },
-      { id: 'sentry', cat: 'Dev Tools', env: 'SENTRY_AUTH_TOKEN', desc: 'Production stack traces and issue triage for kb-debug.' },
-      { id: 'postman', cat: 'Dev Tools', env: 'POSTMAN_API_KEY', desc: 'API collections, environments, mocks, and contract tests.' },
-      { id: 'playwright', cat: 'Web & Testing', env: '', desc: 'Headless browser E2E automation and accessibility tree checks.' },
-      { id: 'puppeteer', cat: 'Web & Testing', env: '', desc: 'Browser automation, screenshots, and PDF generation.' },
-      { id: 'chrome-devtools', cat: 'Web & Testing', env: '', desc: 'Live DOM, console logs, network, and Core Web Vitals.' },
-      { id: 'fetch', cat: 'Web & Testing', env: '', desc: 'Fetches web pages into clean, token-efficient Markdown.' },
-      { id: 'brave-search', cat: 'Search & AI', env: 'BRAVE_API_KEY', desc: 'Real-time privacy-preserving web and news search.' },
-      { id: 'exa', cat: 'Search & AI', env: 'EXA_API_KEY', desc: 'Neural search tailored for LLM research retrieval.' },
-      { id: 'tavily', cat: 'Search & AI', env: 'TAVILY_API_KEY', desc: 'Agent-optimized search and fact verification.' },
-      { id: 'memory', cat: 'Search & AI', env: '', desc: 'Persistent associative knowledge graph memory.' },
-      { id: 'arxiv', cat: 'Search & AI', env: '', desc: 'Academic paper search and abstract extraction.' },
-      { id: 'cloudflare', cat: 'Cloud', env: 'CLOUDFLARE_API_TOKEN', desc: 'Workers, KV, D1 SQL, R2 storage, and DNS.' },
-      { id: 'bigquery', cat: 'Cloud', env: '', desc: 'Google Cloud BigQuery datasets and SQL analytics.' },
-      { id: 'aws-kb', cat: 'Cloud', env: 'AWS_ACCESS_KEY_ID', desc: 'AWS Bedrock Knowledge Base vector retrieval.' },
-      { id: 'snowflake', cat: 'Cloud', env: 'SNOWFLAKE_ACCOUNT', desc: 'Snowflake warehouse SQL queries and schemas.' },
-      { id: 'filesystem', cat: 'Productivity', env: '', desc: 'Scoped local directory read/write file access.' },
-      { id: 'slack', cat: 'Productivity', env: 'SLACK_BOT_TOKEN', desc: 'Slack channels, threads, and team notifications.' },
-      { id: 'discord', cat: 'Productivity', env: 'DISCORD_BOT_TOKEN', desc: 'Discord guild channels and community bots.' },
-      { id: 'notion', cat: 'Productivity', env: 'NOTION_API_KEY', desc: 'Notion databases, pages, and doc sync.' },
-      { id: 'google-drive', cat: 'Productivity', env: 'GOOGLE_DRIVE_CLIENT_ID', desc: 'Google Drive search, Docs, and Sheets.' },
-      { id: 'google-maps', cat: 'Productivity', env: 'GOOGLE_MAPS_API_KEY', desc: 'Places, Geocoding, Directions, and Distance Matrix.' },
-      { id: 'resend', cat: 'Productivity', env: 'RESEND_API_KEY', desc: 'Transactional email delivery and templates.' },
-      { id: 'drawio', cat: 'Architecture', env: '', desc: 'Editable draw.io live browser canvas for human+AI diagrams.' },
-      { id: 'deepwiki', cat: 'Architecture', env: '', desc: 'Fetch external open-source GitHub repo wikis as Markdown.' },
-      { id: 'gitdiagram', cat: 'Architecture', env: '', desc: 'Instant interactive architecture diagrams for GitHub repos.' }
-    ];
-
-    const CLIS = [
-      { id: 'kobean init', cat: 'Setup', desc: 'Auto-detects stack into .kobean/project.yaml, preserves local memory/MCPs on --upgrade, and wires 4 agents.', cmd: 'bunx kobean-skills init --upgrade' },
-      { id: 'kobean status', cat: 'Setup', desc: '1-screen org compass showing stack, persona, DESIGN.md, Beads queue, memory count, and next step.', cmd: 'bunx kobean-skills status' },
-      { id: 'kobean memory', cat: 'Setup', desc: 'Manage bounded (<=30) scope-tagged project learnings (list, add, remove, compact).', cmd: 'bunx kobean-skills memory list --scope ui' },
-      { id: 'kobean install', cat: 'Setup', desc: 'Global symlink installation into ~/.gemini, ~/.claude, and ~/.codex.', cmd: 'bunx kobean-skills install' },
-      { id: 'kobean docs', cat: 'Setup', desc: 'Opens this offline-capable documentation portal in your default browser.', cmd: 'bunx kobean-skills docs' },
-      { id: 'kobean role verify', cat: 'Gates', desc: 'Verifies tracked, staged, and untracked git changes against role writes/forbidden globs + project.yaml.', cmd: 'bunx kobean-skills role verify frontend' },
-      { id: 'kobean ui check', cat: 'Gates', desc: 'Zero-dep accessibility (alt, :focus-visible) & anti-slop gate with DESIGN.md hex allowlisting.', cmd: 'bunx kobean-skills ui check --strict' },
-      { id: 'kobean atlas check', cat: 'Gates', desc: 'Verifies every file:start-end citation in docs/atlas/ and detects git freshness drift.', cmd: 'bunx kobean-skills atlas check --strict' },
-      { id: 'kobean atlas status', cat: 'Gates', desc: 'Reports docs/atlas coverage, pinned SHA vs HEAD, and graphify AST index state.', cmd: 'bunx kobean-skills atlas status' },
-      { id: 'kobean atlas pr-check', cat: 'Gates', desc: 'Evaluates 3-dot merge-base diff materiality for PR architecture delta diagrams.', cmd: 'bunx kobean-skills atlas pr-check --json' },
-      { id: 'kobean pr-template', cat: 'Gates', desc: 'Scaffolds .github/pull_request_template.md with Beads IDs and verification proof.', cmd: 'bunx kobean-skills pr-template' },
-      { id: 'kobean doctor', cat: 'Gates', desc: 'Audits companion CLIs (bd, betterleaks, graphify, osv-scanner) and global agent discovery.', cmd: 'bunx kobean-skills doctor' },
-      { id: 'kobean mcp', cat: 'MCP', desc: 'Audits configured connectors, 4-agent sync status, and missing .env keys safely.', cmd: 'bunx kobean-skills mcp' },
-      { id: 'kobean mcp marketplace', cat: 'MCP', desc: 'Browse all 45 pre-vetted MCP presets across 8 categories (including Design & UI).', cmd: 'bunx kobean-skills mcp marketplace design' },
-      { id: 'kobean mcp search', cat: 'MCP', desc: 'Fuzzy search across all 45 vetted MCP connectors by keyword or provider.', cmd: 'bunx kobean-skills mcp search figma' },
-      { id: 'kobean mcp add', cat: 'MCP', desc: 'Adds a preset or custom MCP server to .kobean/mcp.json and syncs all 4 agents.', cmd: 'bunx kobean-skills mcp add shadcn' },
-      { id: 'kobean mcp remove', cat: 'MCP', desc: 'Removes an MCP server cleanly across all synced agent config files.', cmd: 'bunx kobean-skills mcp remove postgres' },
-      { id: 'kobean mcp sync', cat: 'MCP', desc: 'Re-compiles .kobean/mcp.json into Claude, Antigravity, Gemini, and Codex configs.', cmd: 'bunx kobean-skills mcp sync' },
-      { id: 'kobean help', cat: 'Inspect', desc: 'Context-aware manual displaying arguments, flags, and examples for any command.', cmd: 'bunx kobean-skills help' },
-      { id: 'kobean skills', cat: 'Inspect', desc: 'Lists all 10 progressive entry skills with concise summaries.', cmd: 'bunx kobean-skills skills' },
-      { id: 'kobean skill <name>', cat: 'Inspect', desc: 'Prints the complete SKILL.md runbook for any entry skill.', cmd: 'bunx kobean-skills skill ui' },
-      { id: 'kobean roles', cat: 'Inspect', desc: 'Lists all 24 specialist role contracts grouped by phase.', cmd: 'bunx kobean-skills roles build' },
-      { id: 'kobean role <name>', cat: 'Inspect', desc: 'Prints a role YAML contract including escalates_to, max_retries, and writes globs.', cmd: 'bunx kobean-skills role frontend' },
-      { id: 'kobean playbooks', cat: 'Inspect', desc: 'Lists all core engineering playbooks from GUIDE.md.', cmd: 'bunx kobean-skills playbooks' },
-      { id: 'kobean playbook <name>', cat: 'Inspect', desc: 'Extracts and prints a specific workflow playbook in your terminal.', cmd: 'bunx kobean-skills playbook ui' }
-    ];
-
-    const CLI_DEMOS = {
-      status: '==> KobeanSkills Status (my-app)\n  Archetype / Persona: fullstack-web / auto\n  Design Specs:        DESIGN.md [✓] | PRODUCT.md [✓]\n  Project Memory:      4/30 scoped rules (.kobean/memory.yaml)\n  Beads Queue:         2 ready (next: bd-102)\n  Next Compass:        Run `kb-build` on bd-102 or `kobean ui check` before PR.',
-      roleverify: '[✓] role verify (frontend): 2 changed file(s) within boundaries.\n  Checked:    src/components/InviteModal.tsx, tests/web/InviteModal.test.tsx\n  Violations: 0 (escalates_to: architect)',
-      uicheck: '==> KobeanSkills UI Check (14 file(s) scanned)\n  Allowlist: DESIGN.md tokens loaded\n  Result:    PASS (0 error(s), 0 warning(s))',
-      memory: '==> Project Memory (2/30 entries, scope=ui)\n  MEM-001 [ui] (hits:3) Modals -> Use native <dialog>; never attach manual Escape listeners.\n  MEM-004 [global] (hits:2) Tests -> Run vitest with --run in CI.',
-      atlas: '==> Verifying Codebase Atlas in /repo/docs/atlas ...\n  Citations:  97 verified · 0 missing · 0 out-of-range · 0 path escapes\n  [✓] PASS — All atlas citations and line bounds verified.'
     };
-    function showCliDemo(key, btn) {
-      if (btn) btn.parentElement.querySelectorAll('.pill-tab').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-      document.getElementById('cli-demo-out').textContent = CLI_DEMOS[key];
-    }
+    let activeSim = 'micro';
+    let simTimers = [];
+    function runSim(key, btn) {
+      activeSim = key;
+      simTimers.forEach(clearTimeout); simTimers = [];
+      if (btn) btn.parentElement.querySelectorAll('.scen-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
 
-    let explorerTab = 'skills';
-    let explorerCat = 'all';
+      const sim = SIMS[key];
+      document.getElementById('term-label').textContent = sim.label;
+      document.querySelectorAll('.svg-track').forEach((t) => t.classList.remove('active'));
+      document.querySelectorAll('.svg-node').forEach((n) => { n.classList.remove('active', 'done'); n.classList.add('dim'); });
 
-    function setExplorerTab(tab, btn) {
-      explorerTab = tab;
-      explorerCat = 'all';
-      document.getElementById('explorer-search').value = '';
-      if (btn) btn.closest('.seg-bar').querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-      document.getElementById('cli-preview-wrap').hidden = (tab !== 'cli');
-      renderExplorer();
-    }
-
-    function setExplorerCat(cat) {
-      explorerCat = cat;
-      renderExplorer();
-    }
-
-    function renderExplorer() {
-      const q = (document.getElementById('explorer-search').value || '').toLowerCase().trim();
-      const source = explorerTab === 'skills' ? SKILLS : explorerTab === 'roles' ? ROLES : explorerTab === 'mcp' ? MCPS : CLIS;
-      const cats = ['all', ...Array.from(new Set(source.map((x) => x.cat)))];
-
-      document.getElementById('explorer-chips').innerHTML = cats.map((c) => `
-        <button type="button" class="chip" aria-pressed="${c === explorerCat}" onclick="setExplorerCat('${c}')">${c === 'all' ? 'All (' + source.length + ')' : c}</button>`).join('');
-
-      const filtered = source.filter((item) => {
-        const okCat = explorerCat === 'all' || item.cat === explorerCat;
-        const okQ = !q || JSON.stringify(item).toLowerCase().includes(q);
-        return okCat && okQ;
+      sim.tracks.forEach((id) => { const el = document.getElementById(id); if (el) el.classList.add('active'); });
+      sim.nodes.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('dim');
+        simTimers.push(setTimeout(() => {
+          el.classList.add(idx === sim.nodes.length - 1 ? 'done' : 'active');
+        }, idx * 140));
       });
 
-      document.getElementById('explorer-count').textContent = `Showing ${filtered.length} of ${source.length}`;
-      const grid = document.getElementById('explorer-grid');
+      const term = document.getElementById('term-lines');
+      term.innerHTML = '';
+      sim.lines.forEach((l, i) => {
+        simTimers.push(setTimeout(() => {
+          const div = document.createElement('div');
+          div.className = 't-line ' + l.cls;
+          div.textContent = l.txt;
+          term.appendChild(div);
+        }, i * 160));
+      });
+    }
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center; color:var(--ink-muted);">No items match "${q}".</div>`;
-        return;
-      }
+    // Stage 2: UI Craft Before/After Interactive Demo
+    function setUiDemo(mode, btn) {
+      if (btn) btn.parentElement.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      const box = document.getElementById('ui-preview-box');
+      const badge = document.getElementById('ui-gate-badge');
+      const list = document.getElementById('ui-gate-list');
 
-      grid.innerHTML = filtered.map((item) => {
-        if (explorerTab === 'roles') {
-          const cmd = `bunx kobean-skills role ${item.id}`;
-          return `
-            <article class="item-card">
-              <div>
-                <div class="card-top">
-                  <span class="badge">${item.id}</span>
-                  <span class="badge ${item.tier === 'pro' ? 'badge-accent' : 'badge-info'}">${item.tier} · ${item.sub}</span>
-                </div>
-                <div class="item-meta">Phase: ${item.cat} · Escalates: ${item.esc} · Retries: ${item.retries}</div>
-                <div class="item-meta">Memory: [${item.scopes}]</div>
-              </div>
-              <button type="button" class="cmd-copy-btn" onclick="copyText('${cmd}', this.querySelector('.cmd-lbl'))">
-                <span class="cmd-txt">${cmd}</span><span class="cmd-lbl">Copy</span>
-              </button>
-            </article>`;
-        }
-        if (explorerTab === 'mcp') {
-          const cmd = `bunx kobean-skills mcp add ${item.id}`;
-          return `
-            <article class="item-card">
-              <div>
-                <div class="card-top">
-                  <span class="badge">${item.id}</span>
-                  <span class="badge ${item.env ? 'badge-accent' : 'badge-ok'}">${item.env ? 'Env: ' + item.env : 'Zero Config'}</span>
-                </div>
-                <p class="item-desc">${item.desc}</p>
-              </div>
-              <button type="button" class="cmd-copy-btn" onclick="copyText('${cmd}', this.querySelector('.cmd-lbl'))">
-                <span class="cmd-txt">${cmd}</span><span class="cmd-lbl">Copy</span>
-              </button>
-            </article>`;
-        }
-        return `
-          <article class="item-card">
-            <div>
-              <div class="card-top">
-                <span class="badge">${item.id}</span>
-                <span class="badge badge-info">${item.cat}</span>
-              </div>
-              <p class="item-desc">${item.desc}</p>
+      if (mode === 'before') {
+        box.innerHTML = `
+          <div class="mock-card mock-slop">
+            <div style="font-size:11px; opacity:0.8; text-transform:uppercase;">AI Magic Metrics</div>
+            <div style="font-size:24px; font-weight:800; margin:6px 0;">$48,290</div>
+            <p style="font-size:12.5px; opacity:0.85; margin-bottom:14px;">Unleash next-gen velocity with seamless cloud synergy.</p>
+            <div style="display:inline-block; padding:8px 14px; border-radius:14px; background:#a855f7; font-size:12.5px; font-weight:700;">Get Started Now</div>
+          </div>`;
+        badge.className = 'badge badge-danger'; badge.textContent = 'FAIL · 3 errors';
+        list.innerHTML = `
+          <div class="gate-row"><span><code>UI-SLOP-002</code> Generic neon purple gradient</span><span class="badge badge-danger">ERROR</span></div>
+          <div class="gate-row"><span><code>UI-A11Y-002</code> Non-focusable button / missing ring</span><span class="badge badge-danger">ERROR</span></div>
+          <div class="gate-row"><span><code>OPTICAL-01</code> Nested 14px radius mismatch</span><span class="badge badge-accent">WARN</span></div>`;
+      } else {
+        box.innerHTML = `
+          <div class="mock-card mock-clean">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12px; color:var(--ink-3); font-weight:500;">Monthly Recurring Revenue</span>
+              <span class="badge badge-ok">+12.4%</span>
             </div>
-            <button type="button" class="cmd-copy-btn" onclick="copyText('${item.cmd}', this.querySelector('.cmd-lbl'))">
-              <span class="cmd-txt">${item.cmd}</span><span class="cmd-lbl">Copy</span>
-            </button>
-          </article>`;
+            <div style="font-family:var(--mono); font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; margin:8px 0 4px;">$48,290</div>
+            <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:14px;">Updated 2m ago · 142 active teams</p>
+            <button type="button" style="width:100%; padding:8px 12px; border-radius:8px; border:1px solid var(--border-strong); background:var(--ink); color:var(--bg); font-size:12.5px; font-weight:600; cursor:pointer;">Export CSV</button>
+          </div>`;
+        badge.className = 'badge badge-ok'; badge.textContent = 'PASS · 0 errors';
+        list.innerHTML = `
+          <div class="gate-row"><span><code>DESIGN.md</code> Tinted surface + hairline border</span><span class="badge badge-ok">PASS</span></div>
+          <div class="gate-row"><span><code>UI-A11Y-002</code> Semantic button + :focus-visible ring</span><span class="badge badge-ok">PASS</span></div>
+          <div class="gate-row"><span><code>OPTICAL-01</code> Concentric radii (14px outer / 8px inner)</span><span class="badge badge-ok">PASS</span></div>`;
+      }
+    }
+
+    // Stage 3: Live Dual-Layer Persona Switcher
+    const PERSONAS = {
+      executive: {
+        file: 'specs/001-invites/spec.md · Layer 1 (executive)',
+        tokens: '~75 tokens',
+        html: `<ul class="doc-bullets">
+          <li><strong>Outcome:</strong> Workspace admins invite teammates by email with 1-click onboarding.</li>
+          <li><strong>Expiry Rule:</strong> Unused invite links expire after 72 hours and offer a 1-click "Request New Link" screen instead of a dead 404.</li>
+          <li><strong>Scope Cut:</strong> Bulk CSV upload deferred to v2 so v1 ships in 1 sprint.</li>
+        </ul>`
+      },
+      designer: {
+        file: 'specs/001-invites/spec.md · Layer 1 (designer)',
+        tokens: '~85 tokens',
+        html: `<ul class="doc-bullets">
+          <li><strong>4 Required States:</strong> Skeleton table row (<code>CLS = 0</code>), Empty team state with primary CTA, Inline error banner with retry, and Populated list.</li>
+          <li><strong>Geometry:</strong> Native <code>&lt;dialog&gt;</code> modal (<code>16px</code> radius, <code>8px</code> inset controls, <code>:focus-visible</code> trap).</li>
+          <li><strong>Motion:</strong> <code>180ms</code> ease-out fade/scale from <code>0.96</code>; zero bounce on dropdowns.</li>
+        </ul>`
+      },
+      engineer: {
+        file: 'specs/001-invites/spec.md · Layer 1 (engineer)',
+        tokens: '~95 tokens',
+        html: `<ul class="doc-bullets">
+          <li><strong>Invariant:</strong> Single-use SHA-256 hashed tokens stored in <code>team_invites</code> with partial unique index on <code>(org_id, email) WHERE accepted_at IS NULL</code>.</li>
+          <li><strong>Security:</strong> Rate-limit <code>POST /api/invites</code> (10 req/min/org) + RBAC admin check.</li>
+          <li><strong>TDD Proof:</strong> Red-phase tests in <code>tests/server/invites.test.ts</code> cover replay &amp; expiry.</li>
+        </ul>`
+      },
+      ai: {
+        file: 'specs/001-invites/spec.md · Layer 2 (AI Machine Contract)',
+        tokens: 'Zero prose',
+        html: `<pre class="doc-code">spec_id: "001-invites"
+owners: { data: "data-engineer", api: "backend", ui: "frontend" }
+invariants:
+  - token_ttl_hours: 72
+  - hash_alg: "sha256"
+  - unique_pending: ["org_id", "email"]
+gates: ["kobean role verify", "kobean ui check --strict", "betterleaks"]</pre>`
+      }
+    };
+    function setPersona(key, btn) {
+      if (btn) btn.parentElement.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      const p = PERSONAS[key];
+      document.getElementById('persona-file').textContent = p.file;
+      document.getElementById('persona-tokens').textContent = p.tokens;
+      document.getElementById('persona-body').innerHTML = p.html;
+    }
+
+    // Stage 4: Small Pieces Data (10 Skills, 24 Roles, 45 MCPs, 25 CLI)
+    const SKILLS = [
+      { id: 'kb-router', cat: 'Core', desc: 'Micro/Standard/Deep token routing, project.yaml persona & memory.yaml.', cmd: 'bunx kobean-skills skill router' },
+      { id: 'kb-spec', cat: 'Plan', desc: 'Ponytail Ultra gate, Dual-Layer spec.md, and conditional STRIDE threats.', cmd: 'bunx kobean-skills skill spec' },
+      { id: 'kb-plan', cat: 'Plan', desc: 'OpenAPI/DB contracts, plan.md, and dependency-ordered .beads/ tasks.', cmd: 'bunx kobean-skills skill plan' },
+      { id: 'kb-build', cat: 'Build', desc: 'TDD subagent execution, kobean role verify, and 7-field YAML handoffs.', cmd: 'bunx kobean-skills skill build' },
+      { id: 'kb-ui', cat: 'Design', desc: 'DESIGN.md + optical-motion.md + Design MCPs + kobean ui check.', cmd: 'bunx kobean-skills skill ui' },
+      { id: 'kb-atlas', cat: 'Docs', desc: '<=15-node architecture diagrams, HTML explainers & kobean atlas check.', cmd: 'bunx kobean-skills skill atlas' },
+      { id: 'kb-debug', cat: 'Verify', desc: 'Reproduce first, regression test first, 3-retry cap & memory capture.', cmd: 'bunx kobean-skills skill debug' },
+      { id: 'kb-review', cat: 'Verify', desc: 'Ponytail diff review, Trail of Bits fp-check, betterleaks & ui check.', cmd: 'bunx kobean-skills skill review' },
+      { id: 'kb-git', cat: 'Ship', desc: 'Branch lifecycle, Conventional Commits, linear rebase & clean PRs.', cmd: 'bunx kobean-skills skill git' },
+      { id: 'kb-ship', cat: 'Ship', desc: 'kobean status & ui check gates, changelogs, ADRs & rollback plans.', cmd: 'bunx kobean-skills skill ship' }
+    ];
+    const ROLES = [
+      { id: 'explorer', cat: 'discover', tier: 'flash', sub: 'research', esc: 'architect', scopes: 'global' },
+      { id: 'po', cat: 'spec', tier: 'pro', sub: 'self', esc: 'user', scopes: 'global' },
+      { id: 'threat-modeler', cat: 'spec', tier: 'pro', sub: 'self', esc: 'security', scopes: 'global, auth, api' },
+      { id: 'architect', cat: 'plan', tier: 'pro', sub: 'self', esc: 'po', scopes: 'global, api, db, build' },
+      { id: 'api-designer', cat: 'plan', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, api, auth' },
+      { id: 'data-engineer', cat: 'plan', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, db, test' },
+      { id: 'ui-ux-designer', cat: 'design', tier: 'pro', sub: 'self', esc: 'po', scopes: 'global, ui' },
+      { id: 'atlas-architect', cat: 'design', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global' },
+      { id: 'frontend', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, ui, test' },
+      { id: 'content-architect', cat: 'build', tier: 'pro', sub: 'self', esc: 'po', scopes: 'global, test' },
+      { id: 'backend', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, api, db, auth, test' },
+      { id: 'mobile', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, ui, build, test' },
+      { id: 'ml-engineer', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, api, test' },
+      { id: 'devops', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, build, ci' },
+      { id: 'refactorer', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, build, test' },
+      { id: 'debugger', cat: 'verify', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, ui, api, db, auth, test' },
+      { id: 'reviewer', cat: 'verify', tier: 'pro', sub: 'research', esc: 'architect', scopes: 'global, ui, api, db, auth, test' },
+      { id: 'security', cat: 'verify', tier: 'pro', sub: 'research', esc: 'user', scopes: 'global, auth, api, db, ci' },
+      { id: 'supply-chain', cat: 'verify', tier: 'flash', sub: 'research', esc: 'security', scopes: 'global, build, ci' },
+      { id: 'performance', cat: 'verify', tier: 'flash', sub: 'research', esc: 'architect', scopes: 'global, ui, api, db' },
+      { id: 'a11y-auditor', cat: 'verify', tier: 'flash', sub: 'research', esc: 'ui-ux-designer', scopes: 'global, ui' },
+      { id: 'qa', cat: 'verify', tier: 'pro', sub: 'self', esc: 'po', scopes: 'global, ui, api, test' },
+      { id: 'tech-writer', cat: 'ship', tier: 'flash', sub: 'self', esc: 'po', scopes: 'global' },
+      { id: 'release-manager', cat: 'ship', tier: 'flash', sub: 'self', esc: 'devops', scopes: 'global, build, ci' }
+    ];
+    const MCPS = [
+      { id: 'figma-context', cat: 'Design & UI', env: 'FIGMA_API_KEY', desc: 'Clean Figma AutoLayout, spacing & token trees.' },
+      { id: 'agentation', cat: 'Design & UI', env: '', desc: 'Localhost visual pin-to-fix annotation bridge.' },
+      { id: 'shadcn', cat: 'Design & UI', env: '', desc: 'Official shadcn/ui minimalist component registry.' },
+      { id: '21st-dev', cat: 'Design & UI', env: 'TWENTY_FIRST_API_KEY', desc: 'Vetted React & Tailwind UI component blocks.' },
+      { id: 'postgres', cat: 'Databases', env: 'DATABASE_URL', desc: 'PostgreSQL query runner & schema inspector.' },
+      { id: 'sqlite', cat: 'Databases', env: '', desc: 'Local SQLite querying & index inspection.' },
+      { id: 'mysql', cat: 'Databases', env: 'MYSQL_URL', desc: 'MySQL relational queries & schema analysis.' },
+      { id: 'supabase', cat: 'Databases', env: 'SUPABASE_URL', desc: 'Supabase Postgres, Auth, Edge Functions & Storage.' },
+      { id: 'neon', cat: 'Databases', env: 'NEON_API_KEY', desc: 'Neon serverless Postgres branching & migrations.' },
+      { id: 'redis', cat: 'Databases', env: 'REDIS_URL', desc: 'Redis cache, pub/sub & key inspection.' },
+      { id: 'mongodb', cat: 'Databases', env: 'MONGODB_URI', desc: 'MongoDB collections & aggregation pipelines.' },
+      { id: 'clickhouse', cat: 'Databases', env: 'CLICKHOUSE_HOST', desc: 'ClickHouse real-time analytical SQL.' },
+      { id: 'pinecone', cat: 'Databases', env: 'PINECONE_API_KEY', desc: 'Managed vector index search & embeddings.' },
+      { id: 'qdrant', cat: 'Databases', env: 'QDRANT_URL', desc: 'Vector similarity search with payload filters.' },
+      { id: 'github', cat: 'Dev Tools', env: 'GITHUB_TOKEN', desc: 'PRs, issues, commits, branches & repo search.' },
+      { id: 'gitlab', cat: 'Dev Tools', env: 'GITLAB_TOKEN', desc: 'Merge requests, CI pipelines & project issues.' },
+      { id: 'linear', cat: 'Dev Tools', env: 'LINEAR_API_KEY', desc: 'Linear cycles, issues & backlog triage.' },
+      { id: 'jira', cat: 'Dev Tools', env: 'JIRA_API_TOKEN', desc: 'Jira epics, sprints & engineering boards.' },
+      { id: 'docker', cat: 'Dev Tools', env: '', desc: 'Containers, images, compose & logs.' },
+      { id: 'kubernetes', cat: 'Dev Tools', env: '', desc: 'Pods, deployments, services & cluster logs.' },
+      { id: 'sentry', cat: 'Dev Tools', env: 'SENTRY_AUTH_TOKEN', desc: 'Production stack traces & error triage.' },
+      { id: 'postman', cat: 'Dev Tools', env: 'POSTMAN_API_KEY', desc: 'API collections, mocks & contract tests.' },
+      { id: 'playwright', cat: 'Web & Testing', env: '', desc: 'Headless browser E2E & accessibility trees.' },
+      { id: 'puppeteer', cat: 'Web & Testing', env: '', desc: 'Browser automation, screenshots & PDFs.' },
+      { id: 'chrome-devtools', cat: 'Web & Testing', env: '', desc: 'Live DOM, console logs & Core Web Vitals.' },
+      { id: 'fetch', cat: 'Web & Testing', env: '', desc: 'Web pages converted to clean Markdown.' },
+      { id: 'brave-search', cat: 'Search & AI', env: 'BRAVE_API_KEY', desc: 'Privacy-preserving web & news search.' },
+      { id: 'exa', cat: 'Search & AI', env: 'EXA_API_KEY', desc: 'Neural search tailored for LLM retrieval.' },
+      { id: 'tavily', cat: 'Search & AI', env: 'TAVILY_API_KEY', desc: 'Agent search & fact verification.' },
+      { id: 'memory', cat: 'Search & AI', env: '', desc: 'Associative knowledge graph memory.' },
+      { id: 'arxiv', cat: 'Search & AI', env: '', desc: 'Academic paper search & abstracts.' },
+      { id: 'cloudflare', cat: 'Cloud', env: 'CLOUDFLARE_API_TOKEN', desc: 'Workers, KV, D1 SQL, R2 & DNS.' },
+      { id: 'bigquery', cat: 'Cloud', env: '', desc: 'Google Cloud BigQuery datasets & SQL.' },
+      { id: 'aws-kb', cat: 'Cloud', env: 'AWS_ACCESS_KEY_ID', desc: 'AWS Bedrock Knowledge Base retrieval.' },
+      { id: 'snowflake', cat: 'Cloud', env: 'SNOWFLAKE_ACCOUNT', desc: 'Snowflake warehouse SQL & schemas.' },
+      { id: 'filesystem', cat: 'Productivity', env: '', desc: 'Scoped local directory file access.' },
+      { id: 'slack', cat: 'Productivity', env: 'SLACK_BOT_TOKEN', desc: 'Slack channels, threads & notifications.' },
+      { id: 'discord', cat: 'Productivity', env: 'DISCORD_BOT_TOKEN', desc: 'Discord guild channels & bots.' },
+      { id: 'notion', cat: 'Productivity', env: 'NOTION_API_KEY', desc: 'Notion databases & page sync.' },
+      { id: 'google-drive', cat: 'Productivity', env: 'GOOGLE_DRIVE_CLIENT_ID', desc: 'Google Drive search, Docs & Sheets.' },
+      { id: 'google-maps', cat: 'Productivity', env: 'GOOGLE_MAPS_API_KEY', desc: 'Places, Geocoding & Directions API.' },
+      { id: 'resend', cat: 'Productivity', env: 'RESEND_API_KEY', desc: 'Transactional email delivery & templates.' },
+      { id: 'drawio', cat: 'Architecture', env: '', desc: 'Editable draw.io live browser canvas.' },
+      { id: 'deepwiki', cat: 'Architecture', env: '', desc: 'External GitHub repo wikis as Markdown.' },
+      { id: 'gitdiagram', cat: 'Architecture', env: '', desc: 'Instant GitHub architecture diagrams.' }
+    ];
+    const CLIS = [
+      { id: 'kobean init', cat: 'Setup', desc: 'Auto-sense stack into project.yaml; upgrade-safe.', cmd: 'bunx kobean-skills init --upgrade' },
+      { id: 'kobean status', cat: 'Setup', desc: '1-screen org compass: stack, Beads, memory, next step.', cmd: 'bunx kobean-skills status' },
+      { id: 'kobean memory', cat: 'Setup', desc: 'Manage <=30 scoped repo learnings (list/add/compact).', cmd: 'bunx kobean-skills memory list --scope ui' },
+      { id: 'kobean install', cat: 'Setup', desc: 'Global symlink setup for Antigravity, Claude & Codex.', cmd: 'bunx kobean-skills install' },
+      { id: 'kobean docs', cat: 'Setup', desc: 'Open offline interactive docs portal.', cmd: 'bunx kobean-skills docs' },
+      { id: 'kobean role verify', cat: 'Gates', desc: 'Verify git diff stays inside role writes/forbidden globs.', cmd: 'bunx kobean-skills role verify frontend' },
+      { id: 'kobean ui check', cat: 'Gates', desc: 'Deterministic a11y & anti-slop gate with DESIGN.md.', cmd: 'bunx kobean-skills ui check --strict' },
+      { id: 'kobean atlas check', cat: 'Gates', desc: 'Verify docs/atlas file:line citations & git drift.', cmd: 'bunx kobean-skills atlas check --strict' },
+      { id: 'kobean atlas status', cat: 'Gates', desc: 'Report docs/atlas coverage & pinned HEAD SHA.', cmd: 'bunx kobean-skills atlas status' },
+      { id: 'kobean atlas pr-check', cat: 'Gates', desc: 'Check 3-dot merge-base diff materiality.', cmd: 'bunx kobean-skills atlas pr-check --json' },
+      { id: 'kobean pr-template', cat: 'Gates', desc: 'Scaffold clean GitHub PR template.', cmd: 'bunx kobean-skills pr-template' },
+      { id: 'kobean doctor', cat: 'Gates', desc: 'Verify bd, betterleaks, graphify & agent wiring.', cmd: 'bunx kobean-skills doctor' },
+      { id: 'kobean mcp', cat: 'MCP', desc: 'Audit active connectors & 4-agent sync status.', cmd: 'bunx kobean-skills mcp' },
+      { id: 'kobean mcp marketplace', cat: 'MCP', desc: 'Browse all 45 presets across 8 categories.', cmd: 'bunx kobean-skills mcp marketplace design' },
+      { id: 'kobean mcp search', cat: 'MCP', desc: 'Search 45 MCP presets by keyword.', cmd: 'bunx kobean-skills mcp search figma' },
+      { id: 'kobean mcp add', cat: 'MCP', desc: 'Add MCP server & sync all 4 agents.', cmd: 'bunx kobean-skills mcp add shadcn' },
+      { id: 'kobean mcp remove', cat: 'MCP', desc: 'Remove MCP server across all 4 agents.', cmd: 'bunx kobean-skills mcp remove postgres' },
+      { id: 'kobean mcp sync', cat: 'MCP', desc: 'Compile .kobean/mcp.json to JSON & TOML.', cmd: 'bunx kobean-skills mcp sync' },
+      { id: 'kobean help', cat: 'Inspect', desc: 'Context-aware CLI manual.', cmd: 'bunx kobean-skills help' },
+      { id: 'kobean skills', cat: 'Inspect', desc: 'List all 10 progressive entry skills.', cmd: 'bunx kobean-skills skills' },
+      { id: 'kobean skill <name>', cat: 'Inspect', desc: 'Print complete SKILL.md runbook.', cmd: 'bunx kobean-skills skill ui' },
+      { id: 'kobean roles', cat: 'Inspect', desc: 'List all 24 specialist roles by phase.', cmd: 'bunx kobean-skills roles build' },
+      { id: 'kobean role <name>', cat: 'Inspect', desc: 'Print role YAML contract & escalation rules.', cmd: 'bunx kobean-skills role frontend' },
+      { id: 'kobean playbooks', cat: 'Inspect', desc: 'List core engineering playbooks.', cmd: 'bunx kobean-skills playbooks' },
+      { id: 'kobean playbook <name>', cat: 'Inspect', desc: 'Print a specific workflow playbook.', cmd: 'bunx kobean-skills playbook ui' }
+    ];
+
+    let expTab = 'skills', expCat = 'all';
+    function setExp(t, btn) {
+      expTab = t; expCat = 'all';
+      document.getElementById('exp-search').value = '';
+      if (btn) btn.parentElement.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      renderExp();
+    }
+    function setExpCat(c) { expCat = c; renderExp(); }
+    function renderExp() {
+      const q = (document.getElementById('exp-search').value || '').toLowerCase().trim();
+      const src = expTab === 'skills' ? SKILLS : expTab === 'roles' ? ROLES : expTab === 'mcp' ? MCPS : CLIS;
+      const cats = ['all', ...Array.from(new Set(src.map((x) => x.cat)))];
+      document.getElementById('exp-chips').innerHTML = cats.map((c) => `
+        <button type="button" class="chip" aria-pressed="${c === expCat}" onclick="setExpCat('${c}')">${c === 'all' ? 'All (' + src.length + ')' : c}</button>`).join('');
+      const list = src.filter((x) => (expCat === 'all' || x.cat === expCat) && (!q || JSON.stringify(x).toLowerCase().includes(q)));
+      document.getElementById('exp-count').textContent = `${list.length} / ${src.length}`;
+      const grid = document.getElementById('exp-grid');
+      if (!list.length) { grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--ink-3);">No matches for "${q}".</div>`; return; }
+      grid.innerHTML = list.map((x) => {
+        const cmd = expTab === 'roles' ? `bunx kobean-skills role ${x.id}` : expTab === 'mcp' ? `bunx kobean-skills mcp add ${x.id}` : x.cmd;
+        const rightBadge = expTab === 'roles'
+          ? `<span class="badge ${x.tier === 'pro' ? 'badge-accent' : 'badge-info'}">${x.tier} · ${x.sub}</span>`
+          : expTab === 'mcp'
+            ? `<span class="badge ${x.env ? 'badge-accent' : 'badge-ok'}">${x.env ? x.env : 'Zero Config'}</span>`
+            : `<span class="badge badge-info">${x.cat}</span>`;
+        const body = expTab === 'roles'
+          ? `<div class="mini-meta">Escalates → ${x.esc} · Scopes: [${x.scopes}]</div>`
+          : `<p class="mini-desc">${x.desc}</p>`;
+        return `<article class="mini-card">
+          <div><div class="mini-card-head"><span class="badge">${x.id}</span>${rightBadge}</div>${body}</div>
+          <button type="button" class="cmd-pill" onclick="copyText('${cmd}', this.lastElementChild)"><span>${cmd}</span><span>Copy</span></button>
+        </article>`;
       }).join('');
     }
 
-    // 7. Zoom 5: Project Anatomy Explorer
-    const ANATOMY = [
-      { id: 'project', path: '.kobean/project.yaml', badge: 'Preserved', owner: 'kobean init (Auto-Sense)', desc: 'Auto-detected stack, test runner, human persona (auto/executive/designer/engineer), and custom role folder overrides. Never overwritten on upgrades.' },
-      { id: 'memory', path: '.kobean/memory.yaml', badge: 'Preserved', owner: 'kb-debug / kb-review / User', desc: 'Bounded (<= 30) single-line institutional learnings tagged by scope (global, ui, api, db, auth, test, build, ci). Compacted via kobean memory compact.' },
-      { id: 'design', path: 'DESIGN.md', badge: 'Preserved', owner: 'ui-ux-designer / User', desc: 'Primary visual identity & semantic token spec (compatible with google-labs-code/design.md & awesome-design-md). Automatically allowlists brand hex tokens in kobean ui check.' },
-      { id: 'doctrine', path: '.kobean/doctrine.md', badge: 'Upgradable', owner: 'KobeanSkills Engine', desc: 'Binding constitution defining authority hierarchy, 3-Tier Token Budgeting, Dual-Layer Persona outputs, circuit breakers, and hard ship gates.' },
-      { id: 'roles', path: '.kobean/roles/*.yaml', badge: 'Upgradable', owner: 'KobeanSkills Engine', desc: '24 portable specialist contracts declaring model_tier, subagent_type, writes/forbidden globs, escalates_to, max_retries, and memory_scopes.' },
-      { id: 'mcp', path: '.kobean/mcp.json', badge: 'Preserved', owner: 'kobean mcp', desc: 'Single source of truth for MCP servers compiled cleanly into .mcp.json (Claude), .agents/mcp.json (Antigravity/Gemini), and .codex/config.toml (Codex).' },
-      { id: 'beads', path: '.beads/', badge: 'Task Graph', owner: 'bd CLI ONLY', desc: 'Single source of truth for dependency-ordered tasks and ready queues. Replaces ad-hoc tasks.md and progress.md files.' }
+    // Raycast-style ⌘K Palette
+    const ALL_CMDK = [
+      ...SKILLS.map((x) => ({ type: 'Skill', id: x.id, desc: x.desc, cmd: x.cmd })),
+      ...ROLES.map((x) => ({ type: 'Role', id: x.id, desc: `${x.cat} · ${x.tier} · escalates → ${x.esc}`, cmd: `bunx kobean-skills role ${x.id}` })),
+      ...MCPS.map((x) => ({ type: 'MCP', id: x.id, desc: x.desc, cmd: `bunx kobean-skills mcp add ${x.id}` })),
+      ...CLIS.map((x) => ({ type: 'CLI', id: x.id, desc: x.desc, cmd: x.cmd }))
     ];
-    function renderAnatomy(activeId) {
-      document.getElementById('anatomy-nav').innerHTML = ANATOMY.map((a) => `
-        <button type="button" class="list-item" role="tab" aria-selected="${a.id === activeId}" onclick="renderAnatomy('${a.id}')">
-          <span style="font-family:var(--mono); font-size:12.5px;">${a.path}</span>
-          <span class="list-item-tag">${a.badge}</span>
-        </button>`).join('');
-      const cur = ANATOMY.find((a) => a.id === activeId) || ANATOMY[0];
-      document.getElementById('anatomy-detail').innerHTML = `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-          <h3 style="font-family:var(--mono);">${cur.path}</h3>
-          <span class="badge ${cur.badge === 'Preserved' ? 'badge-ok' : 'badge-info'}">${cur.badge}</span>
-        </div>
-        <p style="font-size:14px; color:var(--ink-secondary); margin-bottom:12px;">${cur.desc}</p>
-        <div class="item-meta">Owner: <strong style="color:var(--ink);">${cur.owner}</strong></div>`;
+    const cmdkDlg = document.getElementById('cmdk');
+    const cmdkInput = document.getElementById('cmdk-input');
+    function openCmdK() { cmdkDlg.showModal(); cmdkInput.value = ''; renderCmdK(); cmdkInput.focus(); }
+    function renderCmdK() {
+      const q = (cmdkInput.value || '').toLowerCase().trim();
+      const hits = ALL_CMDK.filter((i) => !q || (i.id + ' ' + i.desc + ' ' + i.type).toLowerCase().includes(q)).slice(0, 18);
+      document.getElementById('cmdk-count').textContent = `${hits.length} results`;
+      document.getElementById('cmdk-list').innerHTML = hits.map((h) => `
+        <button type="button" class="cmdk-row" onclick="copyText('${h.cmd}'); cmdkDlg.close();">
+          <span><strong>${h.id}</strong> <span style="color:var(--ink-3); margin-left:6px;">${h.desc}</span></span>
+          <span class="badge">${h.type}</span>
+        </button>`).join('') || '<div style="padding:20px; text-align:center; color:var(--ink-3);">No matching items</div>';
     }
+    cmdkDlg.addEventListener('click', (e) => { if (e.target === cmdkDlg) cmdkDlg.close(); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdkDlg.open ? cmdkDlg.close() : openCmdK(); }
+    });
 
-    // 8. ScrollSpy for Top Zoom Nav
+    // ScrollSpy
     const navLinks = Array.from(document.querySelectorAll('nav.zoom-nav a'));
-    const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    if ('IntersectionObserver' in window && sections.length) {
+    const secs = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if ('IntersectionObserver' in window && secs.length) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            const href = '#' + e.target.id;
-            navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === href));
+            const h = '#' + e.target.id;
+            navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === h));
           }
         });
       }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
-      sections.forEach((s) => io.observe(s));
+      secs.forEach((s) => io.observe(s));
     }
 
-    // Init Interactive Panels
-    renderEngine('tokens');
-    renderPlaybooks('feature');
-    showCliDemo('status');
-    renderExplorer();
-    renderAnatomy('project');
+    // Boot
+    runSim('micro');
+    setUiDemo('after');
+    setPersona('executive');
+    renderExp();
   </script>
 </body>
 </html>

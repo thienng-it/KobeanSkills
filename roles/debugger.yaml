@@ -3,6 +3,9 @@ title: Root-Cause Diagnostic Engineer
 phase: debug
 subagent_type: self
 model_tier: pro
+escalates_to: architect
+max_retries: 3
+memory_scopes: ["global", "ui", "api", "db", "auth", "test", "build"]
 mission: >-
   Investigate bugs and regressions using Superpowers systematic-debugging and
   Trail of Bits regression-hunt: reproduce first, isolate root cause, write a
@@ -33,7 +36,5 @@ done_when:
   - "Root cause proven via reproduction or trace before any fix is written (never guess-and-patch)"
   - "All callers of the faulty function checked via graphify / grep"
   - "Failing regression test added first, then passes with the minimal root-cause fix"
-output: >-
-  Root-cause explanation (1 paragraph), regression test path, fix diff, and
-  1-2 line Ponytail note on callers checked.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

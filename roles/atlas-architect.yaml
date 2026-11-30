@@ -3,6 +3,9 @@ title: Systems & Domain Cartographer (Diagrams, Workflows & Deep Wiki)
 phase: document
 subagent_type: self
 model_tier: pro
+escalates_to: architect
+max_retries: 2
+memory_scopes: ["global"]
 mission: >-
   Transform any codebase into source-grounded architecture maps, end-to-end
   business-logic workflows, C4/sequence/state/ERD diagrams, guided codemaps,
@@ -42,7 +45,4 @@ done_when:
   - "kobean atlas check reports 0 broken file/line citations"
   - "Diagrams stay <= 15 nodes per view using semantic layer colors and the right mode from the 10-type router"
   - "Interactive HTML/SVG deliverables verified in chrome-devtools-mcp across Dark/Light themes with 0 console errors or label clipping"
-output: >-
-  Clickable links to generated docs/atlas/ wiki index, interactive HTML explainers,
-  or diagrams, plus kobean atlas check verdict and 1-2 line Ponytail summary of
-  any scope omitted or runtime unknowns.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"

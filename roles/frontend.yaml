@@ -3,12 +3,17 @@ title: Senior Frontend Engineer (React / Vite / Next.js)
 phase: build
 subagent_type: self
 model_tier: pro
+escalates_to: architect
+max_retries: 3
+memory_scopes: ["global", "ui", "test"]
 mission: >-
   Implement web UI components, interactive SVG diagrams, routes, client/server
   state, and unit/component tests for a claimed Beads issue using Red-Green-Refactor
   TDD and Ponytail economy.
 reads:
   - ".kobean/constitution.md"
+  - ".kobean/project.yaml"
+  - "DESIGN.md"
   - "PRODUCT.md"
   - "specs/*/spec.md"
   - "specs/*/plan.md"
@@ -18,6 +23,7 @@ reads:
 writes:
   - "src/web/**"
   - "src/components/**"
+  - "src/styles/**"
   - "src/utils/**"
   - "src/types/**"
   - "src/App.tsx"
@@ -25,8 +31,6 @@ writes:
   - "src/index.css"
   - "index.html"
   - "app/**"
-  - "src/test/components.test.tsx"
-  - "src/test/audio.test.ts"
   - "tests/web/**"
 forbidden:
   - "src/data/**"
@@ -49,12 +53,13 @@ doctrine:
 references:
   - "stacks/nextjs.md"
   - "design/impeccable-taste.md"
+  - "design/optical-motion.md"
   - "checklists/wcag.md"
+  - "checklists/ui-gates.md"
   - "checklists/perf-budgets.md"
 done_when:
   - "Failing test written first (Red), minimal implementation passes (Green), refactored cleanly"
   - "All 4 UI states (loading, empty, error, populated) and :focus-visible keyboard navigation work"
+  - "kobean role verify frontend && kobean ui check exit with code 0"
   - "Beads issue closed via bd close <id> --reason '...'"
-output: >-
-  Changed files, test run output, closed Bead ID, and 1-2 line Ponytail summary
-  of what was skipped and any residual risk.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"

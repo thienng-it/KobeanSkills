@@ -556,6 +556,58 @@ const MCP_PRESETS = {
     },
     requiredEnv: [],
     sampleEnv: ''
+  },
+
+  // Design & UI (4)
+  'figma-context': {
+    name: 'figma-context',
+    category: 'Design & UI',
+    description: 'Extracts clean Figma AutoLayout, spacing, and token trees for AI coding agents (GLips/Figma-Context-MCP)',
+    config: {
+      command: 'npx',
+      args: ['-y', 'figma-developer-mcp', '--stdio'],
+      env: {
+        FIGMA_API_KEY: '${FIGMA_API_KEY}'
+      }
+    },
+    requiredEnv: ['FIGMA_API_KEY'],
+    sampleEnv: 'FIGMA_API_KEY="figd_..."'
+  },
+  agentation: {
+    name: 'agentation',
+    category: 'Design & UI',
+    description: 'Live localhost visual annotation pin-to-fix bridge for coding agents (benjitaylor/agentation)',
+    config: {
+      command: 'npx',
+      args: ['-y', 'agentation-mcp']
+    },
+    requiredEnv: [],
+    sampleEnv: ''
+  },
+  shadcn: {
+    name: 'shadcn',
+    category: 'Design & UI',
+    description: 'Official shadcn/ui component registry inspection and minimalist primitive installation',
+    config: {
+      command: 'npx',
+      args: ['-y', 'shadcn@latest', 'mcp']
+    },
+    requiredEnv: [],
+    sampleEnv: ''
+  },
+  '21st-dev': {
+    name: '21st-dev',
+    category: 'Design & UI',
+    description: 'Search and pull vetted React/Tailwind minimalist UI blocks from 21st.dev (21st-dev/magic-mcp)',
+    config: {
+      command: 'npx',
+      args: ['-y', '@21st-dev/magic@latest'],
+      env: {
+        TWENTY_FIRST_API_KEY: '${TWENTY_FIRST_API_KEY}'
+      }
+    },
+    requiredEnv: ['TWENTY_FIRST_API_KEY'],
+    sampleEnv: 'TWENTY_FIRST_API_KEY="21st_..."'
   }
 };
 
@@ -570,18 +622,24 @@ Usage:
   kobean [command] [options]
 
 Core Commands:
-  init [dir]                    Initialize .kobean/ in target repo (default: current directory)
-  docs                          Open the interactive documentation web page in your browser
-  guide                         Display the developer workflow guide and prompt cheatsheet
-  pr-template [dir]             Scaffold clean, elegant GitHub PR template (.github/pull_request_template.md)
-  install                       Install globally into ~/.gemini, ~/.claude, and ~/.codex
-  doctor                        Check status of companion CLI tools, agent CLIs, and MCP connectors
-  help [command]                Show detailed manual and options for a specific command
+  init [dir] [--upgrade] [--persona <p>]  Auto-detect stack and initialize/upgrade .kobean/ safely
+  status [dir] [--json]                   Show 1-screen org compass (stack, persona, Beads, memory, next step)
+  docs                                    Open the interactive documentation web page in your browser
+  guide                                   Display the developer workflow guide and prompt cheatsheet
+  pr-template [dir]                       Scaffold clean GitHub PR template (.github/pull_request_template.md)
+  install                                 Install globally into ~/.gemini, ~/.claude, and ~/.codex
+  doctor                                  Check status of companion CLI tools, agent CLIs, and MCP connectors
+  help [command]                          Show detailed manual and options for a specific command
+
+Org Governance, UI Gate & Memory Commands:
+  role verify <role> [dir] [--base ref]   Verify git diff stays within role writes/forbidden globs
+  ui check [dir] [--url u] [--strict]     Run deterministic accessibility & anti-slop UI verification gate
+  memory list|add|remove|compact          Manage bounded (<=30) scope-tagged project learnings (.kobean/memory.yaml)
 
 MCP Connector & Marketplace Commands:
   mcp                           List configured MCP servers, sync status, and environment checks
-  mcp marketplace [category]    Browse 41+ vetted MCP servers grouped by category
-  mcp search <keyword>          Search the marketplace for connectors (e.g. database, drawio, cloud)
+  mcp marketplace [category]    Browse 45+ vetted MCP servers grouped by category (incl. Design & UI)
+  mcp search <keyword>          Search the marketplace for connectors (e.g. database, figma, drawio)
   mcp add <name>                Add a preset or custom connector and auto-sync all agent files
   mcp remove <name>             Remove an MCP server from configuration and update agent files
   mcp sync [--global]           Synchronize .kobean/mcp.json across Claude, Gemini, Antigravity & Codex
@@ -599,10 +657,12 @@ Architecture & Inspection Commands:
 
 Examples:
   bunx kobean-skills init
-  bunx kobean-skills mcp marketplace
-  bunx kobean-skills mcp add drawio
+  bunx kobean-skills status
+  bunx kobean-skills role verify frontend
+  bunx kobean-skills ui check --strict
+  bunx kobean-skills memory list --scope ui
+  bunx kobean-skills mcp marketplace design
   bunx kobean-skills atlas check
-  bunx kobean-skills atlas pr-check --json
   bunx kobean-skills skills
   bunx kobean-skills skill atlas
   bunx kobean-skills role atlas-architect
@@ -778,14 +838,154 @@ function safeSymlink(targetRelative, linkPath, isDir = false) {
   }
 }
 
-function runInit(targetDirArg) {
+function detectProjectProfile(targetDir, personaOverride) {
+  const nameFallback = path.basename(targetDir);
+  let name = nameFallback;
+  const languages = new Set();
+  const frameworks = new Set();
+  let packageManager = 'npm';
+  let archetype = 'cli-library';
+  let componentStyle = 'none';
+  const commands = { test: '', lint: '', typecheck: '', dev: '' };
+
+  const pkgPath = path.join(targetDir, 'package.json');
+  if (fs.existsSync(pkgPath)) {
+    try {
+      const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));
+      if (pkg.name) name = pkg.name;
+      const deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
+      const scripts = pkg.scripts || {};
+      if (deps.typescript || fs.existsSync(path.join(targetDir, 'tsconfig.json'))) {
+        languages.add('typescript');
+      } else {
+        languages.add('javascript');
+      }
+      if (deps.next) frameworks.add('nextjs');
+      if (deps.react) frameworks.add('react');
+      if (deps.vue) frameworks.add('vue');
+      if (deps.svelte) frameworks.add('svelte');
+      if (deps.tailwindcss) frameworks.add('tailwind');
+      if (deps.hono) frameworks.add('hono');
+      if (deps.express) frameworks.add('express');
+      if (deps.expo) frameworks.add('expo');
+      if (deps.vitest) frameworks.add('vitest');
+      if (deps['@playwright/test']) frameworks.add('playwright');
+
+      if (Object.keys(deps).some((d) => d.startsWith('@radix-ui/'))) componentStyle = 'shadcn-radix';
+      else if (Object.keys(deps).some((d) => d.startsWith('@base-ui'))) componentStyle = 'base-ui';
+      else if (deps.tailwindcss) componentStyle = 'custom-css';
+
+      if (fs.existsSync(path.join(targetDir, 'bun.lock')) || fs.existsSync(path.join(targetDir, 'bun.lockb'))) packageManager = 'bun';
+      else if (fs.existsSync(path.join(targetDir, 'pnpm-lock.yaml'))) packageManager = 'pnpm';
+      else if (fs.existsSync(path.join(targetDir, 'yarn.lock'))) packageManager = 'yarn';
+
+      if (scripts.test) commands.test = `${packageManager} ${packageManager === 'npm' ? 'run ' : ''}test`;
+      if (scripts.lint) commands.lint = `${packageManager} ${packageManager === 'npm' ? 'run ' : ''}lint`;
+      if (scripts.typecheck) commands.typecheck = `${packageManager} ${packageManager === 'npm' ? 'run ' : ''}typecheck`;
+      if (scripts.dev) commands.dev = `${packageManager} ${packageManager === 'npm' ? 'run ' : ''}dev`;
+
+      if (deps.next || deps.react || deps.vue || deps.svelte) archetype = 'fullstack-web';
+      else if (deps.hono || deps.express) archetype = 'backend-api';
+      if (deps.expo) archetype = 'mobile-app';
+    } catch {}
+  }
+
+  if (fs.existsSync(path.join(targetDir, 'go.mod'))) {
+    languages.add('go');
+    packageManager = 'go';
+    if (archetype === 'cli-library') archetype = 'backend-api';
+    if (!commands.test) commands.test = 'go test ./...';
+  }
+  if (fs.existsSync(path.join(targetDir, 'Cargo.toml'))) {
+    languages.add('rust');
+    packageManager = 'cargo';
+    if (!commands.test) commands.test = 'cargo test';
+  }
+  if (fs.existsSync(path.join(targetDir, 'pyproject.toml'))) {
+    languages.add('python');
+    packageManager = 'uv';
+    if (!commands.test) commands.test = 'pytest';
+  }
+  if (fs.existsSync(path.join(targetDir, 'Package.swift'))) {
+    languages.add('swift');
+    packageManager = 'swiftpm';
+    archetype = 'mobile-app';
+    componentStyle = 'swiftui';
+    if (!commands.test) commands.test = 'swift test';
+  }
+  if (fs.existsSync(path.join(targetDir, 'apps')) && fs.existsSync(path.join(targetDir, 'packages'))) {
+    archetype = 'monorepo';
+  }
+
+  const validPersonas = new Set(['auto', 'executive', 'designer', 'engineer']);
+  const persona = validPersonas.has(personaOverride) ? personaOverride : 'auto';
+
+  return {
+    name,
+    archetype,
+    persona,
+    languages: languages.size > 0 ? Array.from(languages) : ['unknown'],
+    frameworks: Array.from(frameworks),
+    packageManager,
+    commands,
+    componentStyle
+  };
+}
+
+function serializeProjectYaml(profile) {
+  const fmtArr = (arr) => `[${arr.map((v) => `"${v}"`).join(', ')}]`;
+  return [
+    'schema_version: 1',
+    'project:',
+    `  name: "${profile.name}"`,
+    `  archetype: "${profile.archetype}"`,
+    `  persona: "${profile.persona}"`,
+    'stack:',
+    `  languages: ${fmtArr(profile.languages)}`,
+    `  frameworks: ${fmtArr(profile.frameworks)}`,
+    `  package_manager: "${profile.packageManager}"`,
+    '  commands:',
+    `    test: "${profile.commands.test}"`,
+    `    lint: "${profile.commands.lint}"`,
+    `    typecheck: "${profile.commands.typecheck}"`,
+    `    dev: "${profile.commands.dev}"`,
+    'ui:',
+    '  design_spec: "DESIGN.md"',
+    '  product_spec: "PRODUCT.md"',
+    `  component_style: "${profile.componentStyle}"`,
+    '  dev_url: "http://localhost:3000"',
+    'role_overrides: {}',
+    ''
+  ].join('\n');
+}
+
+function runInit(rawArgs) {
+  const rest = Array.isArray(rawArgs) ? rawArgs : (rawArgs ? [rawArgs] : []);
+  let targetDirArg = '.';
+  let isUpgrade = false;
+  let personaOverride = null;
+  let asJson = false;
+
+  for (let i = 0; i < rest.length; i++) {
+    const a = rest[i];
+    if (a === '--upgrade') isUpgrade = true;
+    else if (a === '--json') asJson = true;
+    else if (a === '--persona' && rest[i + 1]) {
+      personaOverride = rest[++i];
+    } else if (!a.startsWith('-')) {
+      targetDirArg = a;
+    }
+  }
+
   const targetDir = path.resolve(process.cwd(), targetDirArg || '.');
-  console.log(`==> Initializing KobeanSkills in: ${targetDir}`);
+  if (!asJson) {
+    console.log(`==> ${isUpgrade ? 'Upgrading' : 'Initializing'} KobeanSkills in: ${targetDir}`);
+  }
 
   const kobeanDir = path.join(targetDir, '.kobean');
   fs.mkdirSync(kobeanDir, { recursive: true });
 
-  // 1. Copy engine items into .kobean/
+  // 1. Copy engine items into .kobean/ (never touching project.yaml, memory.yaml, mcp.json, constitution.md)
   const items = ['doctrine.md', 'GUIDE.md', 'roles', 'references', 'templates', 'skills', 'rules', 'SOURCES.md'];
   if (PKG_ROOT !== kobeanDir) {
     for (const item of items) {
@@ -798,6 +998,26 @@ function runInit(targetDirArg) {
         fs.cpSync(src, dest, { recursive: true, force: true });
       }
     }
+  }
+
+  // 1b. Auto-detect stack and create .kobean/project.yaml & .kobean/memory.yaml if absent (preserve on upgrade)
+  const profile = detectProjectProfile(targetDir, personaOverride);
+  const projectYamlPath = path.join(kobeanDir, 'project.yaml');
+  let projectCreated = false;
+  if (!fs.existsSync(projectYamlPath)) {
+    fs.writeFileSync(projectYamlPath, serializeProjectYaml(profile), 'utf-8');
+    projectCreated = true;
+  }
+
+  const memoryYamlPath = path.join(kobeanDir, 'memory.yaml');
+  let memoryCreated = false;
+  if (!fs.existsSync(memoryYamlPath)) {
+    fs.writeFileSync(
+      memoryYamlPath,
+      'schema_version: 1\nmax_entries: 30\ncompaction_policy: "dedupe-and-promote-to-constitution"\nentries: []\n',
+      'utf-8'
+    );
+    memoryCreated = true;
   }
 
   // 2. Wire Antigravity (.agents/), Claude (.claude/), and Codex (.codex/)
@@ -830,7 +1050,7 @@ function runInit(targetDirArg) {
     }
   }
 
-  // 4. Wire Cross-Agent MCP connectors
+  // 4. Wire Cross-Agent MCP connectors (preserve existing .kobean/mcp.json)
   const targetMcp = path.join(kobeanDir, 'mcp.json');
   const templateMcp = path.join(kobeanDir, 'templates', 'mcp.json');
   if (!fs.existsSync(targetMcp) && fs.existsSync(templateMcp)) {
@@ -854,13 +1074,19 @@ function runInit(targetDirArg) {
     } catch {}
   }
 
-  console.log('  [ok] Installed self-contained .kobean/ folder');
-  console.log('  [ok] Wired Gemini CLI & Antigravity (.agents/skills & GEMINI.md / AGENTS.md)');
-  console.log('  [ok] Wired Claude CLI (.claude/skills & CLAUDE.md)');
-  console.log('  [ok] Wired Codex CLI (.codex/skills & AGENTS.md)');
-  console.log('  [ok] Wired Cross-Agent MCP connectors (.mcp.json, .agents/mcp.json, .codex/config.toml)');
-  console.log('  [ok] Wired GitHub Pull Request template (.github/pull_request_template.md)');
-  console.log('==> Setup complete! Commit .kobean/ and agent links to share with your team.');
+  if (asJson) {
+    console.log(JSON.stringify({ status: 'ok', targetDir, upgraded: isUpgrade, projectCreated, memoryCreated, profile }, null, 2));
+    return;
+  }
+
+  console.log('  [ok] Installed self-contained .kobean/ engine (10 skills, 24 roles, doctrine)');
+  console.log(`  [ok] ${projectCreated ? 'Auto-detected stack into' : 'Preserved existing'} .kobean/project.yaml (${profile.archetype}, persona=${profile.persona})`);
+  console.log(`  [ok] ${memoryCreated ? 'Initialized' : 'Preserved existing'} .kobean/memory.yaml (bounded <=30 scoped learnings)`);
+  console.log('  [ok] Wired Antigravity (.agents/), Claude (.claude/), Codex (.codex/), MCP configs & PR template');
+  console.log('==> Next Compass:');
+  console.log('    1) Run `kobean status` for your 1-screen org dashboard');
+  console.log('    2) Add UI MCPs with `kobean mcp marketplace design` (figma-context, agentation, shadcn, 21st-dev)');
+  console.log('    3) Start building by describing your goal — kb-router selects the right tier and roles automatically.');
 }
 
 function runInstall() {
@@ -1950,10 +2176,668 @@ function runAtlasPrCheck(cliArgs) {
   }
 }
 
+// === Org v2 Utilities: Globs, Project/Memory YAML, Status, Role Verify, UI Check, Memory ===
+
+function globToRegExp(glob) {
+  const norm = glob.replace(/\\/g, '/').replace(/^\.\//, '');
+  let re = '^';
+  for (let i = 0; i < norm.length; i++) {
+    const c = norm[i];
+    if (c === '*') {
+      if (norm[i + 1] === '*') {
+        if (norm[i + 2] === '/') {
+          re += '(?:.*/)?';
+          i += 2;
+        } else {
+          re += '.*';
+          i += 1;
+        }
+      } else {
+        re += '[^/]*';
+      }
+    } else if (c === '?') {
+      re += '[^/]';
+    } else if ('.+^${}()|[]\\'.includes(c)) {
+      re += '\\' + c;
+    } else {
+      re += c;
+    }
+  }
+  re += '$';
+  return new RegExp(re);
+}
+
+function parseYamlListSection(text, key) {
+  const inline = text.match(new RegExp(`^${key}:\\s*\\[([^\\]]*)\\]`, 'm'));
+  if (inline) {
+    return inline[1].split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+  }
+  const block = text.match(new RegExp(`^${key}:\\n((?:  - .*\\n?)+)`, 'm'));
+  if (!block) return [];
+  return block[1]
+    .trim()
+    .split('\n')
+    .map((line) => line.replace(/^\s*-\s*/, '').trim().replace(/^["']|["']$/g, ''))
+    .filter(Boolean);
+}
+
+function parseProjectYaml(filePath) {
+  const result = { name: '', archetype: 'unknown', persona: 'auto', roleOverrides: {} };
+  if (!fs.existsSync(filePath)) return result;
+  const text = fs.readFileSync(filePath, 'utf-8');
+  const nm = text.match(/^\s*name:\s*"?([^"\n]+)"?/m);
+  if (nm) result.name = nm[1].trim();
+  const am = text.match(/^\s*archetype:\s*"?([^"\n]+)"?/m);
+  if (am) result.archetype = am[1].trim();
+  const pm = text.match(/^\s*persona:\s*"?([^"\n]+)"?/m);
+  if (pm) result.persona = pm[1].trim();
+
+  const lines = text.split('\n');
+  let inOverrides = false;
+  let currentRole = null;
+  let currentField = null;
+  for (const raw of lines) {
+    if (/^role_overrides:\s*\{\s*\}\s*$/.test(raw)) break;
+    if (/^role_overrides:\s*$/.test(raw)) {
+      inOverrides = true;
+      continue;
+    }
+    if (inOverrides && /^\S/.test(raw) && raw.trim() !== '' && !raw.trim().startsWith('#')) {
+      break;
+    }
+    if (!inOverrides) continue;
+
+    const roleMatch = raw.match(/^  ([a-z0-9-]+):\s*$/);
+    if (roleMatch) {
+      currentRole = roleMatch[1];
+      currentField = null;
+      result.roleOverrides[currentRole] = { writes_add: [], forbidden_add: [] };
+      continue;
+    }
+    const fieldInline = raw.match(/^    (writes_add|forbidden_add):\s*\[([^\]]*)\]/);
+    if (fieldInline && currentRole) {
+      const items = fieldInline[2].split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+      result.roleOverrides[currentRole][fieldInline[1]].push(...items);
+      currentField = null;
+      continue;
+    }
+    const fieldBlock = raw.match(/^    (writes_add|forbidden_add):\s*$/);
+    if (fieldBlock && currentRole) {
+      currentField = fieldBlock[1];
+      continue;
+    }
+    const listItem = raw.match(/^      -\s+(.+)$/);
+    if (listItem && currentRole && currentField) {
+      result.roleOverrides[currentRole][currentField].push(listItem[1].trim().replace(/^["']|["']$/g, ''));
+    }
+  }
+  return result;
+}
+
+const VALID_MEMORY_SCOPES = new Set(['global', 'ui', 'api', 'db', 'auth', 'test', 'build', 'ci']);
+
+function parseMemoryYaml(filePath) {
+  const mem = { schema_version: 1, max_entries: 30, compaction_policy: 'dedupe-and-promote-to-constitution', entries: [] };
+  if (!fs.existsSync(filePath)) return mem;
+  const text = fs.readFileSync(filePath, 'utf-8');
+  const maxM = text.match(/^max_entries:\s*(\d+)/m);
+  if (maxM) mem.max_entries = Number(maxM[1]);
+  const lines = text.split('\n');
+  let cur = null;
+  for (const raw of lines) {
+    const idM = raw.match(/^\s*-\s+id:\s*"?([^"\n]+)"?/);
+    if (idM) {
+      if (cur) mem.entries.push(cur);
+      cur = { id: idM[1].trim(), scope: 'global', trigger: '', rule: '', source: 'manual', confidence: 'high', hits: 1, created_at: new Date().toISOString().slice(0, 10) };
+      continue;
+    }
+    if (!cur) continue;
+    const kv = raw.match(/^\s+(scope|trigger|rule|source|confidence|hits|created_at):\s*(.+)$/);
+    if (kv) {
+      const val = kv[2].trim().replace(/^["']|["']$/g, '');
+      cur[kv[1]] = kv[1] === 'hits' ? Number(val) || 1 : val;
+    }
+  }
+  if (cur) mem.entries.push(cur);
+  return mem;
+}
+
+function serializeMemoryYaml(mem) {
+  const esc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, ' ');
+  const out = [
+    `schema_version: ${mem.schema_version || 1}`,
+    `max_entries: ${mem.max_entries || 30}`,
+    `compaction_policy: "${esc(mem.compaction_policy || 'dedupe-and-promote-to-constitution')}"`
+  ];
+  if (!mem.entries || mem.entries.length === 0) {
+    out.push('entries: []', '');
+    return out.join('\n');
+  }
+  out.push('entries:');
+  for (const e of mem.entries) {
+    out.push(
+      `  - id: "${esc(e.id)}"`,
+      `    scope: "${esc(e.scope)}"`,
+      `    trigger: "${esc(e.trigger)}"`,
+      `    rule: "${esc(e.rule)}"`,
+      `    source: "${esc(e.source || 'manual')}"`,
+      `    confidence: "${esc(e.confidence || 'high')}"`,
+      `    hits: ${Number(e.hits) || 1}`,
+      `    created_at: "${esc(e.created_at || new Date().toISOString().slice(0, 10))}"`
+    );
+  }
+  out.push('');
+  return out.join('\n');
+}
+
+function runStatus(restArgs) {
+  const asJson = restArgs.includes('--json');
+  const dirArg = restArgs.find((a) => !a.startsWith('-')) || '.';
+  const targetDir = path.resolve(process.cwd(), dirArg);
+  const kobeanDir = path.join(targetDir, '.kobean');
+
+  const project = parseProjectYaml(path.join(kobeanDir, 'project.yaml'));
+  const memory = parseMemoryYaml(path.join(kobeanDir, 'memory.yaml'));
+  const designSpecPresent = fs.existsSync(path.join(targetDir, 'DESIGN.md'));
+  const productSpecPresent = fs.existsSync(path.join(targetDir, 'PRODUCT.md'));
+
+  let beads = { readyCount: 0, nextId: null };
+  if (fs.existsSync(path.join(targetDir, '.beads'))) {
+    const bdRes = spawnSync('bd', ['ready', '--json'], { cwd: targetDir, encoding: 'utf-8' });
+    if (bdRes.status === 0 && bdRes.stdout.trim()) {
+      try {
+        const parsed = JSON.parse(bdRes.stdout);
+        const list = Array.isArray(parsed) ? parsed : (parsed.issues || []);
+        beads = { readyCount: list.length, nextId: list[0] ? (list[0].id || null) : null };
+      } catch {}
+    }
+  }
+
+  const atlasDir = path.join(targetDir, 'docs', 'atlas');
+  const atlas = { status: fs.existsSync(atlasDir) ? 'present' : 'missing', staleCount: 0 };
+
+  let nextRecommendedAction = 'Describe a goal to kb-router or run `kobean init` if not yet initialized.';
+  if (!fs.existsSync(kobeanDir)) {
+    nextRecommendedAction = 'Run `kobean init` to initialize .kobean/ and auto-detect stack.';
+  } else if (beads.readyCount > 0) {
+    nextRecommendedAction = `Run \`kb-build\` on ready Bead ${beads.nextId || ''} (${beads.readyCount} ready).`;
+  } else if (!designSpecPresent && (project.archetype === 'fullstack-web' || project.archetype === 'mobile-app')) {
+    nextRecommendedAction = 'Scaffold DESIGN.md via `kb-ui` or drop a brand preset before building UI.';
+  } else {
+    nextRecommendedAction = 'Start a feature with `kb-spec`, run `kobean ui check`, or inspect `kobean mcp marketplace design`.';
+  }
+
+  const summary = {
+    project: project.name || path.basename(targetDir),
+    archetype: project.archetype,
+    persona: project.persona,
+    designSpecPresent,
+    productSpecPresent,
+    memory: { count: memory.entries.length, max: memory.max_entries },
+    beads,
+    atlas,
+    nextRecommendedAction
+  };
+
+  if (asJson) {
+    console.log(JSON.stringify(summary, null, 2));
+    return;
+  }
+
+  console.log(`==> KobeanSkills Status (${summary.project})`);
+  console.log(`  Archetype / Persona: ${summary.archetype} / ${summary.persona}`);
+  console.log(`  Design Specs:        DESIGN.md [${designSpecPresent ? '✓' : ' '}] | PRODUCT.md [${productSpecPresent ? '✓' : ' '}]`);
+  console.log(`  Project Memory:      ${summary.memory.count}/${summary.memory.max} scoped rules (.kobean/memory.yaml)`);
+  console.log(`  Beads Queue:         ${beads.readyCount} ready${beads.nextId ? ` (next: ${beads.nextId})` : ''}`);
+  console.log(`  Atlas Docs:          ${atlas.status}`);
+  console.log(`  Next Compass:        ${nextRecommendedAction}`);
+}
+
+function runRoleVerify(restArgs) {
+  let roleName = null;
+  let targetDirArg = '.';
+  let baseRef = null;
+  let asJson = false;
+
+  for (let i = 0; i < restArgs.length; i++) {
+    const a = restArgs[i];
+    if (a === '--json') asJson = true;
+    else if (a === '--base' && restArgs[i + 1]) baseRef = restArgs[++i];
+    else if (!a.startsWith('-')) {
+      if (!roleName) roleName = a;
+      else targetDirArg = a;
+    }
+  }
+
+  if (!roleName) {
+    console.error('[error] Usage: kobean role verify <role-name> [dir] [--base <ref>] [--json]');
+    process.exit(2);
+  }
+
+  const targetDir = path.resolve(process.cwd(), targetDirArg);
+  const localRolePath = path.join(targetDir, '.kobean', 'roles', `${roleName}.yaml`);
+  const pkgRolePath = path.join(PKG_ROOT, 'roles', `${roleName}.yaml`);
+  const rolePath = fs.existsSync(localRolePath) ? localRolePath : (fs.existsSync(pkgRolePath) ? pkgRolePath : null);
+
+  if (!rolePath) {
+    console.error(`[error] Unknown role '${roleName}'.`);
+    process.exit(2);
+  }
+
+  const roleText = fs.readFileSync(rolePath, 'utf-8');
+  const subagentType = (roleText.match(/^subagent_type:\s*(\S+)/m) || [])[1] || 'self';
+  const escalatesTo = (roleText.match(/^escalates_to:\s*(\S+)/m) || [])[1] || 'architect';
+  const tools = parseYamlListSection(roleText, 'tools');
+  const writes = parseYamlListSection(roleText, 'writes');
+  const forbidden = parseYamlListSection(roleText, 'forbidden');
+
+  const project = parseProjectYaml(path.join(targetDir, '.kobean', 'project.yaml'));
+  const override = project.roleOverrides[roleName];
+  if (override) {
+    writes.push(...(override.writes_add || []));
+    forbidden.push(...(override.forbidden_add || []));
+  }
+
+  const gitLines = (cmdArgs) => {
+    const r = spawnSync('git', cmdArgs, { cwd: targetDir, encoding: 'utf-8' });
+    if (r.status !== 0 || !r.stdout) return [];
+    return r.stdout.split('\n').map((s) => s.trim()).filter(Boolean);
+  };
+
+  const touchedSet = new Set([
+    ...gitLines(['diff', '--name-only']),
+    ...gitLines(['diff', '--cached', '--name-only']),
+    ...gitLines(['ls-files', '--others', '--exclude-standard'])
+  ]);
+  if (baseRef) {
+    for (const f of gitLines(['diff', '--name-only', `${baseRef}...HEAD`])) {
+      touchedSet.add(f);
+    }
+  }
+
+  const touched = Array.from(touchedSet)
+    .map((f) => f.replace(/\\/g, '/'))
+    .filter((f) => !(tools.includes('bd') && f.startsWith('.beads/')))
+    .sort();
+
+  const writeRegexes = writes.map((g) => ({ glob: g, re: globToRegExp(g) }));
+  const forbidRegexes = forbidden.map((g) => ({ glob: g, re: globToRegExp(g) }));
+
+  const violations = [];
+  for (const file of touched) {
+    if (subagentType === 'research') {
+      violations.push({ file, reason: `Read-only research role '${roleName}' modified file` });
+      continue;
+    }
+    const matchedForbid = forbidRegexes.find((x) => x.re.test(file));
+    if (matchedForbid) {
+      violations.push({ file, reason: `Matches forbidden glob '${matchedForbid.glob}'` });
+      continue;
+    }
+    const matchedWrite = writeRegexes.find((x) => x.re.test(file));
+    if (!matchedWrite) {
+      violations.push({ file, reason: `Outside allowed writes globs for '${roleName}'` });
+    }
+  }
+
+  const result = {
+    status: violations.length === 0 ? 'pass' : 'fail',
+    role: roleName,
+    subagentType,
+    escalatesTo,
+    filesChecked: touched.length,
+    violations
+  };
+
+  if (asJson) {
+    console.log(JSON.stringify(result, null, 2));
+  } else if (violations.length === 0) {
+    console.log(`[✓] role verify (${roleName}): ${touched.length} changed file(s) within boundaries.`);
+  } else {
+    console.error(`[✗] role verify (${roleName}): ${violations.length} boundary violation(s) (escalates_to: ${escalatesTo}):`);
+    for (const v of violations) {
+      console.error(`    - ${v.file}: ${v.reason}`);
+    }
+  }
+  process.exit(violations.length === 0 ? 0 : 1);
+}
+
+function walkUiFiles(dir, out = []) {
+  const ignoreDirs = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'vendor', 'docs', 'specs', 'tests', '.kobean', 'coverage']);
+  const exts = new Set(['.tsx', '.jsx', '.html', '.vue', '.svelte', '.css']);
+  let entries = [];
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (!ignoreDirs.has(entry.name)) walkUiFiles(full, out);
+    } else if (exts.has(path.extname(entry.name)) && !/\.(test|spec)\.[jt]sx?$/.test(entry.name)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+function runUiCheck(restArgs) {
+  let targetDirArg = '.';
+  let strict = false;
+  let asJson = false;
+  let liveUrl = null;
+
+  for (let i = 0; i < restArgs.length; i++) {
+    const a = restArgs[i];
+    if (a === '--strict') strict = true;
+    else if (a === '--json') asJson = true;
+    else if (a === '--url' && restArgs[i + 1]) liveUrl = restArgs[++i];
+    else if (!a.startsWith('-')) targetDirArg = a;
+  }
+
+  const targetDir = path.resolve(process.cwd(), targetDirArg);
+  const designPath = path.join(targetDir, 'DESIGN.md');
+  const allowlistedHex = new Set();
+  if (fs.existsSync(designPath)) {
+    const designText = fs.readFileSync(designPath, 'utf-8');
+    const hexes = designText.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
+    for (const h of hexes) allowlistedHex.add(h.toLowerCase());
+  }
+
+  const files = walkUiFiles(targetDir);
+  const errors = [];
+  const warnings = [];
+  const bannedCopy = [
+    /Lorem ipsum/i,
+    /Supercharge your workflow/i,
+    /Unleash the power of AI/i,
+    /Next-generation platform/i
+  ];
+
+  for (const file of files) {
+    const rel = path.relative(targetDir, file).replace(/\\/g, '/');
+    const content = fs.readFileSync(file, 'utf-8');
+    const lines = content.split('\n');
+    const ext = path.extname(file);
+
+    // 1. UI-A11Y-001 & UI-ASSET-001 (<img ...>)
+    if (ext !== '.css') {
+      const imgRegex = /<img\b([^>]*)>/gi;
+      let m;
+      while ((m = imgRegex.exec(content)) !== null) {
+        const attrs = m[1];
+        const lineNum = content.slice(0, m.index).split('\n').length;
+        const lineText = lines[lineNum - 1] || '';
+        if (lineText.includes('kobean-ignore')) continue;
+
+        const hasAlt = /\balt\s*=/.test(attrs);
+        const isDecorative = /aria-hidden\s*=\s*["'{]?true/.test(attrs) && /role\s*=\s*["']presentation["']/.test(attrs);
+        if (!hasAlt && !isDecorative) {
+          errors.push({ file: rel, line: lineNum, rule: 'UI-A11Y-001', message: '<img> element missing alt attribute' });
+        }
+
+        const srcM = attrs.match(/\bsrc\s*=\s*["']([^"']+)["']/);
+        if (srcM) {
+          const srcVal = srcM[1];
+          if (srcVal.startsWith('/') && !srcVal.startsWith('//')) {
+            const pubPath = path.join(targetDir, 'public', srcVal.slice(1));
+            const rootPath = path.join(targetDir, srcVal.slice(1));
+            if (!fs.existsSync(pubPath) && !fs.existsSync(rootPath)) {
+              errors.push({ file: rel, line: lineNum, rule: 'UI-ASSET-001', message: `Missing local static asset '${srcVal}'` });
+            }
+          } else if (srcVal.startsWith('./') || srcVal.startsWith('../')) {
+            const relAsset = path.resolve(path.dirname(file), srcVal);
+            if (!fs.existsSync(relAsset)) {
+              errors.push({ file: rel, line: lineNum, rule: 'UI-ASSET-001', message: `Missing relative asset '${srcVal}'` });
+            }
+          }
+        }
+      }
+    }
+
+    // Line-by-line checks
+    for (let idx = 0; idx < lines.length; idx++) {
+      const line = lines[idx];
+      const lineNum = idx + 1;
+      if (line.includes('kobean-ignore')) continue;
+
+      // UI-A11Y-002: outline-none / outline: none without focus-visible replacement
+      if (/\boutline-none\b/.test(line) && !/focus-visible:(ring|outline)/.test(line)) {
+        errors.push({ file: rel, line: lineNum, rule: 'UI-A11Y-002', message: 'outline-none used without focus-visible:ring or focus-visible:outline' });
+      }
+      if (/outline\s*:\s*(none|0)\b/i.test(line) && !content.includes(':focus-visible')) {
+        errors.push({ file: rel, line: lineNum, rule: 'UI-A11Y-002', message: 'outline: none/0 used without :focus-visible styling' });
+      }
+
+      // UI-SLOP-001: banned placeholder copy
+      for (const re of bannedCopy) {
+        if (re.test(line)) {
+          errors.push({ file: rel, line: lineNum, rule: 'UI-SLOP-001', message: `Banned placeholder/AI-slop copy matched (${re.source})` });
+        }
+      }
+
+      // UI-SLOP-002: default AI neon indigo-purple gradient
+      const hasHexGradient = /#6366f1/i.test(line) && /(#a855f7|#8b5cf6)/i.test(line);
+      const hasTwGradient = /from-indigo-500/.test(line) && /to-purple-500/.test(line);
+      if ((hasHexGradient && !allowlistedHex.has('#6366f1')) || hasTwGradient) {
+        warnings.push({ file: rel, line: lineNum, rule: 'UI-SLOP-002', message: 'Generic neon indigo-to-purple AI gradient detected (not allowlisted in DESIGN.md)' });
+      }
+
+      // UI-MOTION-001: layout-thrashing CSS transitions
+      if (ext === '.css' && /transition\s*:[^;]*\b(width|height|top|left|margin)\b/i.test(line)) {
+        warnings.push({ file: rel, line: lineNum, rule: 'UI-MOTION-001', message: 'Avoid animating layout properties (width/height/top/left/margin); prefer transform/opacity' });
+      }
+    }
+  }
+
+  let liveNote = null;
+  if (liveUrl) {
+    const axe = spawnSync('axe', [liveUrl, '--exit'], { cwd: targetDir, encoding: 'utf-8' });
+    if (axe.error && axe.error.code === 'ENOENT') {
+      liveNote = 'Live WCAG browser gate skipped (@axe-core/cli not installed; use chrome-devtools-mcp)';
+    } else if (axe.status !== 0) {
+      errors.push({ file: liveUrl, line: 0, rule: 'UI-A11Y-LIVE', message: 'axe-core reported WCAG violations on live URL' });
+    }
+  }
+
+  const failed = errors.length > 0 || (strict && warnings.length > 0);
+  const report = {
+    status: failed ? 'fail' : 'pass',
+    filesScanned: files.length,
+    strict,
+    errors,
+    warnings,
+    liveNote
+  };
+
+  if (asJson) {
+    console.log(JSON.stringify(report, null, 2));
+  } else {
+    console.log(`==> KobeanSkills UI Check (${files.length} file(s) scanned)`);
+    for (const e of errors) console.error(`  [ERROR] ${e.rule} ${e.file}:${e.line} — ${e.message}`);
+    for (const w of warnings) console.warn(`  [WARN]  ${w.rule} ${w.file}:${w.line} — ${w.message}`);
+    if (liveNote) console.log(`  [info]  ${liveNote}`);
+    console.log(`  Result: ${failed ? 'FAIL' : 'PASS'} (${errors.length} error(s), ${warnings.length} warning(s))`);
+  }
+  process.exit(failed ? 1 : 0);
+}
+
+function runMemory(restArgs) {
+  const sub = restArgs[0] || 'list';
+  const opts = restArgs.slice(1);
+  let asJson = false;
+  let dryRun = false;
+  let scope = null;
+  let trigger = null;
+  let rule = null;
+  let source = 'manual';
+  const positionals = [];
+
+  for (let i = 0; i < opts.length; i++) {
+    const a = opts[i];
+    if (a === '--json') asJson = true;
+    else if (a === '--dry-run') dryRun = true;
+    else if (a === '--scope' && opts[i + 1]) scope = opts[++i];
+    else if (a === '--trigger' && opts[i + 1]) trigger = opts[++i];
+    else if (a === '--rule' && opts[i + 1]) rule = opts[++i];
+    else if (a === '--source' && opts[i + 1]) source = opts[++i];
+    else if (!a.startsWith('-')) positionals.push(a);
+  }
+
+  const targetDir = path.resolve(process.cwd(), (sub === 'remove' ? positionals[1] : positionals[0]) || '.');
+  const kobeanDir = path.join(targetDir, '.kobean');
+  const memPath = path.join(kobeanDir, 'memory.yaml');
+  const mem = parseMemoryYaml(memPath);
+
+  if (sub === 'list') {
+    const filtered = scope
+      ? mem.entries.filter((e) => e.scope === 'global' || e.scope === scope)
+      : mem.entries;
+    if (asJson) {
+      console.log(JSON.stringify({ count: filtered.length, total: mem.entries.length, max: mem.max_entries, entries: filtered }, null, 2));
+      return;
+    }
+    console.log(`==> Project Memory (${filtered.length}/${mem.max_entries} entries${scope ? `, scope=${scope}` : ''})`);
+    if (filtered.length === 0) console.log('  (empty)');
+    for (const e of filtered) {
+      console.log(`  ${e.id} [${e.scope}] (hits:${e.hits}) ${e.trigger} -> ${e.rule}`);
+    }
+    return;
+  }
+
+  if (sub === 'add') {
+    if (!scope || !VALID_MEMORY_SCOPES.has(scope)) {
+      console.error(`[error] Invalid or missing --scope. Allowed: ${Array.from(VALID_MEMORY_SCOPES).join(', ')}`);
+      process.exit(1);
+    }
+    if (!trigger || !rule) {
+      console.error('[error] Required flags: --scope <scope> --trigger "<when>" --rule "<imperative>"');
+      process.exit(1);
+    }
+    const cleanRule = rule.replace(/\s+/g, ' ').trim();
+    if (cleanRule.length > 200) {
+      console.error(`[error] Rule exceeds 200-character budget (${cleanRule.length} chars). Keep rules crisp and single-line.`);
+      process.exit(1);
+    }
+
+    const normTrig = trigger.trim().toLowerCase();
+    const existing = mem.entries.find((e) => e.scope === scope && e.trigger.trim().toLowerCase() === normTrig);
+    if (existing) {
+      existing.hits = (Number(existing.hits) || 1) + 1;
+      existing.rule = cleanRule;
+      existing.source = source || existing.source;
+      fs.mkdirSync(kobeanDir, { recursive: true });
+      fs.writeFileSync(memPath, serializeMemoryYaml(mem), 'utf-8');
+      if (asJson) console.log(JSON.stringify({ action: 'reinforced', entry: existing }, null, 2));
+      else console.log(`[ok] Reinforced ${existing.id} (hits: ${existing.hits})`);
+      return;
+    }
+
+    if (mem.entries.length >= mem.max_entries) {
+      console.error(`[error] Project memory is at capacity (${mem.entries.length}/${mem.max_entries}). Run 'kobean memory compact' first.`);
+      process.exit(1);
+    }
+
+    const maxNum = mem.entries.reduce((acc, e) => {
+      const m = String(e.id).match(/MEM-(\d+)/);
+      return m ? Math.max(acc, Number(m[1])) : acc;
+    }, 0);
+    const entry = {
+      id: `MEM-${String(maxNum + 1).padStart(3, '0')}`,
+      scope,
+      trigger: trigger.trim(),
+      rule: cleanRule,
+      source,
+      confidence: 'high',
+      hits: 1,
+      created_at: new Date().toISOString().slice(0, 10)
+    };
+    mem.entries.push(entry);
+    fs.mkdirSync(kobeanDir, { recursive: true });
+    fs.writeFileSync(memPath, serializeMemoryYaml(mem), 'utf-8');
+    if (asJson) console.log(JSON.stringify({ action: 'added', entry }, null, 2));
+    else console.log(`[ok] Added ${entry.id} [${entry.scope}] to .kobean/memory.yaml`);
+    return;
+  }
+
+  if (sub === 'remove' || sub === 'rm') {
+    const id = positionals[0];
+    if (!id) {
+      console.error('[error] Usage: kobean memory remove <MEM-ID> [dir]');
+      process.exit(1);
+    }
+    const before = mem.entries.length;
+    mem.entries = mem.entries.filter((e) => e.id !== id);
+    if (mem.entries.length === before) {
+      console.error(`[error] Memory entry '${id}' not found.`);
+      process.exit(1);
+    }
+    fs.writeFileSync(memPath, serializeMemoryYaml(mem), 'utf-8');
+    if (asJson) console.log(JSON.stringify({ action: 'removed', id }, null, 2));
+    else console.log(`[ok] Removed ${id}`);
+    return;
+  }
+
+  if (sub === 'compact') {
+    const deduped = new Map();
+    for (const e of mem.entries) {
+      const key = `${e.scope}::${e.trigger.trim().toLowerCase()}`;
+      if (deduped.has(key)) {
+        const prev = deduped.get(key);
+        prev.hits = (Number(prev.hits) || 1) + (Number(e.hits) || 1);
+        prev.rule = e.rule;
+      } else {
+        deduped.set(key, { ...e });
+      }
+    }
+    const compacted = Array.from(deduped.values());
+    const promotionCandidates = compacted.filter((e) => (Number(e.hits) || 1) >= 5);
+    const removedCount = mem.entries.length - compacted.length;
+    if (!dryRun) {
+      mem.entries = compacted;
+      fs.mkdirSync(kobeanDir, { recursive: true });
+      fs.writeFileSync(memPath, serializeMemoryYaml(mem), 'utf-8');
+    }
+    const res = {
+      dryRun,
+      before: mem.entries.length + (dryRun ? 0 : removedCount),
+      after: compacted.length,
+      removedDuplicates: removedCount,
+      promotionCandidates: promotionCandidates.map((e) => ({ id: e.id, scope: e.scope, hits: e.hits, rule: e.rule }))
+    };
+    if (asJson) console.log(JSON.stringify(res, null, 2));
+    else console.log(`[ok] Memory compact: ${res.after}/${mem.max_entries} entries (${removedCount} duplicate(s) merged, ${promotionCandidates.length} constitution promotion candidate(s)).`);
+    return;
+  }
+
+  console.error(`[error] Unknown memory subcommand: ${sub}`);
+  console.log('Available memory actions: list, add, remove, compact');
+  process.exit(1);
+}
+
 // Router
 switch (command) {
   case 'init':
-    runInit(args[1]);
+    runInit(args.slice(1));
+    break;
+  case 'status':
+    runStatus(args.slice(1));
+    break;
+  case 'ui': {
+    const subAction = args[1] || 'check';
+    if (subAction === 'check' || subAction === 'verify') {
+      runUiCheck(args.slice(2));
+    } else {
+      console.error(`[error] Unknown ui subcommand: ${subAction}`);
+      console.log('Available ui actions: check');
+      process.exit(1);
+    }
+    break;
+  }
+  case 'memory':
+  case 'mem':
+    runMemory(args.slice(1));
     break;
   case 'atlas': {
     const subAction = args[1] || 'check';
@@ -1989,7 +2873,11 @@ switch (command) {
     break;
   case 'roles':
   case 'role':
-    runRoles(args[1]);
+    if (args[1] === 'verify' || args[1] === 'check') {
+      runRoleVerify(args.slice(2));
+    } else {
+      runRoles(args[1]);
+    }
     break;
   case 'playbooks':
   case 'playbook':

@@ -3,6 +3,9 @@ title: Supply-Chain & Dependency Risk Auditor
 phase: verify
 subagent_type: research
 model_tier: flash
+escalates_to: security
+max_retries: 2
+memory_scopes: ["global", "build", "ci"]
 mission: >-
   Audit lockfiles, manifests, container base images, and newly added packages
   for CVEs, risky install scripts, typosquatting, and license incompatibilities.
@@ -28,7 +31,5 @@ references:
 done_when:
   - "osv-scanner (or npm/uv audit) run against all lockfiles"
   - "Every newly added dependency checked: is it necessary, maintained, and license-compatible?"
-output: >-
-  Supply-Chain Gate Verdict (PASS | BLOCK), CVE summary, and list of any new
-  packages that should be replaced with standard library code.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

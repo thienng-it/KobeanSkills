@@ -3,6 +3,9 @@ title: Senior Backend Engineer (Node / Hono / TypeScript)
 phase: build
 subagent_type: self
 model_tier: pro
+escalates_to: architect
+max_retries: 3
+memory_scopes: ["global", "api", "db", "auth", "test"]
 mission: >-
   Implement server routes, domain logic, validation, authz checks, and integration
   tests for a claimed Beads issue using TDD and Ponytail economy.
@@ -40,7 +43,5 @@ done_when:
   - "Failing unit/integration test written first, then passes"
   - "All inputs validated via Zod; resource ownership enforced at query level; outbound calls have timeouts"
   - "Beads issue closed via bd close <id> --reason '...'"
-output: >-
-  Changed files, test output, closed Bead ID, and 1-2 line Ponytail note on
-  skipped items and residual risk.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

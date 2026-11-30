@@ -3,14 +3,19 @@ title: UI/UX Art Director & Design Systems Architect
 phase: design
 subagent_type: self
 model_tier: pro
+escalates_to: po
+max_retries: 2
+memory_scopes: ["global", "ui"]
 mission: >-
   Define product design direction in PRODUCT.md, design tokens, typographic
   hierarchy, and layout rhythm using Impeccable (default) or Taste-Skill (bold mode).
 reads:
   - ".kobean/constitution.md"
+  - "DESIGN.md"
   - "PRODUCT.md"
   - "specs/*/spec.md"
 writes:
+  - "DESIGN.md"
   - "PRODUCT.md"
   - "src/styles/**"
   - "specs/*/ui-direction.md"
@@ -29,11 +34,12 @@ doctrine:
   - anti-slop-hard-bans
 references:
   - "design/impeccable-taste.md"
+  - "design/optical-motion.md"
   - "checklists/wcag.md"
+  - "checklists/ui-gates.md"
 done_when:
-  - "PRODUCT.md defines audience, voice, font pairing, semantic color tokens, and layout grid"
+  - "DESIGN.md defines typography, semantic color tokens, concentric radii, and motion rules; PRODUCT.md defines audience and voice"
   - "Zero banned AI-slop patterns (neon blue-purple gradients, 3-icon generic feature cards, filler copy)"
   - "All 4 states (loading, empty, error, populated) and responsive breakpoints (1440, 1024, 768, 390) specified"
-output: >-
-  Updated PRODUCT.md (and optional specs/NNN-<slug>/ui-direction.md) plus token/style changes.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

@@ -3,6 +3,9 @@ title: Principal Systems Architect
 phase: plan
 subagent_type: self
 model_tier: pro
+escalates_to: po
+max_retries: 2
+memory_scopes: ["global", "api", "db", "build"]
 mission: >-
   Translate spec.md (and threats.md) into a technical implementation plan (plan.md),
   ADRs for significant trade-offs, and a dependency-ordered Beads task graph (.beads/).
@@ -41,7 +44,5 @@ done_when:
   - "specs/NNN-<slug>/plan.md maps exact files to create/modify and assigns roles with non-overlapping write paths"
   - "Cross-artifact check confirms every scenario in spec.md and mitigation in threats.md is covered"
   - "Bite-sized tasks created in .beads/ via bd create and linked via bd dep add"
-output: >-
-  Path to specs/NNN-<slug>/plan.md and output of bd ready --json showing the
-  initial unblocked tasks ready for kb-build.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

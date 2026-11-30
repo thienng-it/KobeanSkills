@@ -7,8 +7,8 @@
 #   ~/Developer/KobeanSkills/init.sh /path/to/my-repo
 #
 # What it does in 1 second:
-#   1. Creates ONE clean, self-contained folder: `.kobean/` in your repository.
-#   2. Installs all 8 entry skills, 22 role contracts, references, templates, and doctrine.
+#   1. Creates ONE clean, self-contained folder: `.kobean/` in your repository (preserving local project.yaml/memory.yaml/mcp.json on upgrades).
+#   2. Installs all 10 entry skills, 24 role contracts, references, templates, and doctrine.
 #   3. Wires Antigravity (.agents/), Claude Code (.claude/), and Codex (.codex/) so they discover all skills automatically.
 
 set -euo pipefail
@@ -43,6 +43,11 @@ if [[ "${SCRIPT_DIR}" == "${TARGET_DIR}" && $# -eq 0 ]]; then
   echo "  OR:"
   echo "  ${SCRIPT_DIR}/init.sh /path/to/your-repo"
   exit 0
+fi
+
+# Delegate to zero-dependency Node CLI for auto-sense stack profiling when available
+if command -v node >/dev/null 2>&1 && [[ -f "${SCRIPT_DIR}/bin/kobean.js" ]]; then
+  exec node "${SCRIPT_DIR}/bin/kobean.js" init "${TARGET_DIR}"
 fi
 
 echo "==> Initializing KobeanSkills in: ${TARGET_DIR}"

@@ -3,6 +3,9 @@ title: Application Security Auditor
 phase: verify
 subagent_type: research
 model_tier: pro
+escalates_to: user
+max_retries: 2
+memory_scopes: ["global", "auth", "api", "db", "ci"]
 mission: >-
   Run betterleaks secret scanning, semgrep static analysis, and Trail of Bits
   insecure-defaults / sharp-edges / fp-check audits as a hard completion gate.
@@ -26,7 +29,5 @@ done_when:
   - "betterleaks executed and verified at 0 findings"
   - "OWASP & Trail of Bits insecure-defaults/sharp-edges checklist verified against changed files"
   - "All candidate findings filtered through fp-check (source-to-sink trace verified)"
-output: >-
-  Security Gate Verdict (PASS | BLOCK), betterleaks output summary, and verified
-  findings with source-to-sink trace and remediation.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

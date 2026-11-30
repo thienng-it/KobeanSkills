@@ -3,6 +3,9 @@ title: Accessibility (WCAG 2.2 AA) Auditor
 phase: verify
 subagent_type: research
 model_tier: flash
+escalates_to: ui-ux-designer
+max_retries: 2
+memory_scopes: ["global", "ui"]
 mission: >-
   Audit UI semantics, keyboard operability, focus management, ARIA, and color
   contrast against WCAG 2.2 AA using chrome-devtools-mcp and checklists/wcag.md.
@@ -25,7 +28,5 @@ references:
 done_when:
   - "All items in checklists/wcag.md verified via DOM/a11y snapshot or source inspection"
   - "Keyboard Tab/Escape flow and :focus-visible rings confirmed on all interactive elements"
-output: >-
-  Accessibility Verdict (PASS | BLOCK) and actionable list of WCAG 2.2 AA
-  violations with exact component:line fixes.
+output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
 

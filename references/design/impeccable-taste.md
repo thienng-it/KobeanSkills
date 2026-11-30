@@ -16,18 +16,22 @@
 
 ## 2. Core Impeccable Doctrine (Always Active)
 
-1. **`PRODUCT.md` First:**
-   Read `PRODUCT.md` in the project root before designing or coding UI. If missing, draft it from `.kobean/templates/PRODUCT.md` (or `~/.kobean/templates/PRODUCT.md`) defining: kind of business, target audience, voice, font pairing, semantic color tokens, and spacing grid.
-2. **Typographic Hierarchy (`typeset`):**
+1. **`DESIGN.md` First (`PRODUCT.md` Optional):**
+   - Read **`DESIGN.md`** in the project root first for visual tokens, typography, optical geometry, and motion laws.
+   - Read **`PRODUCT.md`** (if present) for business domain, target audience, and copy voice.
+   - If neither exists, scaffold `DESIGN.md` from `.kobean/templates/DESIGN.md` (or `~/.kobean/templates/DESIGN.md`) — and scaffold `PRODUCT.md` only when product copy/positioning is needed.
+2. **Optical Geometry & Restrained Motion (Progressive Disclosure):**
+   - Load `references/design/optical-motion.md` whenever styling components, tuning spacing/radii, or authoring transitions (`R_outer = R_inner + padding`, `4px/8px` grid, `150ms–220ms` GPU-only `transform/opacity`, `scale(0.98)` press, zero utility spring bounce, `prefers-reduced-motion`).
+3. **Typographic Hierarchy (`typeset`):**
    - Establish a clear 4-step scale: Display/Hero, Section Title (`h2`), Card/Group Heading (`h3`), Body (`15px–16px`, `1.5–1.6` line-height), and Caption/Meta (`12px–13px`).
-   - Enforce `font-variant-numeric: tabular-nums` on every number column, price, timer, or metric card.
+   - Enforce `font-variant-numeric: tabular-nums` on every number column, price, timer, or metric card, and `text-wrap: balance` / `pretty`.
    - Constrain reading measure to `60ch–72ch` for prose.
-3. **Color & Surface Discipline (`colorize` / `quieter`):**
+4. **Color & Surface Discipline (`colorize` / `quieter`):**
    - Prefer tinted neutrals (warm stone, cool slate, deep ink) over pure `#000000` or `#ffffff`.
    - Use 1 primary accent color for primary actions; reserve semantic red/amber/emerald strictly for status.
-   - Borders should be subtle (`1px solid` at `8%–14%` opacity) rather than heavy drop shadows.
-4. **Complete Interactive States (`harden` / `polish`):**
-   - Every view and async component must implement: **Skeleton/Loading**, **Empty State** (with a helpful action), **Error State** (with retry), and **Populated State** (tested with both short and overflowing text).
+   - Borders should be subtle (`1px solid` at `8%–12%` opacity) rather than heavy drop shadows.
+5. **Complete Interactive States (`harden` / `polish`):**
+   - Every view and async component must implement: **Skeleton/Loading** (`CLS = 0`), **Empty State** (with a helpful action), **Error State** (with retry), and **Populated State** (tested with both short and overflowing text).
    - Every button/link/input must have distinct `default`, `:hover`, `:active`, `:focus-visible`, and `:disabled` states.
 
 ---
@@ -57,7 +61,7 @@ When `bold` mode is active, enforce these rules in addition to Section 2:
 
 ## 5. Industry Palette & Typography Lookup (`ui-ux-pro-max` Reference)
 
-Use these curated pairings only when initializing `PRODUCT.md` and the user has not specified brand assets:
+Use these curated pairings only when initializing `DESIGN.md` (or `PRODUCT.md`) and the user has not specified brand assets:
 
 | Domain | Recommended Font Pairing (Heading / Body / Mono) | Surface & Accent Direction |
 | :--- | :--- | :--- |
@@ -65,4 +69,13 @@ Use these curated pairings only when initializing `PRODUCT.md` and the user has 
 | **B2B SaaS / Productivity** | `Plus Jakarta Sans` or `Instrument Sans` / `Inter` / `Geist Mono` | Warm alabaster (`#FAF9F6`), ink text (`#111315`), deep forest (`#0F5338`) or cobalt (`#1D4ED8`) primary action. |
 | **Fintech / Analytics** | `Söhne` or `General Sans` / `Plus Jakarta Sans` / `IBM Plex Mono` | High-trust paper/slate surface, strict tabular numbers, restrained navy/emerald palette. |
 | **Editorial / Studio / Commerce** | `Instrument Serif` or `Fraunces` / `DM Sans` / `Space Mono` | Warm cream (`#F6F3EC`), charcoal ink (`#1C1917`), terracotta (`#C2410C`) or espresso accents. |
+
+---
+
+## 6. Optional Design MCPs & Automated UI Gate
+
+- **Opt-In Design & UI MCP Connectors:** Add on demand via `kobean mcp add <preset>`:
+  - `figma-context` (Figma AutoLayout & tokens), `agentation` (localhost visual pin-to-fix), `shadcn` (official registry inspection), `21st-dev` (minimalist React/Tailwind primitives).
+- **DOM-to-File Tip:** Pair with `react-grab` in local dev to jump straight from a rendered browser element to its exact React source file and line.
+- **Deterministic UI Gate:** Run `kobean ui check` (documented in `references/checklists/ui-gates.md`) until exit `0` alongside `chrome-devtools-mcp` live verification.
 

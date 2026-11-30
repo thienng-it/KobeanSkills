@@ -52,5 +52,10 @@ This file records the exact upstream repositories, commits, and licenses from wh
 | `drawio` MCP *(optional)* | [DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) | Live editable `.drawio` canvas via `@next-ai-drawio/mcp-server` (`kobean mcp add drawio`). |
 | `deepwiki` MCP *(optional)* | [regenrek/deepwiki-mcp](https://github.com/regenrek/deepwiki-mcp) | Query external open-source repository documentation via `mcp-deepwiki` (`kobean mcp add deepwiki`). |
 | `gitdiagram` MCP *(optional)* | [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | Instant architecture lookup for external GitHub repositories (`kobean mcp add gitdiagram`). |
+| `figma-context` MCP *(optional)* | [GLips/Figma-Context-MCP](https://github.com/GLips/Figma-Context-MCP) | Extract clean Figma layout and design token trees (`kobean mcp add figma-context`). |
+| `agentation` MCP *(optional)* | [benjitaylor/agentation](https://github.com/benjitaylor/agentation) | Live localhost visual pin-to-fix annotation bridge (`kobean mcp add agentation`). |
+| `shadcn` MCP *(optional)* | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | Official minimalist UI component registry inspection (`kobean mcp add shadcn`). |
+| `21st-dev` MCP *(optional)* | [21st-dev/magic-mcp](https://github.com/21st-dev/magic-mcp) | Vetted React/Tailwind UI block discovery (`kobean mcp add 21st-dev`). |
+| `DESIGN.md` & Optical/Motion Craft | [google-labs-code/design.md](https://github.com/google-labs-code/design.md), [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md), [emilkowalski/skills](https://github.com/emilkowalski/skills), [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | Portable visual token contract (`templates/DESIGN.md`) and universal optical geometry & restrained motion laws (`references/design/optical-motion.md`). |
 | `chrome-devtools-mcp` | Native Antigravity Plugin | Live DOM, accessibility tree, Core Web Vitals traces, visual diagram QA, and console/network inspection. |
 

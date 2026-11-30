@@ -96,6 +96,14 @@
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
+    :root[data-theme="dark"] body {
+      background-image: radial-gradient(ellipse 80% 420px at 50% -80px, rgba(245, 158, 11, 0.085), transparent 72%);
+      background-repeat: no-repeat;
+    }
+    :root[data-theme="light"] body {
+      background-image: radial-gradient(ellipse 80% 420px at 50% -80px, rgba(180, 83, 9, 0.055), transparent 72%);
+      background-repeat: no-repeat;
+    }
 
     .sr-only:where(:not(:focus-within, :active)) {
       position: absolute !important; width: 1px !important; height: 1px !important;
@@ -422,8 +430,51 @@
     .cmd-pill span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cmd-pill span:last-child { flex-shrink: 0; font-family: var(--sans); font-weight: 600; color: var(--accent); }
 
-    /* Anatomy Strip */
-    .anatomy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    /* Why Choose KobeanSkills + Symmetric 3-Column Bento */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+    .why-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-outer);
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .why-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    }
+    .why-visual {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-inner);
+      padding: 12px; font-family: var(--mono); font-size: 11.5px; line-height: 1.55;
+    }
+    .why-metric {
+      font-family: var(--mono); font-size: 26px; font-weight: 750; letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums; color: var(--ink);
+    }
+    .why-metric span { color: var(--accent); }
+    .compare-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-outer);
+      overflow-x: auto;
+    }
+    .compare-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .compare-tbl th, .compare-tbl td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    .compare-tbl th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); background: var(--surface-2); }
+    .compare-tbl tr:last-child td { border-bottom: none; }
+    .compare-tbl td.col-win { background: var(--accent-soft); font-weight: 600; color: var(--ink); }
+    .compare-tbl th.col-win { background: var(--accent-soft); color: var(--accent); }
+
+    /* Anatomy Strip — Strict Symmetric 3x2 Grid (Zero Orphan Rows) */
+    .anatomy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .anatomy-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-outer);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .anatomy-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    }
+    .anatomy-sample {
+      font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-inner);
+      padding: 8px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
     /* Native <dialog> Raycast-style ⌘K Command Palette */
     dialog#cmdk {
@@ -457,11 +508,13 @@
 
     @media (max-width: 920px) {
       .stage-body, .two-col { grid-template-columns: 1fr; }
+      .why-grid, .anatomy-grid { grid-template-columns: repeat(2, 1fr); }
       .svg-canvas { border-right: none; border-bottom: 1px solid var(--border); }
       .metrics-strip { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
       nav.zoom-nav { display: none; }
+      .why-grid, .anatomy-grid { grid-template-columns: 1fr; }
       section.band { padding: 44px 0; }
       .rail { padding: 0 16px; }
     }
@@ -488,6 +541,7 @@
 
       <nav class="zoom-nav" aria-label="Page navigation">
         <a href="#big-picture" class="active">Pipeline</a>
+        <a href="#why-kobean">Why Kobean</a>
         <a href="#visual-craft">UI Craft</a>
         <a href="#personas">Personas</a>
         <a href="#explorer">Explorer</a>
@@ -632,11 +686,74 @@
     </section>
 
     <!-- ============================================================
-         02 · VISUAL UI CRAFT: SHOW, DON'T TELL (SLOP VS DESIGN.MD)
+         02 · WHY CHOOSE KOBEANSKILLS (REAL EXAMPLES + COMPARISON)
+         ============================================================ -->
+    <section id="why-kobean" class="band">
+      <div class="rail">
+        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>02 · Why KobeanSkills</div>
+        <h2>Built to replace fragile prompts and bloated rules.</h2>
+        <p class="sec-sub">Three everyday engineering problems solved out of the box—across Antigravity, Claude Code, Gemini CLI, and Codex.</p>
+
+        <div class="why-grid">
+          <article class="why-card">
+            <div class="why-metric"><span>65%</span> fewer tokens</div>
+            <h3>Right-sized context per task</h3>
+            <p class="mini-desc">A 1-line fix never loads 5 architecture manuals. <code>kb-router</code> picks Micro, Standard, or Deep automatically.</p>
+            <div class="why-visual">
+              <div style="color:var(--ink-3);">Before: 8,400 tokens for a typo</div>
+              <div style="color:var(--ok); font-weight:600;">Kobean: 310 tokens · Micro inline</div>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="why-metric"><span>1</span> folder · <span>4</span> agents</div>
+            <h3>Zero MCP &amp; rule drift</h3>
+            <p class="mini-desc">Edit <code>.kobean/mcp.json</code> once and sync Claude, Antigravity, Gemini CLI, and Codex TOML in 50ms.</p>
+            <div class="why-visual">
+              <div style="color:var(--ink-3);">$ kobean mcp add figma-context</div>
+              <div style="color:var(--ok); font-weight:600;">✓ Synced 4 agent configs · 0 drift</div>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="why-metric"><span>0</span> silent overwrites</div>
+            <h3>Hard git &amp; UI gates</h3>
+            <p class="mini-desc">Subagents cannot bluff. <code>role verify</code> checks <code>git diff</code> and <code>ui check</code> blocks broken a11y &amp; AI slop.</p>
+            <div class="why-visual">
+              <div style="color:var(--danger);">✗ frontend touched migrations/</div>
+              <div style="color:var(--ok); font-weight:600;">✓ Blocked &amp; escalated → architect</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-tbl">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Raw CLAUDE.md / Prompts</th>
+                <th>Scattered Skill Packs</th>
+                <th class="col-win">KobeanSkills v0.3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Multi-Agent Runtime Support</strong></td><td>1 tool only</td><td>1–2 tools, manual copy</td><td class="col-win">Antigravity + Claude + Gemini + Codex</td></tr>
+              <tr><td><strong>Role Write Isolation</strong></td><td>Honor system</td><td>Prompt-only hints</td><td class="col-win">Deterministic <code>kobean role verify</code></td></tr>
+              <tr><td><strong>Minimalist UI/UX Enforcement</strong></td><td>Generic AI slop</td><td>Static prompts only</td><td class="col-win"><code>DESIGN.md</code> + <code>optical-motion.md</code> + <code>ui check</code></td></tr>
+              <tr><td><strong>Self-Learning Without Bloat</strong></td><td>2,000-line messy file</td><td>None</td><td class="col-win">&le; 30 scoped rules (<code>.kobean/memory.yaml</code>)</td></tr>
+              <tr><td><strong>Upgrade Safety &amp; Zero Deps</strong></td><td>Manual merge conflicts</td><td>Wipes local edits</td><td class="col-win"><code>init --upgrade</code> preserves local state · 0 npm deps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 · VISUAL UI CRAFT: SHOW, DON'T TELL (SLOP VS DESIGN.MD)
          ============================================================ -->
     <section id="visual-craft" class="band">
       <div class="rail">
-        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>02 · Minimalist UI Craft</div>
+        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>03 · Minimalist UI Craft</div>
         <h2>Zero AI slop. Verified by <code>kobean ui check</code>.</h2>
         <p class="sec-sub">Toggle the live preview to see how <code>DESIGN.md</code> and <code>optical-motion.md</code> transform generic LLM output.</p>
 
@@ -663,7 +780,7 @@
          ============================================================ -->
     <section id="personas" class="band">
       <div class="rail">
-        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>03 · Dual-Layer Output</div>
+        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>04 · Dual-Layer Output</div>
         <h2>Simple for humans. Exact schemas for AI.</h2>
         <p class="sec-sub">Click a persona to see the same <strong>Team Invite</strong> spec adapt automatically via <code>.kobean/project.yaml</code>.</p>
 
@@ -689,7 +806,7 @@
          ============================================================ -->
     <section id="explorer" class="band">
       <div class="rail">
-        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>04 · Small Pieces</div>
+        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>05 · Small Pieces</div>
         <h2>Inspect every skill, role, MCP, and CLI command.</h2>
         <p class="sec-sub">Click any card to copy its command—or press <kbd>&#8984;K</kbd> from anywhere to jump instantly.</p>
 
@@ -711,32 +828,38 @@
     </section>
 
     <!-- ============================================================
-         05 · ANATOMY: UPGRADE-SAFE REPO MAP
+         06 · ANATOMY: UPGRADE-SAFE REPO MAP (SYMMETRIC 3x2)
          ============================================================ -->
     <section id="anatomy" class="band">
       <div class="rail">
-        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>05 · Repo Anatomy</div>
+        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>06 · Repo Anatomy</div>
         <h2>Upgrade the engine. Keep your project memory.</h2>
         <p class="sec-sub">Running <code>kobean init --upgrade</code> refreshes skills and roles while strictly preserving your local files.</p>
 
         <div class="anatomy-grid">
-          <article class="mini-card">
+          <article class="anatomy-card">
             <div><div class="mini-card-head"><span class="badge">.kobean/project.yaml</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Auto-detected stack, test commands, human <code>persona</code>, and role folder overrides.</p></div>
+            <div class="anatomy-sample">persona: "auto" · frameworks: ["nextjs"]</div>
           </article>
-          <article class="mini-card">
+          <article class="anatomy-card">
             <div><div class="mini-card-head"><span class="badge">.kobean/memory.yaml</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Bounded (&le; 30) scope-tagged repo learnings injected selectively by role.</p></div>
+            <div class="anatomy-sample">MEM-001 [ui] Use native &lt;dialog&gt;</div>
           </article>
-          <article class="mini-card">
+          <article class="anatomy-card">
             <div><div class="mini-card-head"><span class="badge">DESIGN.md</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Portable visual tokens &amp; geometry. Auto-allowlists brand hex colors in <code>ui check</code>.</p></div>
+            <div class="anatomy-sample">Canvas: #FAF9F6 · Radius: R_in + pad</div>
           </article>
-          <article class="mini-card">
+          <article class="anatomy-card">
             <div><div class="mini-card-head"><span class="badge">.kobean/mcp.json</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Single source of truth compiled into Claude, Antigravity, Gemini, and Codex configs.</p></div>
+            <div class="anatomy-sample">figma-context · agentation · shadcn</div>
           </article>
-          <article class="mini-card">
+          <article class="anatomy-card">
             <div><div class="mini-card-head"><span class="badge">.beads/</span><span class="badge badge-info">Task Graph</span></div><p class="mini-desc">Dependency-ordered issue queue via <code>bd</code>. Zero ad-hoc <code>tasks.md</code> drift.</p></div>
+            <div class="anatomy-sample">$ bd ready --json → 2 unblocked</div>
           </article>
-          <article class="mini-card">
+          <article class="anatomy-card">
             <div><div class="mini-card-head"><span class="badge">.kobean/{skills,roles}</span><span class="badge badge-accent">Upgradable</span></div><p class="mini-desc">Air-gapped 10 entry skills, 24 v2 role contracts, and <code>doctrine.md</code>.</p></div>
+            <div class="anatomy-sample">escalates_to · max_retries · 0 leaks</div>
           </article>
         </div>
       </div>

@@ -219,7 +219,7 @@ kobean pr-receipt --markdown              # Generate commit-bound PR evidence re
 | `kobean mcp [marketplace\|search\|add\|remove\|sync]` | Manage 48 vetted MCP servers across Claude, Gemini, Antigravity, and Codex. |
 | `kobean skills [name]` / `kobean playbooks [q]` | Inspect the 10 entry skills or browse 10 engineering playbooks in terminal. |
 | `kobean pr-template` / `kobean docs` / `kobean guide` | Scaffold `.github/pull_request_template.md`, open portal, or print cheatsheet. |
-| `kobean doctor` / `kobean install` / `kobean help [cmd]` | Check companion CLIs (`bd`, `betterleaks`, `graphify`), global install, or manuals. |
+| `kobean doctor [--local]` / `kobean install` / `kobean help [cmd]` | Check companion CLIs (`bd`, `betterleaks`, `graphify`), local Ollama/LM Studio models (`--local`), global install, or manuals. |
 
 </details>
 
@@ -268,6 +268,6 @@ KobeanSkills/
 
 Built on audited patterns from **Spec-Kit**, **Superpowers**, **Beads**, **Ponytail**, **Impeccable**, **Taste-Skill**, **Trail of Bits**, **gstack**, **Caveman**, **Karpathy**, **ECC**, **Open-GSD**, **Archify**, and **Diagram-Design**.
 
-[Doctrine](doctrine.md) · [Developer Guide](GUIDE.md) · [Upstream Sources & Licenses](SOURCES.md) · [Architecture Atlas](docs/atlas/INDEX.md)
+[Doctrine](doctrine.md) · [Developer Guide](GUIDE.md) · [Local Models Guide](docs/local-models.md) · [Upstream Sources & Licenses](SOURCES.md) · [Architecture Atlas](docs/atlas/INDEX.md)
 
 </div>

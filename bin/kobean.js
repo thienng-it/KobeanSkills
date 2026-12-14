@@ -1648,7 +1648,90 @@ function runMcpRemove(serverName, targetDirArg) {
   runMcpSync(targetDir);
 }
 
-function runDoctor() {
+function probeLocalJson(urlStr, timeoutMs = 800) {
+  return new Promise((resolve) => {
+    try {
+      const parsed = new URL(urlStr);
+      const mod = parsed.protocol === 'https:' ? require('https') : require('http');
+      const req = mod.get(parsed, { timeout: timeoutMs }, (res) => {
+        let body = '';
+        res.on('data', (chunk) => { body += chunk; });
+        res.on('end', () => {
+          if (res.statusCode && res.statusCode >= 200 && res.statusCode < 300) {
+            try {
+              resolve({ ok: true, data: JSON.parse(body) });
+            } catch {
+              resolve({ ok: false, reason: 'invalid-json' });
+            }
+          } else {
+            resolve({ ok: false, reason: `http-${res.statusCode}` });
+          }
+        });
+      });
+      req.on('timeout', () => { req.destroy(); resolve({ ok: false, reason: 'timeout' }); });
+      req.on('error', () => resolve({ ok: false, reason: 'unreachable' }));
+    } catch {
+      resolve({ ok: false, reason: 'invalid-url' });
+    }
+  });
+}
+
+async function runDoctorLocal(jsonOutput = false) {
+  const ollamaBase = (process.env.OLLAMA_HOST || 'http://127.0.0.1:11434').replace(/\/$/, '');
+  const ollamaUrl = ollamaBase.startsWith('http') ? ollamaBase : `http://${ollamaBase}`;
+  const lmStudioBase = (process.env.LMSTUDIO_URL || 'http://127.0.0.1:1234').replace(/\/$/, '');
+
+  let ollamaCli = false;
+  try {
+    execSync('ollama --version', { stdio: 'ignore' });
+    ollamaCli = true;
+  } catch {}
+
+  const [ollamaRes, lmRes] = await Promise.all([
+    probeLocalJson(`${ollamaUrl}/api/tags`),
+    probeLocalJson(`${lmStudioBase}/v1/models`)
+  ]);
+
+  const ollamaModels = ollamaRes.ok && Array.isArray(ollamaRes.data.models)
+    ? ollamaRes.data.models.map((m) => m.name).filter(Boolean)
+    : [];
+  const lmModels = lmRes.ok && Array.isArray(lmRes.data.data)
+    ? lmRes.data.data.map((m) => m.id).filter(Boolean)
+    : [];
+
+  const summary = {
+    ollama: { cliInstalled: ollamaCli, endpoint: ollamaUrl, running: ollamaRes.ok, models: ollamaModels },
+    lmStudio: { endpoint: lmStudioBase, running: lmRes.ok, models: lmModels },
+    guide: 'docs/local-models.md'
+  };
+
+  if (jsonOutput) {
+    console.log(JSON.stringify(summary, null, 2));
+    return;
+  }
+
+  console.log('\nLocal Coding Model Runtimes (--local):');
+  console.log(`  Ollama CLI:         ${ollamaCli ? '[✓] Installed' : '[ ] Not installed (https://ollama.com)'}`);
+  console.log(`  Ollama Server:      ${ollamaRes.ok ? `[✓] Running at ${ollamaUrl} (${ollamaModels.length} model(s))` : `[ ] Not reachable at ${ollamaUrl}`}`);
+  if (ollamaModels.length > 0) {
+    console.log(`    Models:           ${ollamaModels.slice(0, 8).join(', ')}${ollamaModels.length > 8 ? ` (+${ollamaModels.length - 8} more)` : ''}`);
+  }
+  console.log(`  LM Studio Server:   ${lmRes.ok ? `[✓] Running at ${lmStudioBase} (${lmModels.length} model(s))` : `[ ] Not reachable at ${lmStudioBase}`}`);
+  if (lmModels.length > 0) {
+    console.log(`    Models:           ${lmModels.slice(0, 8).join(', ')}${lmModels.length > 8 ? ` (+${lmModels.length - 8} more)` : ''}`);
+  }
+  console.log('  Setup Guide:        docs/local-models.md (Claude Code, Codex CLI & Hybrid Local+Cloud)');
+}
+
+function runDoctor(doctorArgs = []) {
+  const checkLocal = doctorArgs.includes('--local');
+  const jsonOutput = doctorArgs.includes('--json');
+
+  if (checkLocal && jsonOutput) {
+    runDoctorLocal(true);
+    return;
+  }
+
   console.log('==> Checking KobeanSkills environment and companion tools:\n');
 
   const tools = [
@@ -1713,6 +1796,10 @@ function runDoctor() {
     console.log(`  Codex CLI sync:     ${codexOk ? '[✓] .codex/config.toml' : '[ ] Missing (run: kobean mcp sync)'}`);
   } else {
     console.log(`  Source config:      [ ] Not configured in this project (run: kobean mcp add <preset>)`);
+  }
+
+  if (checkLocal) {
+    runDoctorLocal(false);
   }
 }
 
@@ -3950,7 +4037,7 @@ switch (command) {
     break;
   case 'doctor':
   case 'check':
-    runDoctor();
+    runDoctor(args.slice(1));
     break;
   case 'mcp':
     const subAction = args[1] || 'list';

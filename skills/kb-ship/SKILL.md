@@ -2,8 +2,8 @@
 name: kb-ship
 description: >-
   Release readiness, Diataxis documentation, ADR authoring, CI/CD hardening,
-  changelog generation, and rollback planning. Runs kobean status, kobean ui
-  check (when UI changed), and release gates before merge or deployment.
+  changelog generation, and rollback planning with kobean status, budget,
+  shield, ui check, and commit-bound kobean pr-receipt.
 ---
 
 # `kb-ship` — Documentation, CI/CD & Release Management
@@ -21,11 +21,11 @@ Distilled from **Addy Osmani** (`shipping-and-launch`, `git-workflow-and-version
 
 ### 1. Pre-Ship Verification Gate
 Before cutting docs or a release, verify all gates in this turn:
-1. **Organization Health Dashboard (`kobean status`):** Run `kobean status` to inspect stack, active Beads queue, memory capacity, and Atlas health in one view.
+1. **Organization Health, Context-Bill & AgentShield:** Run `kobean status`, **`kobean budget`** (`<= 1,800` passive tokens, `<= 2,200` tokens/skill body), and **`kobean shield`** (`0` critical/high prompt-injection, unsafe MCP exec, or secret findings).
 2. **Beads Queue Clean:** If `.beads/` exists, run `bd ready --json` and `bd list --json` to confirm no P1 blocker issues remain open for the current milestone.
 3. **Security & Tests Green:** Confirm [`kb-review`](../kb-review/SKILL.md) passed (`betterleaks dir . -v` = 0 findings, test suites green).
-4. **UI Gate (When UI Changed):** If frontend/UI files (`.tsx`, `.jsx`, `.html`, `.vue`, `.svelte`, `.css`) changed in the release scope, run `kobean ui check` (use `--strict` for final polish) and confirm exit `0`.
-5. **Living Atlas Freshness (If Present):** If `docs/atlas/atlas.json` exists, run `kobean atlas check` and refresh stale pages via [`kb-atlas`](../kb-atlas/SKILL.md).
+4. **UI Gate (When UI Changed):** If frontend/UI files (`.tsx`, `.jsx`, `.html`, `.vue`, `.svelte`, `.css`) changed in the release scope, run `kobean ui check --strict` and confirm exit `0`.
+5. **Living Atlas Freshness (If Present):** If `docs/atlas/atlas.json` exists, run `kobean atlas check` (add `--editorial` for editorial SVGs) and refresh stale pages via [`kb-atlas`](../kb-atlas/SKILL.md).
 6. Read `references/checklists/release.md` (from `.kobean/` or `~/.kobean/`).
 
 ### 2. Documentation & ADRs (`tech-writer` Role)
@@ -39,11 +39,12 @@ If `.github/workflows/**`, `Dockerfile*`, or `infra/**` are part of the ship sco
 1. Read `roles/devops.yaml`.
 2. Audit workflows for Trail of Bits `agentic-actions-auditor` rules: pin third-party actions to commit SHAs, use minimal `permissions:`, and never interpolate `${{ github.event.* }}` untrusted inputs directly inside `run:` shell scripts.
 
-### 4. Changelog, Version Bump & Rollback Plan (`release-manager` Role)
+### 4. Changelog, Version Bump, PR Evidence Receipt & Rollback Plan (`release-manager` Role)
 1. Inspect commits since the last tag (`git log <last-tag>..HEAD --oneline` or `git log -n 20 --oneline`).
 2. Determine Semantic Version bump (`MAJOR`, `MINOR`, `PATCH`) from Conventional Commits.
 3. Update `CHANGELOG.md` under **Added / Changed / Fixed / Security / Breaking Changes**.
-4. Document the **Rollback Plan** in the release summary (exact git revert/tag target + whether `migrations/` are reversible or expand-only).
+4. **Commit-Bound Release Receipt (`kobean pr-receipt`):** Generate the cryptographic `HEAD`-bound evidence block via `kobean pr-receipt --markdown` (passing `--second-model verified:<model>` when 2nd-model cross-review ran) and attach it to the release PR / release notes.
+5. Document the **Rollback Plan** in the release summary (exact git revert/tag target + whether `migrations/` are reversible or expand-only; use full explicit sentences for any destructive rollback risk).
 
 ## Safety Rule
 Never run `git push --force`, publish to a public registry (`npm publish`), or deploy to production without explicit user confirmation in the chat turn.

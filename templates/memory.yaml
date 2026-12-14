@@ -1,15 +1,16 @@
-schema_version: 1
+schema_version: 2
 max_entries: 30
-compaction_policy: "dedupe-and-promote-to-constitution"
+compaction_policy: "dedupe-decay-and-promote-to-constitution"
 entries: []
-  # Managed via `kobean memory add | list | remove | compact`.
+  # Managed via `kobean memory index | list | add | hit | mine | compact` (and `remove`).
   # Allowed scopes: global | ui | api | db | auth | test | build | ci
+  # 2-Tier loading: run `kobean memory index --scope <s>` (~10t/entry) before fetching full rules via `list`.
   # Example entry:
   # - id: "MEM-001"
   #   scope: "ui"
-  #   trigger: "Building modals, drawers, or popovers"
-  #   rule: "Always use native <dialog> or Radix Dialog primitives; never attach manual document keydown Escape listeners."
-  #   source: "kb-debug:esc-focus-trap-bug"
-  #   confidence: "high"
-  #   hits: 1
+  #   trigger: "Modals, drawers, popovers"
+  #   rule: "Use native <dialog> or Radix Dialog; never attach manual document Escape listeners."
+  #   source: "kb-debug:esc-focus-trap"
+  #   confidence: 0.85
+  #   hits: 3
   #   created_at: "YYYY-MM-DD"

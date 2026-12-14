@@ -1,10 +1,9 @@
 ---
 name: kb-git
 description: >-
-  Git branch lifecycle (create, rename, delete), conventional commits, rebase
-  on master/main, clean push, and GitHub PR workflows with elegant PR
-  templates. Use for branching, committing, rebasing, opening or editing pull
-  requests.
+  Git branch lifecycle, Karpathy surgical diff checks, conventional commits,
+  rebase, clean push, and GitHub PR workflows with kobean shield, kobean budget,
+  and commit-bound kobean pr-receipt evidence.
 ---
 
 # `kb-git` — Git & Pull Request Engineering Workflows
@@ -43,9 +42,9 @@ Distilled from **Addy Osmani** (`git-workflow-and-versioning`), **Superpowers** 
 ---
 
 ### 2. Atomic Conventional Commits
-Before every commit, run quality checks:
-1. **Secret Check Gate:** Confirm `betterleaks dir . -v` finds 0 leaks.
-2. **Inspect Diff:** Check `git status` and `git diff` to ensure only intended files are staged (avoid blanket `git add -A`).
+Before every commit, run pre-commit trust & hygiene checks:
+1. **Secrets, Shield & Budget Gate:** Confirm `betterleaks dir . -v` and `kobean shield` pass (`0` critical/high findings); run `kobean budget` whenever agent rules or skills changed.
+2. **Surgical Diff Check:** Inspect `git status` and `git diff` to verify zero collateral formatting/import churn and zero `freeze:` violations (avoid blanket `git add -A`).
 3. **Commit Structure:**
    ```text
    <type>(<scope>): <concise imperative summary>
@@ -85,19 +84,18 @@ git rebase origin/main # or origin/master
 
 ---
 
-### 5. Pull Requests with Elegant Templates
+### 5. Pull Requests with Commit-Bound Evidence Receipts
 1. Verify template exists: Check `.github/pull_request_template.md` or `.kobean/templates/PULL_REQUEST_TEMPLATE.md`.
-2. **Optional Material Architecture Delta (`kb-atlas`):** Run `kobean atlas pr-check --json` (or `node .kobean/bin/kobean.js atlas pr-check --json` if available). If `material: true` (cross-layer topology, schema/migration, API contract, or state-machine change), lightly offer an optional `kb-atlas` (`pr-delta` mode) diagram for the PR description. Stay silent on trivial diffs.
-3. Open PR via GitHub CLI:
+2. **Attach Commit-Bound PR Evidence Receipt (`kobean pr-receipt`):** Once the working tree is clean on the final commit, generate the `HEAD`-bound evidence table (`headSha`, SHA-256 `inputHash`, diff stats, `budget`/`shield`/`ui check`/`atlas check` verdicts, and `--second-model` status) and insert it under `## Commit-Bound PR Evidence Receipt`:
    ```bash
-   gh pr create --title "<type>(<scope>): <summary>" --body-file .github/pull_request_template.md
+   kobean pr-receipt --markdown
    ```
-4. Edit existing PR:
+3. **Optional Material Architecture Delta (`kb-atlas`):** Run `kobean atlas pr-check --json`. If `material: true` (cross-layer topology, schema/migration, API contract, or state-machine change), lightly offer an optional `kb-atlas` (`pr-delta` mode) diagram for the PR description; stay silent on trivial diffs.
+4. Open or update PR via GitHub CLI and verify CI checks:
    ```bash
-   gh pr edit [pr-number] --title "..." --body "..."
-   ```
-5. Verify PR CI status:
-   ```bash
+   gh pr create --title "<type>(<scope>): <summary>" --body-file <populated-pr-body.md>
    gh pr checks
    ```
+
+> **Next Compass:** Monitor `gh pr checks` or run `kb-ship` for release notes & tagging · *Alt:* Run `kb-review` if new commits land on the PR.
 

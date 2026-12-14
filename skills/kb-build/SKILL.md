@@ -1,9 +1,9 @@
 ---
 name: kb-build
 description: >-
-  Subagent-driven TDD implementation and Ponytail minimal-change execution with
-  scoped memory injection, kobean role verify boundary guards, circuit-breaker
-  escalation, and 7-field YAML handoff packets across all build roles.
+  Subagent-driven TDD and Karpathy Surgical-Diff execution with 2-tier memory
+  index, freeze-aware kobean role verify guards, circuit breakers, and 8-field
+  SHA-256 handoff packets across all build roles.
 ---
 
 # `kb-build` — TDD Execution, Role Boundary Guard & Ponytail Build Loop
@@ -28,43 +28,52 @@ Distilled from **Superpowers** (`subagent-driven-development`, `test-driven-deve
 1. If `.beads/` exists in the project, query unblocked work (`bd ready --json`).
 2. Claim the target issue(s) before editing any files (`bd update <id> --claim`).
 
-### 2. Load Role Contract, Scoped Memory & Select Orchestration
-1. Read `.kobean/roles/<role>.yaml` (or `~/.kobean/roles/<role>.yaml`), noting `writes`, `forbidden`, `escalates_to`, `max_retries`, `memory_scopes`, and `references`.
-2. **Scoped Memory Injection (Mandatory):** If `.kobean/memory.yaml` exists, load **only** entries matching the role's `memory_scopes` (e.g., `kobean memory list --scope ui` for `frontend`, `--scope api` / `db` for `backend`). Never inject unrelated scopes.
+### 2. Load Role Contract, Glossary, 2-Tier Memory & Wave Topology
+1. Read `.kobean/roles/<role>.yaml` (or `~/.kobean/roles/<role>.yaml`) and `.kobean/project.yaml` (`freeze`, `glossary`, `role_overrides`), noting `writes`, `forbidden`, `escalates_to`, `max_retries`, `memory_scopes`, and `references`. Use exact `glossary:` domain nouns in code identifiers.
+2. **2-Tier Scoped Memory Injection (Mandatory):** If `.kobean/memory.yaml` exists, run `kobean memory index --scope <role-scope>` first (~10t/entry); load full rules via `kobean memory list --scope <role-scope>` only when triggers match, and call `kobean memory hit <MEM-ID>` when a rule prevents a bug.
 3. **Layer-2-Only Reads:** Parse the top YAML Machine Contract block + assigned scenario/files from `spec.md` and `plan.md` rather than re-summarizing Layer 1 prose.
-4. **Parallel Non-Overlapping Dispatch:** When multiple independent tasks with disjoint `writes` globs are ready:
+4. **Parallel Non-Overlapping & GSD Wave Dispatch:** When multiple independent tasks with disjoint `writes` globs are ready:
    - 2–3 tasks: dispatch parallel subagents (`invoke_subagent(TypeName="self", Role="<Role Title>", Model="pro", ...)`).
-   - `N >= 3` homogeneous or staged slices: use `run_workflow` for parallel fan-out/fan-in.
+   - `N >= 3` slices or `Tier C: Deep` waves: execute topological **GSD Waves** (spawning fresh subagents per wave when orchestrator context exceeds ~50%, or `run_workflow` for fan-out/fan-in).
 
-### 3. Enforce Red-Green-Refactor TDD & Circuit-Breaker Caps
-1. **RED:** Write a small automated test reproducing the required behavior and run it to watch it fail.
-2. **GREEN (Ponytail Full Mode):** Write the **smallest complete change** that makes the test pass. Reuse existing helpers -> stdlib -> installed packages; zero speculative abstractions; update all affected callers/types/fixtures.
-3. **REFACTOR:** Clean up duplication while keeping all tests green.
-4. **Circuit-Breaker & Cross-Boundary Rules:**
-   - **Test Failure Cap (`max_retries: 3`):** If tests remain red after 3 distinct hypotheses/edits, **stop editing immediately**, emit `status: "ESCALATE"`, and hand off root-cause evidence to `escalates_to`.
-   - **Cross-Boundary Discovery:** Never patch a file inside `forbidden` globs (e.g., `frontend` discovering a bug in `src/server/**`). Emit `status: "BLOCKED"` (or complete the mocked boundary) and request the owning role.
+### 3. Enforce Red-Green-Refactor TDD, Surgical Diffs & Circuit-Breaker Caps
+1. **RED:** Write a small automated test reproducing the required behavior and run a quiet/targeted test command (`--silent` or single file) to watch it fail.
+2. **GREEN (Ponytail Full Mode + Karpathy Surgical-Diff Law):**
+   - Think before coding; reuse existing helpers -> stdlib -> installed packages; write the **smallest complete change** with zero speculative abstractions.
+   - **Surgical Diffs Only:** Every changed line in `git diff` MUST trace to the active Bead. Never reformat adjacent lines, reorder untouched imports, or alter unrelated comments; delete only orphans created *by your own edit*.
+3. **REFACTOR:** Clean up self-introduced duplication while keeping tests green.
+4. **Circuit-Breaker & Freeze/Boundary Rules:**
+   - **Test Failure Cap (`max_retries: 3`):** If tests stay red after 3 distinct hypotheses/edits, **stop editing immediately**, emit `status: "ESCALATE"`, and hand root-cause evidence to `escalates_to`.
+   - **Freeze & Cross-Boundary Discovery:** Never patch any file matching `project.yaml` `freeze:` globs or role `forbidden:` globs. Emit `status: "BLOCKED"` and request the owning role or User unlock.
 
 ### 4. Boundary Verification Gate (`kobean role verify`) & Close Bead
-1. Run the relevant test suite and linter to confirm green execution.
-2. **Mandatory Write-Boundary Guard:** Before closing any Bead or returning a handoff, run:
+1. Run the relevant targeted test suite and linter to confirm green execution.
+2. **Mandatory Write-Boundary Guard (`freeze -> forbidden -> writes`):** Before closing any Bead or returning a handoff, run:
    ```bash
    kobean role verify <role>
    ```
-   Fix or revert any out-of-bounds edit until exit `0`. If UI files changed, also run `kobean ui check`.
+   Fix or revert any `FREEZE_VIOLATION`, `FORBIDDEN_VIOLATION`, or `OUTSIDE_WRITES` edit until exit `0`. If UI files changed, also run `kobean ui check`.
 3. Close the claimed Bead (`bd close <id> --reason "Implemented <summary>; tests passing; role verify 0"`).
 
-## Required Output: 7-Field Compact YAML Handoff Packet + Ponytail Footer
+## Required Output: 8-Field Anti-Injection Handoff Packet + Ponytail Footer
 
-Return this exact 7-field packet (required for all subagent handoffs and orchestrator rollups):
+Return this exact fenced 8-field packet (required for all subagent handoffs and wave rollups; `input_hash` lets unchanged upstream waves skip redundant downstream read-only audits):
 
 ```yaml
+# <kobean-handoff v="2">
+status: "DONE"                            # DONE | BLOCKED | ESCALATE
 role: "<role-name>"
-bead_id: "<bd-id or inline>"
-status: "DONE | BLOCKED | ESCALATE"
-files_changed: ["path/to/file.ts"]
-tests_run: ["<command>: PASS (N/N)", "kobean role verify <role>: exit 0"]
-learned_candidate: "<optional single-line repo rule or null>"
-escalate_or_next: "<next role, escalates_to target, or kb-review>"
+bead: "<bd-id or inline>"
+input_hash: "sha256:<hex>"                # SHA-256(spec_id + bead + sorted(target_files + upstream_hashes))
+files_touched: ["path/to/file.ts"]
+verification:
+  role_verify: "PASS"
+  tests: "PASS (N/N)"
+  gates: []
+next_role: "<next role, escalates_to target, or reviewer>"
+skipped_and_risk: "<1-line intentionally skipped items + residual risk>"
+learned_candidate: ""                     # Optional 1-line rule proposal for `kobean memory add`
+# </kobean-handoff>
 ```
 
 End with 1–2 Ponytail lines (**Skipped / Cut** + **Residual Risk**) and the **Next-Action Compass**:

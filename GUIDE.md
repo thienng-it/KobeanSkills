@@ -246,7 +246,13 @@ Prompt (PR Architecture Delta):
 | If you want to... | What to say |
 | :--- | :--- |
 | **Document business logic & draw clean diagrams** | `"Use kb-atlas to map business workflows and generate interactive diagrams"` |
-| **Verify docs citations & detect git drift** | Run `bunx kobean-skills atlas check` (or `--strict` in CI) |
+| **Diagnose architecture cycles, god-modules & layer leaks** | `"Use kb-atlas in diagnose mode with editorial-svg style"` |
+| **Verify docs citations, git drift & SVG geometry** | Run `bunx kobean-skills atlas check --editorial` (or `--strict` in CI) |
+| **Enforce passive Context-Bill token ceiling (`<= 1,800t`)** | Run `bunx kobean-skills budget` |
+| **Scan rules, skills & MCPs for prompt injection / secrets** | Run `bunx kobean-skills shield --strict` |
+| **Lock protected directories across all 24 roles** | Run `bunx kobean-skills freeze add "migrations/locked/**"` |
+| **Register shared Ubiquitous Language domain nouns** | Run `bunx kobean-skills glossary add "Term" "1-line definition"` |
+| **Generate commit-bound PR Evidence Receipt** | Run `bunx kobean-skills pr-receipt --markdown` |
 | **Check whether a PR needs an architecture diagram** | Run `bunx kobean-skills atlas pr-check --json` |
 | **Question whether a feature is necessary** | `"Run kb-spec with ponytail ultra"` |
 | **Keep implementations ultra-minimal** | `"Use ponytail mode: smallest possible diff"` |

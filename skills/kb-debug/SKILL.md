@@ -1,10 +1,9 @@
 ---
 name: kb-debug
 description: >-
-  Systematic root-cause debugging and regression fixing with a 3-retry circuit
-  breaker and scoped self-learning capture to .kobean/memory.yaml. Reproduces
-  failures, proves root cause, writes a failing regression test, and applies the
-  smallest fix.
+  Systematic root-cause debugging and Karpathy Surgical-Diff regression fixing
+  with a 3-retry circuit breaker, 2-tier memory index/hit lookup, and
+  proposal-only kobean memory mine learning capture.
 ---
 
 # `kb-debug` — Systematic Root-Cause Debugging
@@ -22,10 +21,10 @@ Distilled from **Superpowers** (`systematic-debugging`, `test-driven-development
 
 ## Procedure
 
-### Phase 1: Reproduce, Observe & Check Scoped Memory
+### Phase 1: Reproduce, Observe & Check 2-Tier Scoped Memory
 1. Read the exact error message, stack trace, failing test output, or browser console/network log (`chrome-devtools-mcp` if a web UI bug).
-2. If `.kobean/memory.yaml` exists, check known pitfalls for the failing domain (`kobean memory list --scope <scope>`).
-3. Run the smallest command that reliably reproduces the failure and inspect recent history (`git log -n 10 --oneline`, `git diff`) if it is a regression.
+2. If `.kobean/memory.yaml` exists, run `kobean memory index --scope <scope>` first (~10t/entry), fetch matching rules via `kobean memory list --scope <scope>`, and call `kobean memory hit <MEM-ID>` if a known rule pinpoints the defect.
+3. Run the quietest targeted command that reliably reproduces the failure and inspect recent history (`git log -n 10 --oneline`, `git diff`) if it is a regression.
 
 ### Phase 2: Trace, Form a Single Hypothesis & Enforce Circuit Breaker
 1. Trace data flow backward from failure to the origin of the bad state.
@@ -37,13 +36,13 @@ Distilled from **Superpowers** (`systematic-debugging`, `test-driven-development
 1. Write an automated test in `tests/` that reproduces the exact bug and fails with the observed error.
 2. If `.beads/` is active, claim or create the bug bead (`bd create "Fix: <bug summary>" -t bug -p 1`).
 
-### Phase 4: Minimal Fix, Verification & Self-Learning Capture (GREEN)
-1. Apply the **smallest complete fix** that resolves the root cause and remove temporary diagnostic logs.
-2. Run the new regression test **plus** the full test suite for all callers touching the modified module.
+### Phase 4: Surgical Fix, Verification & Self-Learning Mining (GREEN)
+1. Apply the **smallest complete surgical fix** (Karpathy Surgical-Diff law: touch only lines tied to the root cause, never reformat neighbors, remove temporary diagnostic logs and self-created orphans only).
+2. Run the new regression test **plus** targeted test suites for all callers touching the modified module, and verify `kobean role verify debugger` exits `0` (`freeze:` respected).
 3. Close the Bead issue (`bd close <id> --reason "Root cause: ...; fixed in ..."`).
-4. **Safe Self-Learning Capture (`.kobean/memory.yaml`):**
-   - If the user gave an explicit repo rule (*"Always use X instead of Y here"*), record it immediately via `kobean memory add --scope <scope> --trigger "<when>" --rule "<imperative>" --source "kb-debug"` and confirm in 1 line.
-   - If debugging uncovered a non-obvious, recurring repo-specific root cause (never generic truisms, task state, or secrets), include `learned_candidate` and propose a 1-line confirmation: *"Save repo rule to `.kobean/memory.yaml` (`[scope]`): '<rule>'? (y/N)"*.
+4. **Safe Self-Learning Capture & Optional Log Mining (`.kobean/memory.yaml`):**
+   - If the user gave an explicit repo rule, record it immediately via `kobean memory add --scope <scope> --trigger "<when>" --rule "<imperative>" --source "kb-debug"`.
+   - For non-obvious failure logs, optionally run proposal-only `kobean memory mine <log-file>` (`shield`-checked, never auto-mutates `memory.yaml`) and ask 1-line user confirmation before `kobean memory add`.
 
 ## Output Format
 1. **Root Cause:** 1-paragraph explanation of *why* the bug happened.

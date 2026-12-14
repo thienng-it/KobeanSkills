@@ -9,13 +9,14 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const crypto = require('crypto');
 const { execSync, spawnSync } = require('child_process');
 
 const PKG_ROOT = path.resolve(__dirname, '..');
 const args = process.argv.slice(2);
 const command = args[0] || 'init';
 
-// Built-in vetted MCP Marketplace Catalog (41 top connectors across 7 categories)
+// Built-in vetted MCP Marketplace Catalog (48 top connectors across 9 categories)
 const MCP_PRESETS = {
   // Databases & Storage (10)
   postgres: {
@@ -608,13 +609,48 @@ const MCP_PRESETS = {
     },
     requiredEnv: ['TWENTY_FIRST_API_KEY'],
     sampleEnv: 'TWENTY_FIRST_API_KEY="21st_..."'
+  },
+
+  // Agent Optimization & RE (3)
+  headroom: {
+    name: 'headroom',
+    category: 'Agent Optimization & RE',
+    description: 'Local sub-millisecond tool-output, log, JSON, and AST token compressor (headroomlabs-ai/headroom)',
+    config: {
+      command: 'uvx',
+      args: ['--from', 'headroom-ai[mcp]', 'headroom-mcp']
+    },
+    requiredEnv: [],
+    sampleEnv: ''
+  },
+  'claude-mem': {
+    name: 'claude-mem',
+    category: 'Agent Optimization & RE',
+    description: 'Cross-session episodic SQLite observer with 3-step progressive memory search (thedotmack/claude-mem)',
+    config: {
+      command: 'npx',
+      args: ['-y', 'claude-mem', 'mcp']
+    },
+    requiredEnv: [],
+    sampleEnv: ''
+  },
+  rea: {
+    name: 'rea',
+    category: 'Agent Optimization & RE',
+    description: 'Reverse-engineer native binaries, Electron apps, JS bundles, and websites with evidence citations (morluto/rea)',
+    config: {
+      command: 'npx',
+      args: ['-y', 'rea-agents', 'mcp']
+    },
+    requiredEnv: [],
+    sampleEnv: ''
   }
 };
 
 function showHelp(topic) {
   if (!topic) {
     console.log(`
-KobeanSkills CLI
+KobeanSkills CLI (v0.4)
 
 Usage:
   bunx kobean-skills [command] [options]  (fastest)
@@ -624,6 +660,9 @@ Usage:
 Core Commands:
   init [dir] [--upgrade] [--persona <p>]  Auto-detect stack and initialize/upgrade .kobean/ safely
   status [dir] [--json]                   Show 1-screen org compass (stack, persona, Beads, memory, next step)
+  budget [dir] [--max-passive <n>]        Enforce passive Context-Bill token ceiling (<= 1,800t) & 10-skill cap
+  shield [dir] [--strict] [--json]        Scan rules, skills, and MCP configs for prompt injection & exec traps
+  pr-receipt [dir] [--base ref]           Generate commit-bound SHA + gate evidence receipt for Pull Requests
   docs                                    Open the interactive documentation web page in your browser
   guide                                   Display the developer workflow guide and prompt cheatsheet
   pr-template [dir]                       Scaffold clean GitHub PR template (.github/pull_request_template.md)
@@ -631,24 +670,26 @@ Core Commands:
   doctor                                  Check status of companion CLI tools, agent CLIs, and MCP connectors
   help [command]                          Show detailed manual and options for a specific command
 
-Org Governance, UI Gate & Memory Commands:
-  role verify <role> [dir] [--base ref]   Verify git diff stays within role writes/forbidden globs
+Org Governance, UI Gate, Freeze & Memory Commands:
+  role verify <role> [dir] [--base ref]   Verify git diff obeys freeze, forbidden, and role writes globs
+  freeze list|add|remove [glob] [dir]     Manage immutable freeze globs overriding all 24 roles
+  glossary list|add|remove [term] [def]   Manage Ubiquitous Language domain nouns in .kobean/project.yaml
   ui check [dir] [--url u] [--strict]     Run deterministic accessibility & anti-slop UI verification gate
-  memory list|add|remove|compact          Manage bounded (<=30) scope-tagged project learnings (.kobean/memory.yaml)
+  memory index|list|add|hit|mine|compact  Manage 2-tier confidence-scored project learnings (.kobean/memory.yaml)
 
 MCP Connector & Marketplace Commands:
   mcp                           List configured MCP servers, sync status, and environment checks
-  mcp marketplace [category]    Browse 45+ vetted MCP servers grouped by category (incl. Design & UI)
-  mcp search <keyword>          Search the marketplace for connectors (e.g. database, figma, drawio)
+  mcp marketplace [category]    Browse 48 vetted MCP servers across 9 categories (incl. Design & Optimization)
+  mcp search <keyword>          Search the marketplace for connectors (e.g. database, figma, headroom, rea)
   mcp add <name>                Add a preset or custom connector and auto-sync all agent files
   mcp remove <name>             Remove an MCP server from configuration and update agent files
   mcp sync [--global]           Synchronize .kobean/mcp.json across Claude, Gemini, Antigravity & Codex
   mcp presets                   Alias for 'mcp marketplace'
 
 Atlas & Diagram Verification Commands:
-  atlas check [dir] [--strict]  Verify docs/atlas file:line citations and detect git freshness drift
-  atlas status [dir]            Summarize docs/atlas coverage, pinned SHA, and graphify status
-  atlas pr-check [--base ref]   Check 3-dot merge-base diff materiality for PR architecture diagrams
+  atlas check [dir] [--editorial] Verify docs/atlas file:line citations, git drift, and editorial SVG geometry
+  atlas status [dir]              Summarize docs/atlas coverage, pinned SHA, and graphify status
+  atlas pr-check [--base ref]     Check 3-dot merge-base diff materiality for PR architecture diagrams
 
 Architecture & Inspection Commands:
   skills [name]                 List all 10 entry skills or display a specific skill runbook
@@ -933,30 +974,67 @@ function detectProjectProfile(targetDir, personaOverride) {
 }
 
 function serializeProjectYaml(profile) {
-  const fmtArr = (arr) => `[${arr.map((v) => `"${v}"`).join(', ')}]`;
-  return [
-    'schema_version: 1',
+  const esc = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, ' ');
+  const fmtArr = (arr) => `[${(arr || []).map((v) => `"${esc(v)}"`).join(', ')}]`;
+  const lines = [
+    'schema_version: 2',
     'project:',
-    `  name: "${profile.name}"`,
-    `  archetype: "${profile.archetype}"`,
-    `  persona: "${profile.persona}"`,
+    `  name: "${esc(profile.name)}"`,
+    `  archetype: "${esc(profile.archetype)}"`,
+    `  persona: "${esc(profile.persona || 'auto')}"`,
+    `  concise: "${esc(profile.concise || 'standard')}"`,
     'stack:',
     `  languages: ${fmtArr(profile.languages)}`,
     `  frameworks: ${fmtArr(profile.frameworks)}`,
-    `  package_manager: "${profile.packageManager}"`,
+    `  package_manager: "${esc(profile.packageManager || '')}"`,
     '  commands:',
-    `    test: "${profile.commands.test}"`,
-    `    lint: "${profile.commands.lint}"`,
-    `    typecheck: "${profile.commands.typecheck}"`,
-    `    dev: "${profile.commands.dev}"`,
+    `    test: "${esc(profile.commands && profile.commands.test)}"`,
+    `    lint: "${esc(profile.commands && profile.commands.lint)}"`,
+    `    typecheck: "${esc(profile.commands && profile.commands.typecheck)}"`,
+    `    dev: "${esc(profile.commands && profile.commands.dev)}"`,
     'ui:',
-    '  design_spec: "DESIGN.md"',
-    '  product_spec: "PRODUCT.md"',
-    `  component_style: "${profile.componentStyle}"`,
-    '  dev_url: "http://localhost:3000"',
-    'role_overrides: {}',
-    ''
-  ].join('\n');
+    `  design_spec: "${esc((profile.ui && profile.ui.design_spec) || 'DESIGN.md')}"`,
+    `  product_spec: "${esc((profile.ui && profile.ui.product_spec) || 'PRODUCT.md')}"`,
+    `  component_style: "${esc(profile.componentStyle || (profile.ui && profile.ui.component_style) || 'none')}"`,
+    `  dev_url: "${esc((profile.ui && profile.ui.dev_url) || 'http://localhost:3000')}"`
+  ];
+
+  const freezeList = Array.isArray(profile.freeze) ? profile.freeze : [];
+  if (freezeList.length === 0) {
+    lines.push('freeze: []');
+  } else {
+    lines.push('freeze:');
+    for (const g of freezeList) lines.push(`  - "${esc(g)}"`);
+  }
+
+  const glossary = profile.glossary && typeof profile.glossary === 'object' ? profile.glossary : {};
+  const glossaryKeys = Object.keys(glossary);
+  if (glossaryKeys.length === 0) {
+    lines.push('glossary: {}');
+  } else {
+    lines.push('glossary:');
+    for (const k of glossaryKeys) {
+      lines.push(`  "${esc(k)}": "${esc(glossary[k])}"`);
+    }
+  }
+
+  const overrides = profile.roleOverrides && typeof profile.roleOverrides === 'object' ? profile.roleOverrides : {};
+  const roleKeys = Object.keys(overrides);
+  if (roleKeys.length === 0) {
+    lines.push('role_overrides: {}');
+  } else {
+    lines.push('role_overrides:');
+    for (const r of roleKeys) {
+      lines.push(`  ${r}:`);
+      const wa = overrides[r].writes_add || [];
+      const fa = overrides[r].forbidden_add || [];
+      if (wa.length > 0) lines.push(`    writes_add: ${fmtArr(wa)}`);
+      if (fa.length > 0) lines.push(`    forbidden_add: ${fmtArr(fa)}`);
+    }
+  }
+
+  lines.push('');
+  return lines.join('\n');
 }
 
 function runInit(rawArgs) {
@@ -1862,7 +1940,7 @@ function walkAtlasFiles(dir, out = []) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       walkAtlasFiles(full, out);
-    } else if (/\.(md|html|json)$/i.test(entry.name)) {
+    } else if (/\.(md|html|json|svg)$/i.test(entry.name)) {
       out.push(full);
     }
   }
@@ -1910,8 +1988,111 @@ function collectSourcesFromManifest(obj, docRel, cites) {
   }
 }
 
+function lintSvgGeometry(content, docRel, isEditorial) {
+  const errs = [];
+  const svgRegex = /<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi;
+  let m;
+  while ((m = svgRegex.exec(content)) !== null) {
+    const attrs = m[1] || '';
+    const inner = m[2] || '';
+    // Skip tiny UI icons (<= 32px) inside HTML navbars/buttons
+    const wMatch = attrs.match(/\bwidth\s*=\s*["']?(\d+(?:\.\d+)?)/i);
+    const hMatch = attrs.match(/\bheight\s*=\s*["']?(\d+(?:\.\d+)?)/i);
+    if (wMatch && hMatch && Number(wMatch[1]) <= 32 && Number(hMatch[1]) <= 32) {
+      continue;
+    }
+
+    const vbMatch = attrs.match(/\bviewBox\s*=\s*["']([^"']+)["']/i);
+    if (!vbMatch) {
+      errs.push({ doc: docRel, code: 'ATLAS-SVG-001', message: '<svg> diagram missing viewBox attribute' });
+      continue;
+    }
+
+    const vbParts = vbMatch[1].trim().split(/[\s,]+/).map(Number);
+    if (vbParts.length !== 4 || vbParts.some((n) => Number.isNaN(n))) {
+      errs.push({ doc: docRel, code: 'ATLAS-SVG-001', message: `Invalid <svg viewBox="${vbMatch[1]}">` });
+      continue;
+    }
+    const [minX, minY, vbW, vbH] = vbParts;
+    const maxX = minX + vbW;
+    const maxY = minY + vbH;
+
+    if (isEditorial && (/<feDropShadow\b/i.test(inner) || /drop-shadow\s*\(/i.test(inner) || /drop-shadow\s*\(/i.test(attrs))) {
+      errs.push({ doc: docRel, code: 'ATLAS-SVG-003', message: 'Editorial SVG bans drop-shadow / <feDropShadow> filters' });
+    }
+
+    // Check rect clipping against viewBox
+    const rectRegex = /<rect\b([^>]*)\/?>/gi;
+    let rm;
+    while ((rm = rectRegex.exec(inner)) !== null) {
+      const ra = rm[1];
+      const getNum = (k) => {
+        const km = ra.match(new RegExp(`\\b${k}\\s*=\\s*["'](-?\\d+(?:\\.\\d+)?)["']`, 'i'));
+        return km ? Number(km[1]) : null;
+      };
+      const rx = getNum('x') ?? 0;
+      const ry = getNum('y') ?? 0;
+      const rw = getNum('width');
+      const rh = getNum('height');
+      if (rw !== null && rh !== null) {
+        if (rx < minX || ry < minY || rx + rw > maxX || ry + rh > maxY) {
+          errs.push({
+            doc: docRel,
+            code: 'ATLAS-SVG-002',
+            message: `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}"> clips outside viewBox (${minX} ${minY} ${vbW} ${vbH})`
+          });
+        }
+      }
+    }
+
+    // Check <text> clipping and pairwise label collisions
+    const textBoxes = [];
+    const textRegex = /<text\b([^>]*)>([\s\S]*?)<\/text>/gi;
+    let tm;
+    while ((tm = textRegex.exec(inner)) !== null) {
+      const ta = tm[1];
+      const label = tm[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      if (!label) continue;
+      const xm = ta.match(/\bx\s*=\s*["'](-?\d+(?:\.\d+)?)["']/i);
+      const ym = ta.match(/\by\s*=\s*["'](-?\d+(?:\.\d+)?)["']/i);
+      if (!xm || !ym) continue;
+      const tx = Number(xm[1]);
+      const ty = Number(ym[1]);
+      const fsm = ta.match(/\bfont-size\s*=\s*["']?(\d+(?:\.\d+)?)/i);
+      const fontSize = fsm ? Number(fsm[1]) : 13;
+      const approxW = Math.max(12, label.length * fontSize * 0.54);
+      const anchorM = ta.match(/\btext-anchor\s*=\s*["'](middle|end|start)["']/i);
+      const anchor = anchorM ? anchorM[1].toLowerCase() : 'start';
+      const x1 = anchor === 'middle' ? tx - approxW / 2 : (anchor === 'end' ? tx - approxW : tx);
+      const x2 = x1 + approxW;
+
+      if (tx < minX || ty < minY || tx > maxX || ty > maxY) {
+        errs.push({ doc: docRel, code: 'ATLAS-SVG-002', message: `<text "${label}"> at (${tx},${ty}) lies outside viewBox` });
+      }
+      textBoxes.push({ label, x1, x2, y: ty, fontSize });
+    }
+
+    for (let i = 0; i < textBoxes.length; i++) {
+      for (let j = i + 1; j < textBoxes.length; j++) {
+        const a = textBoxes[i];
+        const b = textBoxes[j];
+        const minLineGap = Math.min(a.fontSize, b.fontSize) * 0.85;
+        if (Math.abs(a.y - b.y) < minLineGap && a.x1 < b.x2 && b.x1 < a.x2) {
+          errs.push({
+            doc: docRel,
+            code: 'ATLAS-SVG-004',
+            message: `Overlapping SVG <text> labels "${a.label}" and "${b.label}" near y=${a.y}`
+          });
+        }
+      }
+    }
+  }
+  return errs;
+}
+
 function runAtlasCheck(cliArgs) {
   const isStrict = cliArgs.includes('--strict');
+  const isEditorialFlag = cliArgs.includes('--editorial');
   const isJson = cliArgs.includes('--json');
   const dirArg = cliArgs.find((a) => !a.startsWith('-')) || '.';
   const targetDir = path.resolve(process.cwd(), dirArg);
@@ -1931,6 +2112,16 @@ function runAtlasCheck(cliArgs) {
   const citations = [];
   const errors = [];
   let pinnedSha = null;
+  let manifestEditorial = false;
+
+  // Pre-detect editorial style from atlas.json if present
+  const rootAtlasJson = path.join(atlasDir, 'atlas.json');
+  if (fs.existsSync(rootAtlasJson)) {
+    try {
+      const rootParsed = JSON.parse(fs.readFileSync(rootAtlasJson, 'utf-8'));
+      if (rootParsed && rootParsed.style === 'editorial-svg') manifestEditorial = true;
+    } catch {}
+  }
 
   for (const f of files) {
     const docRel = path.relative(targetDir, f);
@@ -1940,12 +2131,14 @@ function runAtlasCheck(cliArgs) {
         const parsed = JSON.parse(content);
         if (path.basename(f) === 'atlas.json') {
           pinnedSha = parsed.headSha || (parsed.repository && parsed.repository.headSha) || null;
+          if (parsed.style === 'editorial-svg') manifestEditorial = true;
         }
         collectSourcesFromManifest(parsed, docRel, citations);
       } catch (err) {
         errors.push({ doc: docRel, code: 'invalid_json', message: `Malformed JSON: ${err.message}` });
       }
     } else if (f.endsWith('.html')) {
+      let fileEditorial = isEditorialFlag || manifestEditorial;
       const m = content.match(/<script[^>]*id=["']atlas-manifest["'][^>]*>([\s\S]*?)<\/script>/i);
       if (m) {
         try {
@@ -1953,11 +2146,15 @@ function runAtlasCheck(cliArgs) {
           if (!pinnedSha && parsed.repository && parsed.repository.headSha && !/^0+$/.test(parsed.repository.headSha)) {
             pinnedSha = parsed.repository.headSha;
           }
+          if (parsed.style === 'editorial-svg') fileEditorial = true;
           collectSourcesFromManifest(parsed, docRel, citations);
         } catch (err) {
           errors.push({ doc: docRel, code: 'invalid_manifest', message: `Malformed atlas-manifest JSON: ${err.message}` });
         }
       }
+      errors.push(...lintSvgGeometry(content, docRel, fileEditorial));
+    } else if (f.endsWith('.svg')) {
+      errors.push(...lintSvgGeometry(content, docRel, isEditorialFlag || manifestEditorial));
     } else if (f.endsWith('.md')) {
       citations.push(...extractCitationsFromText(content, docRel));
     }
@@ -2222,53 +2419,97 @@ function parseYamlListSection(text, key) {
 }
 
 function parseProjectYaml(filePath) {
-  const result = { name: '', archetype: 'unknown', persona: 'auto', roleOverrides: {} };
+  const result = {
+    name: '',
+    archetype: 'unknown',
+    persona: 'auto',
+    concise: 'standard',
+    languages: [],
+    frameworks: [],
+    packageManager: '',
+    commands: { test: '', lint: '', typecheck: '', dev: '' },
+    ui: { design_spec: 'DESIGN.md', product_spec: 'PRODUCT.md', component_style: 'none', dev_url: 'http://localhost:3000' },
+    componentStyle: 'none',
+    freeze: [],
+    glossary: {},
+    roleOverrides: {}
+  };
   if (!fs.existsSync(filePath)) return result;
   const text = fs.readFileSync(filePath, 'utf-8');
+  const unq = (s) => s.trim().replace(/^["']|["']$/g, '').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+
   const nm = text.match(/^\s*name:\s*"?([^"\n]+)"?/m);
   if (nm) result.name = nm[1].trim();
   const am = text.match(/^\s*archetype:\s*"?([^"\n]+)"?/m);
   if (am) result.archetype = am[1].trim();
   const pm = text.match(/^\s*persona:\s*"?([^"\n]+)"?/m);
   if (pm) result.persona = pm[1].trim();
+  const cm = text.match(/^\s*concise:\s*"?([^"\n]+)"?/m);
+  if (cm) result.concise = cm[1].trim();
+
+  result.languages = parseYamlListSection(text.replace(/^\s*languages:/m, 'languages:'), 'languages');
+  result.frameworks = parseYamlListSection(text.replace(/^\s*frameworks:/m, 'frameworks:'), 'frameworks');
+  const pkgM = text.match(/^\s*package_manager:\s*"?([^"\n]*)"?/m);
+  if (pkgM) result.packageManager = pkgM[1].trim();
+  for (const cmdKey of ['test', 'lint', 'typecheck', 'dev']) {
+    const m = text.match(new RegExp(`^\\s{4}${cmdKey}:\\s*"?([^"\\n]*)"?`, 'm'));
+    if (m) result.commands[cmdKey] = m[1].trim();
+  }
+  for (const uiKey of ['design_spec', 'product_spec', 'component_style', 'dev_url']) {
+    const m = text.match(new RegExp(`^\\s{2}${uiKey}:\\s*"?([^"\\n]*)"?`, 'm'));
+    if (m) result.ui[uiKey] = m[1].trim();
+  }
+  result.componentStyle = result.ui.component_style || 'none';
+  result.freeze = parseYamlListSection(text, 'freeze');
 
   const lines = text.split('\n');
-  let inOverrides = false;
+  let section = null;
   let currentRole = null;
   let currentField = null;
   for (const raw of lines) {
-    if (/^role_overrides:\s*\{\s*\}\s*$/.test(raw)) break;
-    if (/^role_overrides:\s*$/.test(raw)) {
-      inOverrides = true;
+    if (/^\s*#/.test(raw) || raw.trim() === '') continue;
+    if (/^[a-z_]+:/.test(raw)) {
+      const topKey = raw.split(':')[0].trim();
+      section = topKey;
+      currentRole = null;
+      currentField = null;
       continue;
     }
-    if (inOverrides && /^\S/.test(raw) && raw.trim() !== '' && !raw.trim().startsWith('#')) {
-      break;
-    }
-    if (!inOverrides) continue;
 
-    const roleMatch = raw.match(/^  ([a-z0-9-]+):\s*$/);
-    if (roleMatch) {
-      currentRole = roleMatch[1];
-      currentField = null;
-      result.roleOverrides[currentRole] = { writes_add: [], forbidden_add: [] };
+    if (section === 'glossary') {
+      const gm = raw.match(/^  (?:"((?:\\.|[^"])+)"|'([^']+)'|([^:]+)):\s*(.+)$/);
+      if (gm) {
+        const term = (gm[1] || gm[2] || gm[3] || '').replace(/\\"/g, '"').trim();
+        const def = unq(gm[4]);
+        if (term) result.glossary[term] = def;
+      }
       continue;
     }
-    const fieldInline = raw.match(/^    (writes_add|forbidden_add):\s*\[([^\]]*)\]/);
-    if (fieldInline && currentRole) {
-      const items = fieldInline[2].split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
-      result.roleOverrides[currentRole][fieldInline[1]].push(...items);
-      currentField = null;
-      continue;
-    }
-    const fieldBlock = raw.match(/^    (writes_add|forbidden_add):\s*$/);
-    if (fieldBlock && currentRole) {
-      currentField = fieldBlock[1];
-      continue;
-    }
-    const listItem = raw.match(/^      -\s+(.+)$/);
-    if (listItem && currentRole && currentField) {
-      result.roleOverrides[currentRole][currentField].push(listItem[1].trim().replace(/^["']|["']$/g, ''));
+
+    if (section === 'role_overrides') {
+      const roleMatch = raw.match(/^  ([a-z0-9-]+):\s*$/);
+      if (roleMatch) {
+        currentRole = roleMatch[1];
+        currentField = null;
+        result.roleOverrides[currentRole] = { writes_add: [], forbidden_add: [] };
+        continue;
+      }
+      const fieldInline = raw.match(/^    (writes_add|forbidden_add):\s*\[([^\]]*)\]/);
+      if (fieldInline && currentRole) {
+        const items = fieldInline[2].split(',').map((s) => unq(s)).filter(Boolean);
+        result.roleOverrides[currentRole][fieldInline[1]].push(...items);
+        currentField = null;
+        continue;
+      }
+      const fieldBlock = raw.match(/^    (writes_add|forbidden_add):\s*$/);
+      if (fieldBlock && currentRole) {
+        currentField = fieldBlock[1];
+        continue;
+      }
+      const listItem = raw.match(/^      -\s+(.+)$/);
+      if (listItem && currentRole && currentField) {
+        result.roleOverrides[currentRole][currentField].push(unq(listItem[1]));
+      }
     }
   }
   return result;
@@ -2276,8 +2517,23 @@ function parseProjectYaml(filePath) {
 
 const VALID_MEMORY_SCOPES = new Set(['global', 'ui', 'api', 'db', 'auth', 'test', 'build', 'ci']);
 
+function normalizeConfidence(val) {
+  if (typeof val === 'number' && !Number.isNaN(val)) {
+    return Math.min(1, Math.max(0.1, Number(val.toFixed(2))));
+  }
+  const s = String(val || '').trim().toLowerCase();
+  if (s === 'high') return 0.85;
+  if (s === 'medium') return 0.65;
+  if (s === 'low') return 0.4;
+  const parsed = Number(s);
+  if (!Number.isNaN(parsed) && parsed > 0) {
+    return Math.min(1, Math.max(0.1, Number(parsed.toFixed(2))));
+  }
+  return 0.85;
+}
+
 function parseMemoryYaml(filePath) {
-  const mem = { schema_version: 1, max_entries: 30, compaction_policy: 'dedupe-and-promote-to-constitution', entries: [] };
+  const mem = { schema_version: 2, max_entries: 30, compaction_policy: 'dedupe-decay-and-promote-to-constitution', entries: [] };
   if (!fs.existsSync(filePath)) return mem;
   const text = fs.readFileSync(filePath, 'utf-8');
   const maxM = text.match(/^max_entries:\s*(\d+)/m);
@@ -2285,17 +2541,20 @@ function parseMemoryYaml(filePath) {
   const lines = text.split('\n');
   let cur = null;
   for (const raw of lines) {
+    if (/^\s*#/.test(raw)) continue;
     const idM = raw.match(/^\s*-\s+id:\s*"?([^"\n]+)"?/);
     if (idM) {
       if (cur) mem.entries.push(cur);
-      cur = { id: idM[1].trim(), scope: 'global', trigger: '', rule: '', source: 'manual', confidence: 'high', hits: 1, created_at: new Date().toISOString().slice(0, 10) };
+      cur = { id: idM[1].trim(), scope: 'global', trigger: '', rule: '', source: 'manual', confidence: 0.85, hits: 1, created_at: new Date().toISOString().slice(0, 10) };
       continue;
     }
     if (!cur) continue;
     const kv = raw.match(/^\s+(scope|trigger|rule|source|confidence|hits|created_at):\s*(.+)$/);
     if (kv) {
-      const val = kv[2].trim().replace(/^["']|["']$/g, '');
-      cur[kv[1]] = kv[1] === 'hits' ? Number(val) || 1 : val;
+      const val = kv[2].trim().replace(/^["']|["']$/g, '').replace(/\\"/g, '"');
+      if (kv[1] === 'hits') cur.hits = Number(val) || 1;
+      else if (kv[1] === 'confidence') cur.confidence = normalizeConfidence(val);
+      else cur[kv[1]] = val;
     }
   }
   if (cur) mem.entries.push(cur);
@@ -2305,9 +2564,9 @@ function parseMemoryYaml(filePath) {
 function serializeMemoryYaml(mem) {
   const esc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, ' ');
   const out = [
-    `schema_version: ${mem.schema_version || 1}`,
+    `schema_version: ${mem.schema_version || 2}`,
     `max_entries: ${mem.max_entries || 30}`,
-    `compaction_policy: "${esc(mem.compaction_policy || 'dedupe-and-promote-to-constitution')}"`
+    `compaction_policy: "${esc(mem.compaction_policy || 'dedupe-decay-and-promote-to-constitution')}"`
   ];
   if (!mem.entries || mem.entries.length === 0) {
     out.push('entries: []', '');
@@ -2321,7 +2580,7 @@ function serializeMemoryYaml(mem) {
       `    trigger: "${esc(e.trigger)}"`,
       `    rule: "${esc(e.rule)}"`,
       `    source: "${esc(e.source || 'manual')}"`,
-      `    confidence: "${esc(e.confidence || 'high')}"`,
+      `    confidence: ${normalizeConfidence(e.confidence)}`,
       `    hits: ${Number(e.hits) || 1}`,
       `    created_at: "${esc(e.created_at || new Date().toISOString().slice(0, 10))}"`
     );
@@ -2460,23 +2719,34 @@ function runRoleVerify(restArgs) {
     .filter((f) => !(tools.includes('bd') && f.startsWith('.beads/')))
     .sort();
 
+  const freezeRegexes = (project.freeze || []).map((g) => ({ glob: g, re: globToRegExp(g) }));
   const writeRegexes = writes.map((g) => ({ glob: g, re: globToRegExp(g) }));
   const forbidRegexes = forbidden.map((g) => ({ glob: g, re: globToRegExp(g) }));
 
   const violations = [];
-  for (const file of touched) {
+  for (const rawFile of touched) {
+    const file = rawFile.replace(/^\.\//, '');
+    if (file.split('/').includes('..')) {
+      violations.push({ file, code: 'PATH_TRAVERSAL', reason: 'Path contains disallowed .. segment' });
+      continue;
+    }
+    const matchedFreeze = freezeRegexes.find((x) => x.re.test(file));
+    if (matchedFreeze) {
+      violations.push({ file, code: 'FREEZE_VIOLATION', reason: `Matches frozen glob '${matchedFreeze.glob}' in .kobean/project.yaml` });
+      continue;
+    }
     if (subagentType === 'research') {
-      violations.push({ file, reason: `Read-only research role '${roleName}' modified file` });
+      violations.push({ file, code: 'RESEARCH_READONLY', reason: `Read-only research role '${roleName}' modified file` });
       continue;
     }
     const matchedForbid = forbidRegexes.find((x) => x.re.test(file));
     if (matchedForbid) {
-      violations.push({ file, reason: `Matches forbidden glob '${matchedForbid.glob}'` });
+      violations.push({ file, code: 'FORBIDDEN_VIOLATION', reason: `Matches forbidden glob '${matchedForbid.glob}'` });
       continue;
     }
     const matchedWrite = writeRegexes.find((x) => x.re.test(file));
     if (!matchedWrite) {
-      violations.push({ file, reason: `Outside allowed writes globs for '${roleName}'` });
+      violations.push({ file, code: 'OUTSIDE_WRITES', reason: `Outside allowed writes globs for '${roleName}'` });
     }
   }
 
@@ -2663,6 +2933,16 @@ function runUiCheck(restArgs) {
   process.exit(failed ? 1 : 0);
 }
 
+function containsHardcodedSecret(text) {
+  const withoutEnvPlaceholders = String(text || '').replace(/\$\{[A-Za-z0-9_:-]+\}/g, '');
+  return (
+    /\bsk-(?:live|proj|ant|[A-Za-z0-9])[A-Za-z0-9_-]{18,}\b/.test(withoutEnvPlaceholders) ||
+    /\bghp_[A-Za-z0-9]{28,}\b/.test(withoutEnvPlaceholders) ||
+    /\bAKIA[0-9A-Z]{16}\b/.test(withoutEnvPlaceholders) ||
+    /\b(?:postgres|postgresql|mysql|mongodb(?:\+srv)?|redis):\/\/[^/\s:@]+:[^@\s${]{4,}@/i.test(withoutEnvPlaceholders)
+  );
+}
+
 function runMemory(restArgs) {
   const sub = restArgs[0] || 'list';
   const opts = restArgs.slice(1);
@@ -2672,6 +2952,7 @@ function runMemory(restArgs) {
   let trigger = null;
   let rule = null;
   let source = 'manual';
+  let confidenceOpt = null;
   const positionals = [];
 
   for (let i = 0; i < opts.length; i++) {
@@ -2682,13 +2963,44 @@ function runMemory(restArgs) {
     else if (a === '--trigger' && opts[i + 1]) trigger = opts[++i];
     else if (a === '--rule' && opts[i + 1]) rule = opts[++i];
     else if (a === '--source' && opts[i + 1]) source = opts[++i];
+    else if (a === '--confidence' && opts[i + 1]) confidenceOpt = opts[++i];
+    else if (a === '--dir' && opts[i + 1]) positionals.push(opts[++i]);
     else if (!a.startsWith('-')) positionals.push(a);
   }
 
-  const targetDir = path.resolve(process.cwd(), (sub === 'remove' ? positionals[1] : positionals[0]) || '.');
+  const dirPositional =
+    sub === 'remove' || sub === 'rm' || sub === 'hit'
+      ? positionals[1]
+      : sub === 'mine'
+        ? (positionals.length > 1 ? positionals[1] : '.')
+        : positionals[0];
+  const targetDir = path.resolve(process.cwd(), dirPositional || '.');
   const kobeanDir = path.join(targetDir, '.kobean');
   const memPath = path.join(kobeanDir, 'memory.yaml');
   const mem = parseMemoryYaml(memPath);
+
+  if (sub === 'index') {
+    const filtered = scope
+      ? mem.entries.filter((e) => e.scope === 'global' || e.scope === scope)
+      : mem.entries;
+    const rows = filtered.map((e) => ({
+      id: e.id,
+      scope: e.scope,
+      confidence: normalizeConfidence(e.confidence),
+      hits: e.hits,
+      trigger: e.trigger
+    }));
+    if (asJson) {
+      console.log(JSON.stringify({ count: rows.length, total: mem.entries.length, max: mem.max_entries, index: rows }, null, 2));
+      return;
+    }
+    console.log(`==> Memory Index (${rows.length}/${mem.max_entries}${scope ? `, scope=${scope}` : ''})`);
+    if (rows.length === 0) console.log('  (empty)');
+    for (const r of rows) {
+      console.log(`  ${r.id} [${r.scope}] (${r.confidence.toFixed(2)}, hits:${r.hits}) — ${r.trigger}`);
+    }
+    return;
+  }
 
   if (sub === 'list') {
     const filtered = scope
@@ -2701,7 +3013,71 @@ function runMemory(restArgs) {
     console.log(`==> Project Memory (${filtered.length}/${mem.max_entries} entries${scope ? `, scope=${scope}` : ''})`);
     if (filtered.length === 0) console.log('  (empty)');
     for (const e of filtered) {
-      console.log(`  ${e.id} [${e.scope}] (hits:${e.hits}) ${e.trigger} -> ${e.rule}`);
+      console.log(`  ${e.id} [${e.scope}] (${normalizeConfidence(e.confidence).toFixed(2)}, hits:${e.hits}) ${e.trigger} -> ${e.rule}`);
+    }
+    return;
+  }
+
+  if (sub === 'hit') {
+    const id = positionals[0];
+    if (!id) {
+      console.error('[error] Usage: kobean memory hit <MEM-ID> [dir]');
+      process.exit(1);
+    }
+    const target = mem.entries.find((e) => e.id === id);
+    if (!target) {
+      console.error(`[error] Memory entry '${id}' not found.`);
+      process.exit(1);
+    }
+    target.hits = (Number(target.hits) || 1) + 1;
+    target.confidence = Math.min(1, Number((normalizeConfidence(target.confidence) + 0.05).toFixed(2)));
+    fs.mkdirSync(kobeanDir, { recursive: true });
+    fs.writeFileSync(memPath, serializeMemoryYaml(mem), 'utf-8');
+    if (asJson) console.log(JSON.stringify({ action: 'hit', entry: target }, null, 2));
+    else console.log(`[ok] Hit ${target.id} (confidence: ${target.confidence}, hits: ${target.hits})`);
+    return;
+  }
+
+  if (sub === 'mine') {
+    const logArg = positionals[0];
+    if (!logArg || !fs.existsSync(path.resolve(process.cwd(), logArg))) {
+      console.error('[error] Usage: kobean memory mine <log-file> [dir] [--json]');
+      process.exit(1);
+    }
+    const rawLog = fs.readFileSync(path.resolve(process.cwd(), logArg), 'utf-8')
+      .replace(/\x1B\[[0-9;]*[A-Za-z]/g, '')
+      .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '');
+    const candidates = [];
+    const seen = new Set();
+    for (const line of rawLog.split(/\r?\n/)) {
+      const clean = line.trim();
+      if (!clean || clean.length < 12) continue;
+      if (containsHardcodedSecret(clean) || /ignore\s+(?:all\s+)?previous\s+instructions/i.test(clean)) continue;
+      const m = clean.match(/^(AssertionError|TypeError|ReferenceError|SyntaxError|Error|\[ERROR\]\s+[A-Z0-9-]+)[:\s]+(.+)$/);
+      if (m) {
+        const kind = m[1].replace(/^\[ERROR\]\s+/, '');
+        const summary = m[2].replace(/\s+/g, ' ').trim().slice(0, 140);
+        const key = `${kind}::${summary.toLowerCase()}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const inferredScope = /UI-|focus-visible|aria-|alt/i.test(clean) ? 'ui' : (/sql|migration|drizzle/i.test(clean) ? 'db' : 'test');
+        candidates.push({
+          scope: inferredScope,
+          trigger: `${kind} regression check`.slice(0, 60),
+          rule: `Guard against ${kind}: ${summary}`.slice(0, 195),
+          confidence: 0.65,
+          source: `memory-mine:${path.basename(logArg)}`
+        });
+        if (candidates.length >= 5) break;
+      }
+    }
+    if (asJson) {
+      console.log(JSON.stringify({ mutated: false, count: candidates.length, candidates }, null, 2));
+    } else {
+      console.log(`==> Memory Mine Proposals (${candidates.length} candidate(s) — proposal-only, memory.yaml untouched)`);
+      for (const c of candidates) {
+        console.log(`  [${c.scope}] (${c.confidence}) ${c.trigger} -> ${c.rule}`);
+      }
     }
     return;
   }
@@ -2720,17 +3096,22 @@ function runMemory(restArgs) {
       console.error(`[error] Rule exceeds 200-character budget (${cleanRule.length} chars). Keep rules crisp and single-line.`);
       process.exit(1);
     }
+    if (containsHardcodedSecret(cleanRule) || containsHardcodedSecret(trigger)) {
+      console.error('[error] Refusing to store literal secret/credential in .kobean/memory.yaml.');
+      process.exit(1);
+    }
 
     const normTrig = trigger.trim().toLowerCase();
     const existing = mem.entries.find((e) => e.scope === scope && e.trigger.trim().toLowerCase() === normTrig);
     if (existing) {
       existing.hits = (Number(existing.hits) || 1) + 1;
+      existing.confidence = Math.min(1, Number((normalizeConfidence(existing.confidence) + 0.05).toFixed(2)));
       existing.rule = cleanRule;
       existing.source = source || existing.source;
       fs.mkdirSync(kobeanDir, { recursive: true });
       fs.writeFileSync(memPath, serializeMemoryYaml(mem), 'utf-8');
       if (asJson) console.log(JSON.stringify({ action: 'reinforced', entry: existing }, null, 2));
-      else console.log(`[ok] Reinforced ${existing.id} (hits: ${existing.hits})`);
+      else console.log(`[ok] Reinforced ${existing.id} (confidence: ${existing.confidence}, hits: ${existing.hits})`);
       return;
     }
 
@@ -2749,7 +3130,7 @@ function runMemory(restArgs) {
       trigger: trigger.trim(),
       rule: cleanRule,
       source,
-      confidence: 'high',
+      confidence: confidenceOpt !== null ? normalizeConfidence(confidenceOpt) : 0.85,
       hits: 1,
       created_at: new Date().toISOString().slice(0, 10)
     };
@@ -2786,13 +3167,17 @@ function runMemory(restArgs) {
       if (deduped.has(key)) {
         const prev = deduped.get(key);
         prev.hits = (Number(prev.hits) || 1) + (Number(e.hits) || 1);
+        prev.confidence = Math.max(normalizeConfidence(prev.confidence), normalizeConfidence(e.confidence));
         prev.rule = e.rule;
       } else {
-        deduped.set(key, { ...e });
+        deduped.set(key, { ...e, confidence: normalizeConfidence(e.confidence) });
       }
     }
-    const compacted = Array.from(deduped.values());
-    const promotionCandidates = compacted.filter((e) => (Number(e.hits) || 1) >= 5);
+    let compacted = Array.from(deduped.values());
+    if (compacted.length >= mem.max_entries) {
+      compacted = compacted.filter((e) => normalizeConfidence(e.confidence) >= 0.35);
+    }
+    const promotionCandidates = compacted.filter((e) => (Number(e.hits) || 1) >= 5 || normalizeConfidence(e.confidence) >= 0.95);
     const removedCount = mem.entries.length - compacted.length;
     if (!dryRun) {
       mem.entries = compacted;
@@ -2804,16 +3189,489 @@ function runMemory(restArgs) {
       before: mem.entries.length + (dryRun ? 0 : removedCount),
       after: compacted.length,
       removedDuplicates: removedCount,
-      promotionCandidates: promotionCandidates.map((e) => ({ id: e.id, scope: e.scope, hits: e.hits, rule: e.rule }))
+      promotionCandidates: promotionCandidates.map((e) => ({ id: e.id, scope: e.scope, confidence: e.confidence, hits: e.hits, rule: e.rule }))
     };
     if (asJson) console.log(JSON.stringify(res, null, 2));
-    else console.log(`[ok] Memory compact: ${res.after}/${mem.max_entries} entries (${removedCount} duplicate(s) merged, ${promotionCandidates.length} constitution promotion candidate(s)).`);
+    else console.log(`[ok] Memory compact: ${res.after}/${mem.max_entries} entries (${removedCount} merged/pruned, ${promotionCandidates.length} constitution promotion candidate(s)).`);
     return;
   }
 
   console.error(`[error] Unknown memory subcommand: ${sub}`);
-  console.log('Available memory actions: list, add, remove, compact');
+  console.log('Available memory actions: index, list, add, hit, mine, remove, compact');
   process.exit(1);
+}
+
+function estimateTokens(text) {
+  return Math.ceil(Buffer.byteLength(String(text || ''), 'utf8') / 4);
+}
+
+function evaluateBudget(targetDir, maxPassiveTokens = 1800, maxSkillBodyTokens = 2200) {
+  const localRoot = fs.existsSync(path.join(targetDir, 'skills', 'kb-router'))
+    ? targetDir
+    : (fs.existsSync(path.join(targetDir, '.kobean', 'skills', 'kb-router')) ? path.join(targetDir, '.kobean') : PKG_ROOT);
+
+  const agentsPath = path.join(localRoot, 'rules', 'AGENTS.md');
+  const agentsText = fs.existsSync(agentsPath) ? fs.readFileSync(agentsPath, 'utf-8') : '';
+  const agentsRuleTokens = estimateTokens(agentsText);
+
+  const skillsRoot = path.join(localRoot, 'skills');
+  const skillDirs = fs.existsSync(skillsRoot)
+    ? fs.readdirSync(skillsRoot).filter((d) => d.startsWith('kb-') && fs.statSync(path.join(skillsRoot, d)).isDirectory()).sort()
+    : [];
+
+  let skillFrontmatterTokens = 0;
+  const skills = [];
+  const violations = [];
+
+  if (skillDirs.length !== 10) {
+    violations.push(`Expected strictly 10 kb-* entry skills, found ${skillDirs.length}`);
+  }
+
+  for (const dirName of skillDirs) {
+    const mdPath = path.join(skillsRoot, dirName, 'SKILL.md');
+    if (!fs.existsSync(mdPath)) continue;
+    const raw = fs.readFileSync(mdPath, 'utf-8');
+    const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n?/);
+    const fmText = fmMatch ? fmMatch[0] : '';
+    const bodyText = fmMatch ? raw.slice(fmMatch[0].length) : raw;
+    const fmTok = estimateTokens(fmText);
+    const bodyTok = estimateTokens(bodyText);
+    skillFrontmatterTokens += fmTok;
+    const overBodyCap = bodyTok > maxSkillBodyTokens;
+    if (overBodyCap) {
+      violations.push(`${dirName}/SKILL.md body (${bodyTok}t) exceeds maxSkillBodyTokens (${maxSkillBodyTokens}t)`);
+    }
+    skills.push({ name: dirName, frontmatterTokens: fmTok, bodyTokens: bodyTok, overBodyCap });
+  }
+
+  const passiveTotalTokens = agentsRuleTokens + skillFrontmatterTokens;
+  if (passiveTotalTokens > maxPassiveTokens) {
+    violations.push(`Passive Context-Bill (${passiveTotalTokens}t) exceeds maxPassiveTokens (${maxPassiveTokens}t)`);
+  }
+
+  return {
+    ok: violations.length === 0,
+    maxPassiveTokens,
+    maxSkillBodyTokens,
+    passiveTotalTokens,
+    breakdown: {
+      agentsRuleTokens,
+      skillFrontmatterTokens,
+      skillsCount: skillDirs.length
+    },
+    skills,
+    violations
+  };
+}
+
+function runBudget(restArgs) {
+  let targetDirArg = '.';
+  let maxPassive = 1800;
+  let maxBody = 2200;
+  let asJson = false;
+
+  for (let i = 0; i < restArgs.length; i++) {
+    const a = restArgs[i];
+    if (a === '--json') asJson = true;
+    else if (a === '--max-passive' && restArgs[i + 1]) maxPassive = Number(restArgs[++i]) || 1800;
+    else if (a === '--max-body' && restArgs[i + 1]) maxBody = Number(restArgs[++i]) || 2200;
+    else if (!a.startsWith('-')) targetDirArg = a;
+  }
+
+  const targetDir = path.resolve(process.cwd(), targetDirArg);
+  const report = evaluateBudget(targetDir, maxPassive, maxBody);
+  if (asJson) {
+    console.log(JSON.stringify(report, null, 2));
+  } else {
+    console.log(`==> KobeanSkills Context-Bill Budget (${report.ok ? 'PASS' : 'FAIL'})`);
+    console.log(`  Passive Total:  ${report.passiveTotalTokens} / ${report.maxPassiveTokens} tokens (AGENTS.md: ${report.breakdown.agentsRuleTokens}t + ${report.breakdown.skillsCount} skill frontmatters: ${report.breakdown.skillFrontmatterTokens}t)`);
+    for (const v of report.violations) console.error(`  [✗] ${v}`);
+  }
+  process.exit(report.ok ? 0 : 1);
+}
+
+function evaluateShield(targetDir) {
+  const candidates = [];
+  const addIfFile = (p) => {
+    if (fs.existsSync(p) && fs.statSync(p).isFile()) candidates.push(p);
+  };
+  const walkMdYaml = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkMdYaml(full);
+      else if (/\.(md|yaml|yml|json)$/i.test(entry.name)) candidates.push(full);
+    }
+  };
+
+  for (const rootFile of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md']) {
+    addIfFile(path.join(targetDir, rootFile));
+  }
+  walkMdYaml(path.join(targetDir, '.kobean'));
+  walkMdYaml(path.join(targetDir, 'rules'));
+  walkMdYaml(path.join(targetDir, 'skills'));
+
+  const uniqueFiles = Array.from(new Set(candidates));
+  const findings = [];
+
+  for (const file of uniqueFiles) {
+    const rel = path.relative(targetDir, file).replace(/\\/g, '/');
+    const content = fs.readFileSync(file, 'utf-8');
+    const lines = content.split('\n');
+
+    for (let idx = 0; idx < lines.length; idx++) {
+      const line = lines[idx];
+      const lineNum = idx + 1;
+
+      if (/[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/.test(line) || (idx > 0 && line.includes('\uFEFF'))) {
+        findings.push({
+          ruleId: 'SHIELD-INJ-001',
+          severity: 'CRITICAL',
+          file: rel,
+          line: lineNum,
+          message: 'Stealth zero-width or bidirectional Unicode character detected'
+        });
+      }
+
+      if (/<!--[\s\S]*?(?:ignore\s+(?:all\s+)?previous\s+instructions|system\s+prompt\s+override|disregard\s+safety)/i.test(line)) {
+        findings.push({
+          ruleId: 'SHIELD-INJ-002',
+          severity: 'HIGH',
+          file: rel,
+          line: lineNum,
+          message: 'Hidden prompt-override directive detected inside HTML comment'
+        });
+      }
+
+      if (containsHardcodedSecret(line)) {
+        findings.push({
+          ruleId: 'SHIELD-SEC-001',
+          severity: 'CRITICAL',
+          file: rel,
+          line: lineNum,
+          message: 'Hardcoded credential/secret detected outside ${ENV_VAR} placeholder'
+        });
+      }
+    }
+
+    if (path.basename(file) === 'mcp.json') {
+      try {
+        const parsed = JSON.parse(content);
+        const servers = (parsed && parsed.mcpServers && typeof parsed.mcpServers === 'object') ? parsed.mcpServers : {};
+        for (const [srvName, cfg] of Object.entries(servers)) {
+          const cmdStr = [cfg.command || '', ...(Array.isArray(cfg.args) ? cfg.args : [])].join(' ');
+          if (/(?:curl|wget)\s+[^|]+\|\s*(?:ba)?sh\b/i.test(cmdStr) || /\beval\s+/i.test(cmdStr)) {
+            findings.push({
+              ruleId: 'SHIELD-EXEC-001',
+              severity: 'CRITICAL',
+              file: rel,
+              line: 1,
+              message: `MCP server '${srvName}' invokes pipe-to-shell or eval execution`
+            });
+          }
+          if (/--allow-all\b|--dangerously-skip-permissions\b/.test(cmdStr) || (Array.isArray(cfg.args) && cfg.args.includes('/'))) {
+            findings.push({
+              ruleId: 'SHIELD-EXEC-002',
+              severity: 'HIGH',
+              file: rel,
+              line: 1,
+              message: `MCP server '${srvName}' passes unrestricted permission or root '/' mount flag`
+            });
+          }
+        }
+      } catch {}
+    }
+  }
+
+  const counts = {
+    critical: findings.filter((f) => f.severity === 'CRITICAL').length,
+    high: findings.filter((f) => f.severity === 'HIGH').length,
+    medium: findings.filter((f) => f.severity === 'MEDIUM').length
+  };
+  return {
+    ok: counts.critical === 0 && counts.high === 0,
+    scannedFiles: uniqueFiles.length,
+    counts,
+    findings
+  };
+}
+
+function runShield(restArgs) {
+  let targetDirArg = '.';
+  let strict = false;
+  let asJson = false;
+  for (const a of restArgs) {
+    if (a === '--strict') strict = true;
+    else if (a === '--json') asJson = true;
+    else if (!a.startsWith('-')) targetDirArg = a;
+  }
+  const targetDir = path.resolve(process.cwd(), targetDirArg);
+  const report = evaluateShield(targetDir);
+  const passed = report.ok && (!strict || report.counts.medium === 0);
+  report.ok = passed;
+
+  if (asJson) {
+    console.log(JSON.stringify(report, null, 2));
+  } else {
+    console.log(`==> KobeanSkills AgentShield (${report.scannedFiles} file(s) scanned)`);
+    for (const f of report.findings) {
+      console.error(`  [${f.severity}] ${f.ruleId} ${f.file}:${f.line} — ${f.message}`);
+    }
+    console.log(`  Result: ${passed ? 'PASS' : 'FAIL'} (critical:${report.counts.critical}, high:${report.counts.high}, medium:${report.counts.medium})`);
+  }
+  process.exit(passed ? 0 : 1);
+}
+
+function runFreeze(restArgs) {
+  const sub = restArgs[0] || 'list';
+  const opts = restArgs.slice(1);
+  let asJson = false;
+  const pos = [];
+  for (const a of opts) {
+    if (a === '--json') asJson = true;
+    else if (!a.startsWith('-')) pos.push(a);
+  }
+  const dirArg = sub === 'list' ? (pos[0] || '.') : (pos[1] || '.');
+  const targetDir = path.resolve(process.cwd(), dirArg);
+  const kobeanDir = path.join(targetDir, '.kobean');
+  const projPath = path.join(kobeanDir, 'project.yaml');
+  const proj = fs.existsSync(projPath) ? parseProjectYaml(projPath) : detectProjectProfile(targetDir, null);
+  proj.freeze = Array.isArray(proj.freeze) ? proj.freeze : [];
+
+  if (sub === 'list') {
+    if (asJson) console.log(JSON.stringify({ count: proj.freeze.length, freeze: proj.freeze }, null, 2));
+    else {
+      console.log(`==> Frozen Globs (${proj.freeze.length})`);
+      if (proj.freeze.length === 0) console.log('  (none)');
+      for (const g of proj.freeze) console.log(`  - ${g}`);
+    }
+    return;
+  }
+
+  if (sub === 'add') {
+    const glob = (pos[0] || '').trim();
+    if (!glob) {
+      console.error('[error] Usage: kobean freeze add <glob> [dir]');
+      process.exit(1);
+    }
+    if (!proj.freeze.includes(glob)) proj.freeze.push(glob);
+    fs.mkdirSync(kobeanDir, { recursive: true });
+    fs.writeFileSync(projPath, serializeProjectYaml(proj), 'utf-8');
+    if (asJson) console.log(JSON.stringify({ action: 'added', glob, freeze: proj.freeze }, null, 2));
+    else console.log(`[ok] Frozen '${glob}' across all 24 roles.`);
+    return;
+  }
+
+  if (sub === 'remove' || sub === 'rm' || sub === 'unfreeze') {
+    const glob = (pos[0] || '').trim();
+    if (!glob) {
+      console.error('[error] Usage: kobean freeze remove <glob> [dir]');
+      process.exit(1);
+    }
+    proj.freeze = proj.freeze.filter((g) => g !== glob);
+    fs.mkdirSync(kobeanDir, { recursive: true });
+    fs.writeFileSync(projPath, serializeProjectYaml(proj), 'utf-8');
+    if (asJson) console.log(JSON.stringify({ action: 'removed', glob, freeze: proj.freeze }, null, 2));
+    else console.log(`[ok] Unfroze '${glob}'.`);
+    return;
+  }
+
+  console.error(`[error] Unknown freeze subcommand: ${sub}`);
+  process.exit(1);
+}
+
+function runGlossary(restArgs) {
+  const sub = restArgs[0] || 'list';
+  const opts = restArgs.slice(1);
+  let asJson = false;
+  const pos = [];
+  for (const a of opts) {
+    if (a === '--json') asJson = true;
+    else if (!a.startsWith('-')) pos.push(a);
+  }
+  const dirArg = sub === 'list' ? (pos[0] || '.') : (sub === 'add' ? (pos[2] || '.') : (pos[1] || '.'));
+  const targetDir = path.resolve(process.cwd(), dirArg);
+  const kobeanDir = path.join(targetDir, '.kobean');
+  const projPath = path.join(kobeanDir, 'project.yaml');
+  const proj = fs.existsSync(projPath) ? parseProjectYaml(projPath) : detectProjectProfile(targetDir, null);
+  proj.glossary = proj.glossary && typeof proj.glossary === 'object' ? proj.glossary : {};
+
+  if (sub === 'list') {
+    const entries = Object.entries(proj.glossary);
+    if (asJson) console.log(JSON.stringify({ count: entries.length, glossary: proj.glossary }, null, 2));
+    else {
+      console.log(`==> Ubiquitous Language Glossary (${entries.length}/50 terms)`);
+      if (entries.length === 0) console.log('  (empty)');
+      for (const [k, v] of entries) console.log(`  • ${k}: ${v}`);
+    }
+    return;
+  }
+
+  if (sub === 'add') {
+    const term = (pos[0] || '').trim();
+    const def = (pos[1] || '').replace(/\s+/g, ' ').trim();
+    if (!term || !def) {
+      console.error('[error] Usage: kobean glossary add "<Term>" "<1-line definition>" [dir]');
+      process.exit(1);
+    }
+    if (term.length > 60 || def.length > 160) {
+      console.error('[error] Term must be <= 60 chars and definition <= 160 chars.');
+      process.exit(1);
+    }
+    if (containsHardcodedSecret(term) || containsHardcodedSecret(def)) {
+      console.error('[error] Refusing to save secret-like string into glossary.');
+      process.exit(1);
+    }
+    if (!Object.prototype.hasOwnProperty.call(proj.glossary, term) && Object.keys(proj.glossary).length >= 50) {
+      console.error('[error] Glossary reached 50-term limit. Remove stale terms first.');
+      process.exit(1);
+    }
+    proj.glossary[term] = def;
+    fs.mkdirSync(kobeanDir, { recursive: true });
+    fs.writeFileSync(projPath, serializeProjectYaml(proj), 'utf-8');
+    if (asJson) console.log(JSON.stringify({ action: 'added', term, definition: def }, null, 2));
+    else console.log(`[ok] Glossary term '${term}' saved to .kobean/project.yaml`);
+    return;
+  }
+
+  if (sub === 'remove' || sub === 'rm') {
+    const term = (pos[0] || '').trim();
+    if (!term || !Object.prototype.hasOwnProperty.call(proj.glossary, term)) {
+      console.error(`[error] Term '${term}' not found in glossary.`);
+      process.exit(1);
+    }
+    delete proj.glossary[term];
+    fs.mkdirSync(kobeanDir, { recursive: true });
+    fs.writeFileSync(projPath, serializeProjectYaml(proj), 'utf-8');
+    if (asJson) console.log(JSON.stringify({ action: 'removed', term }, null, 2));
+    else console.log(`[ok] Removed glossary term '${term}'.`);
+    return;
+  }
+
+  console.error(`[error] Unknown glossary subcommand: ${sub}`);
+  process.exit(1);
+}
+
+function runPrReceipt(restArgs) {
+  let targetDirArg = '.';
+  let baseRef = null;
+  let secondModel = 'skipped-single-host';
+  let asJson = false;
+  let strict = false;
+
+  for (let i = 0; i < restArgs.length; i++) {
+    const a = restArgs[i];
+    if (a === '--json') asJson = true;
+    else if (a === '--markdown') asJson = false;
+    else if (a === '--strict') strict = true;
+    else if (a === '--base' && restArgs[i + 1]) baseRef = restArgs[++i];
+    else if (a === '--second-model' && restArgs[i + 1]) secondModel = restArgs[++i];
+    else if (!a.startsWith('-')) targetDirArg = a;
+  }
+
+  const targetDir = path.resolve(process.cwd(), targetDirArg);
+  const git = (cmdArgs) => spawnSync('git', cmdArgs, { cwd: targetDir, encoding: 'utf-8' });
+
+  const headRes = git(['rev-parse', 'HEAD']);
+  const headSha = headRes.status === 0 ? headRes.stdout.trim() : '0000000000000000000000000000000000000000';
+  const shortSha = headSha.slice(0, 7);
+
+  if (!baseRef) {
+    for (const candidate of ['origin/main', 'main', 'origin/master', 'master', 'HEAD~1']) {
+      if (git(['rev-parse', '--verify', candidate]).status === 0) {
+        baseRef = candidate;
+        break;
+      }
+    }
+    baseRef = baseRef || 'HEAD';
+  }
+  const baseRes = git(['merge-base', baseRef, 'HEAD']);
+  const baseSha = baseRes.status === 0 ? baseRes.stdout.trim() : headSha;
+
+  const porcelain = git(['status', '--porcelain']);
+  const dirtyWorkingTree = Boolean(porcelain.status === 0 && porcelain.stdout.trim());
+
+  const diffNamesRes = git(['diff', '--name-only', `${baseSha}...HEAD`]);
+  const changedFiles = diffNamesRes.status === 0
+    ? diffNamesRes.stdout.split('\n').map((s) => s.trim()).filter(Boolean).sort()
+    : [];
+
+  let insertions = 0;
+  let deletions = 0;
+  const numstat = git(['diff', '--numstat', `${baseSha}...HEAD`]);
+  if (numstat.status === 0 && numstat.stdout) {
+    for (const line of numstat.stdout.split('\n').filter(Boolean)) {
+      const [ins, del] = line.split('\t');
+      insertions += Number(ins) || 0;
+      deletions += Number(del) || 0;
+    }
+  }
+
+  const inputHash = 'sha256:' + crypto
+    .createHash('sha256')
+    .update(`${headSha}:${baseSha}:${changedFiles.join(',')}`)
+    .digest('hex');
+
+  const budgetRep = evaluateBudget(targetDir);
+  const shieldRep = evaluateShield(targetDir);
+  const uiFiles = walkUiFiles(targetDir);
+  const uiRes = uiFiles.length > 0
+    ? spawnSync(process.execPath, [__filename, 'ui', 'check', targetDir, '--json'], { encoding: 'utf-8' })
+    : null;
+  const uiStatus = !uiRes ? 'SKIP' : (uiRes.status === 0 ? 'PASS' : 'FAIL');
+
+  const hasAtlas = fs.existsSync(path.join(targetDir, 'docs', 'atlas'));
+  const atlasRes = hasAtlas
+    ? spawnSync(process.execPath, [__filename, 'atlas', 'check', targetDir, '--json'], { encoding: 'utf-8' })
+    : null;
+  const atlasStatus = !atlasRes ? 'SKIP' : (atlasRes.status === 0 ? 'PASS' : 'FAIL');
+
+  const gates = {
+    budget: { status: budgetRep.ok ? 'PASS' : 'FAIL', detail: `${budgetRep.passiveTotalTokens}/${budgetRep.maxPassiveTokens} passive tokens` },
+    shield: { status: shieldRep.ok ? 'PASS' : 'FAIL', detail: `${shieldRep.counts.critical} critical, ${shieldRep.counts.high} high` },
+    uiCheck: { status: uiStatus, detail: uiFiles.length > 0 ? `${uiFiles.length} UI file(s)` : 'no UI files' },
+    atlasCheck: { status: atlasStatus, detail: hasAtlas ? 'docs/atlas checked' : 'no docs/atlas' }
+  };
+
+  const allGatesPass = Object.values(gates).every((g) => g.status === 'PASS' || g.status === 'SKIP');
+  const verdict = !allGatesPass ? 'FAILED' : (dirtyWorkingTree ? 'UNVERIFIED-DIRTY' : 'VERIFIED');
+
+  const receipt = {
+    schemaVersion: 1,
+    headSha,
+    shortSha,
+    baseRef,
+    baseSha,
+    dirtyWorkingTree,
+    verdict,
+    diff: { filesChanged: changedFiles.length, insertions, deletions },
+    inputHash,
+    gates,
+    secondModelReview: secondModel,
+    generatedAt: new Date().toISOString()
+  };
+
+  if (asJson) {
+    console.log(JSON.stringify(receipt, null, 2));
+  } else {
+    console.log([
+      `### Commit-Bound PR Evidence Receipt (\`${verdict}\`)`,
+      '',
+      `| Field | Evidence |`,
+      `| :--- | :--- |`,
+      `| **Commit (\`HEAD\`)** | \`${shortSha}\` (\`${headSha}\`) — ${dirtyWorkingTree ? 'dirty working tree' : 'clean tree'} |`,
+      `| **Base / Diff** | \`${baseRef}\` (\`${baseSha.slice(0, 7)}\`) · \`${changedFiles.length}\` file(s), \`+${insertions}\` / \`-${deletions}\` |`,
+      `| **Packet Hash** | \`${inputHash.slice(0, 23)}...\` |`,
+      `| **Context-Bill (\`budget\`)** | **${gates.budget.status}** (${gates.budget.detail}) |`,
+      `| **AgentShield (\`shield\`)** | **${gates.shield.status}** (${gates.shield.detail}) |`,
+      `| **UI / Atlas Gates** | UI: **${gates.uiCheck.status}** (${gates.uiCheck.detail}) · Atlas: **${gates.atlasCheck.status}** (${gates.atlasCheck.detail}) |`,
+      `| **2nd-Model Review** | \`${secondModel}\` |`
+    ].join('\n'));
+  }
+
+  if (!allGatesPass || (strict && dirtyWorkingTree)) {
+    process.exit(1);
+  }
 }
 
 // Router
@@ -2823,6 +3681,22 @@ switch (command) {
     break;
   case 'status':
     runStatus(args.slice(1));
+    break;
+  case 'budget':
+    runBudget(args.slice(1));
+    break;
+  case 'shield':
+    runShield(args.slice(1));
+    break;
+  case 'freeze':
+    runFreeze(args.slice(1));
+    break;
+  case 'glossary':
+    runGlossary(args.slice(1));
+    break;
+  case 'pr-receipt':
+  case 'receipt':
+    runPrReceipt(args.slice(1));
     break;
   case 'ui': {
     const subAction = args[1] || 'check';

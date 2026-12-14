@@ -194,3 +194,6 @@ print(f"LINT PASSED: {len(skill_dirs)} entry skills, {len(role_files)} v2 role c
 PY
 
 node --check "${REPO_DIR}/bin/kobean.js"
+node "${REPO_DIR}/bin/kobean.js" budget "${REPO_DIR}"
+node "${REPO_DIR}/bin/kobean.js" shield "${REPO_DIR}"
+

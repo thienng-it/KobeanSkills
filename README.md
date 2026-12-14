@@ -78,16 +78,11 @@ Most agent setups either dump 300+ bloated skills into your prompt or let one ge
 
 Every request enters **`kb-router`**, which picks the lightest budget tier that safely fits your task:
 
-```mermaid
-flowchart LR
-    U(["Your Prompt"]) --> R["kb-router<br/>3-Tier Budget"]
-    R -->|"<= 20 lines, 1 file"| M["Tier A: Micro<br/>Inline + Quiet Check"]
-    R -->|"1-3 files, 1 role"| S["Tier B: Standard<br/>1 Role + Memory Index"]
-    R -->|"Multi-file / Auth / DB"| D["Tier C: Deep<br/>Spec -> Plan (.beads)"]
-    D --> W["Parallel GSD Waves<br/>24 Isolated v3 Roles"]
-    M & S & W --> G["Quality & Shield Gates<br/>role verify · shield · tests"]
-    G --> P(["Ship + PR Receipt"])
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow-light.svg" />
+  <img alt="KobeanSkills 3-Tier Routing Workflow: Your Prompt -> kb-router -> Tier A Micro, Tier B Standard, or Tier C Deep with Parallel GSD Waves -> Hard Verify Gates -> Ship with PR Receipt" src="docs/assets/workflow-light.svg" width="100%" />
+</picture>
 
 - **Tier A (`Micro`):** Small edits skip spec/plan ceremonies and ship inline with quiet checks.
 - **Tier B (`Standard`):** Loads 1 matching role contract + 1 reference + `kobean memory index`.

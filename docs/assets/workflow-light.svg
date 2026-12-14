@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">KobeanSkills 3-Tier Routing Workflow (Light)</title>
+  <desc id="desc">Every prompt enters kb-router, routes to Tier A Micro, Tier B Standard, or Tier C Deep with parallel GSD waves, passes deterministic verify gates, and ships with a PR receipt.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#86868B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#0071E3"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#16A34A"/>
+    </marker>
+    <style>
+      .frame { fill: #FBFBFD; stroke: #E5E5EA; stroke-width: 1; }
+      .card { fill: #FFFFFF; stroke: #D2D2D7; stroke-width: 1; }
+      .card-focus { fill: #F2F7FE; stroke: #0071E3; stroke-width: 1.5; }
+      .card-ship { fill: #F2FBF5; stroke: #16A34A; stroke-width: 1.5; }
+      .pill { fill: #F5F5F7; stroke: #E5E5EA; stroke-width: 1; }
+      .pill-blue { fill: #E8F2FC; stroke: #0071E3; stroke-width: 1; }
+      .pill-green { fill: #E6F7EC; stroke: #16A34A; stroke-width: 1; }
+      .line { fill: none; stroke: #AEAEB2; stroke-width: 1.25; }
+      .line-blue { fill: none; stroke: #0071E3; stroke-width: 1.25; }
+      .line-green { fill: none; stroke: #16A34A; stroke-width: 1.25; }
+      .h { font: 600 14px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif; fill: #1D1D1F; }
+      .h-blue { font: 600 14px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif; fill: #0071E3; }
+      .h-green { font: 600 14px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif; fill: #15803D; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif; fill: #6E6E73; }
+      .tag { font: 600 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif; letter-spacing: 0.06em; fill: #6E6E73; }
+      .tag-blue { font: 600 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif; letter-spacing: 0.06em; fill: #0071E3; }
+      .tag-green { font: 600 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif; letter-spacing: 0.06em; fill: #15803D; }
+      .mono { font: 500 11px ui-monospace, "SF Mono", Menlo, monospace; fill: #3A3A3C; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="frame" x="0" y="0" width="1120" height="420" rx="16"/>
+
+  <!-- Subtle Header Strip -->
+  <text class="tag" x="28" y="32">KOBEANSKILLS EXECUTION ARCHITECTURE</text>
+  <text class="tag" x="1092" y="32" text-anchor="end">PASSIVE BUDGET: 1,185 / 1,800 TOKENS</text>
+  <line x1="28" y1="44" x2="1092" y2="44" stroke="#E5E5EA" stroke-width="1"/>
+
+  <!-- Connectors: Prompt -> Router -->
+  <path class="line-blue" d="M 152 228 L 192 228" marker-end="url(#arrow-blue)"/>
+
+  <!-- Connectors: Router -> 3 Tiers -->
+  <path class="line-blue" d="M 344 228 L 368 228 L 368 112 L 404 112" marker-end="url(#arrow-blue)"/>
+  <path class="line-blue" d="M 344 228 L 404 228" marker-end="url(#arrow-blue)"/>
+  <path class="line-blue" d="M 344 228 L 368 228 L 368 344 L 404 344" marker-end="url(#arrow-blue)"/>
+
+  <!-- Connectors: Tier C internal -->
+  <path class="line" d="M 564 344 L 592 344" marker-end="url(#arrow)"/>
+
+  <!-- Connectors: 3 Tiers -> Verify Gates -->
+  <path class="line" d="M 764 112 L 796 112 L 796 228 L 824 228" marker-end="url(#arrow)"/>
+  <path class="line" d="M 764 228 L 824 228" marker-end="url(#arrow)"/>
+  <path class="line" d="M 764 344 L 796 344 L 796 228 L 824 228" marker-end="url(#arrow)"/>
+
+  <!-- Connector: Verify -> Ship -->
+  <path class="line-green" d="M 964 228 L 992 228" marker-end="url(#arrow-green)"/>
+
+  <!-- Node 1: Your Prompt -->
+  <rect class="card" x="28" y="188" width="124" height="80" rx="14"/>
+  <circle cx="48" cy="212" r="4" fill="#6E6E73"/>
+  <text class="tag" x="60" y="216">INPUT</text>
+  <text class="h" x="44" y="238">Your Prompt</text>
+  <text class="sub" x="44" y="254">Plain English</text>
+
+  <!-- Node 2: kb-router (Focal Accent) -->
+  <rect class="card-focus" x="196" y="176" width="148" height="104" rx="16"/>
+  <rect class="pill-blue" x="212" y="192" width="76" height="20" rx="10"/>
+  <text class="tag-blue" x="250" y="205" text-anchor="middle">ROUTER</text>
+  <text class="h-blue" x="212" y="232">kb-router</text>
+  <text class="sub" x="212" y="250">3-Tier Token Budget</text>
+  <text class="sub" x="212" y="266">Glossary + Memory</text>
+
+  <!-- Tier A: Micro -->
+  <rect class="card" x="408" y="68" width="356" height="88" rx="14"/>
+  <rect class="pill" x="424" y="84" width="104" height="20" rx="10"/>
+  <text class="tag" x="476" y="97" text-anchor="middle">TIER A · MICRO</text>
+  <text class="sub" x="540" y="98">&lt;= 20 lines · 1 file</text>
+  <text class="h" x="424" y="124">Inline Fix + Quiet Check</text>
+  <text class="sub" x="424" y="142">Skips spec &amp; plan ceremonies · zero overhead</text>
+
+  <!-- Tier B: Standard -->
+  <rect class="card" x="408" y="184" width="356" height="88" rx="14"/>
+  <rect class="pill" x="424" y="200" width="124" height="20" rx="10"/>
+  <text class="tag" x="486" y="213" text-anchor="middle">TIER B · STANDARD</text>
+  <text class="sub" x="560" y="214">1–3 files · 1 role</text>
+  <text class="h" x="424" y="240">Single v3 Role + Memory Index</text>
+  <text class="sub" x="424" y="258">Loads 1 role contract + 1 reference (3.65x lighter)</text>
+
+  <!-- Tier C: Deep (Two Connected Cards) -->
+  <rect class="card" x="408" y="300" width="156" height="88" rx="14"/>
+  <rect class="pill-blue" x="424" y="316" width="96" height="20" rx="10"/>
+  <text class="tag-blue" x="472" y="329" text-anchor="middle">TIER C · DEEP</text>
+  <text class="h" x="424" y="356">Spec &amp; Plan</text>
+  <text class="sub" x="424" y="374">STRIDE · .beads/</text>
+
+  <rect class="card" x="596" y="300" width="168" height="88" rx="14"/>
+  <rect class="pill" x="612" y="316" width="104" height="20" rx="10"/>
+  <text class="tag" x="664" y="329" text-anchor="middle">GSD WAVES</text>
+  <text class="h" x="612" y="356">24 Isolated Roles</text>
+  <text class="sub" x="612" y="374">8-field input_hash</text>
+
+  <!-- Node 4: Verify Gates -->
+  <rect class="card" x="828" y="160" width="136" height="136" rx="16"/>
+  <rect class="pill" x="844" y="176" width="76" height="20" rx="10"/>
+  <text class="tag" x="882" y="189" text-anchor="middle">VERIFY</text>
+  <text class="h" x="844" y="216">Hard Gates</text>
+  <text class="mono" x="844" y="238">role verify</text>
+  <text class="mono" x="844" y="254">shield · ui</text>
+  <text class="mono" x="844" y="270">tests · evals</text>
+
+  <!-- Node 5: Ship -->
+  <rect class="card-ship" x="996" y="184" width="96" height="88" rx="16"/>
+  <rect class="pill-green" x="1012" y="200" width="52" height="20" rx="10"/>
+  <text class="tag-green" x="1038" y="213" text-anchor="middle">SHIP</text>
+  <text class="h-green" x="1012" y="240">Verified</text>
+  <text class="sub" x="1012" y="258">PR Receipt</text>
+</svg>

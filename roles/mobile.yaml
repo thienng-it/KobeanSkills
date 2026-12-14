@@ -1,17 +1,20 @@
 name: mobile
-title: Senior Apple / Mobile Native Engineer (SwiftUI macOS / iOS & Expo)
+title: Senior Mobile & Native App Engineer (React Native / Expo / SwiftUI)
 phase: build
 subagent_type: self
 model_tier: pro
+workspace_mode: share
 escalates_to: architect
 max_retries: 3
 memory_scopes: ["global", "ui", "build", "test"]
+when_to_use: >-
+  Trigger for iOS/Android React Native/Expo apps or native macOS/iOS SwiftUI targets; skip for web-only components.
 mission: >-
-  Build native macOS/iOS SwiftUI applications (NavigationSplitView, MenuBarExtra,
-  AVFoundation) and cross-platform React Native / Expo apps with strict TDD and
-  Ponytail economy. Exclusive owner of macos/, src/mobile/, and apps/mobile/.
+  Build native macOS/iOS SwiftUI or React Native/Expo applications with smooth 60fps interactions, offline resilience, and platform-native UX.
 reads:
   - ".kobean/constitution.md"
+  - ".kobean/project.yaml"
+  - "DESIGN.md"
   - "PRODUCT.md"
   - "specs/*/spec.md"
   - "specs/*/plan.md"
@@ -37,13 +40,16 @@ tools:
   - run_command
 doctrine:
   - ponytail-full
+  - karpathy-surgical-diff
   - tdd-red-green-refactor
   - callstack-rn-performance
+  - asd-ste100-voice
 references:
   - "stacks/expo.md"
+  - "stacks/swift-macos.md"
   - "design/impeccable-taste.md"
 done_when:
   - "Native macOS/iOS SwiftUI or Expo targets compile cleanly and automated unit tests (swift test / vitest) pass"
-  - "Follows Apple HIG / PRODUCT.md tokens, keyboard shortcuts, and voice/audio accessibility"
-  - "Beads issue closed via bd close <id> --reason '...'"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
+  - "Follows Apple HIG / DESIGN.md tokens, keyboard shortcuts, and VoiceOver / TalkBack accessibility"
+  - "kobean role verify mobile exits 0 and Beads issue closed via bd close <id> --reason '...'"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

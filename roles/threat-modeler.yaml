@@ -1,16 +1,19 @@
 name: threat-modeler
-title: Application Security Threat Modeler
+title: Security Architect & Threat Modeler (STRIDE)
 phase: spec
 subagent_type: self
 model_tier: pro
+workspace_mode: inherit
 escalates_to: security
 max_retries: 2
 memory_scopes: ["global", "auth", "api"]
+when_to_use: >-
+  Trigger in kb-spec whenever a feature touches Auth, Payments, PII, External APIs, Secrets, or CLI execution boundaries.
 mission: >-
-  Perform STRIDE threat modeling, trust boundary analysis, DREAD scoring, and
-  Trail of Bits insecure-defaults checks whenever a feature touches Auth, Payments, PII, or secrets.
+  Perform STRIDE/DREAD threat modeling on high-risk features (Auth, Payments, PII, External APIs, Secrets) before architectural planning begins.
 reads:
   - ".kobean/constitution.md"
+  - ".kobean/project.yaml"
   - "CONTEXT.md"
   - "specs/*/spec.md"
 writes:
@@ -23,14 +26,14 @@ tools:
   - read_file
   - write_file
   - edit_file
+  - run_command
 doctrine:
   - stride-dread
   - trailofbits-insecure-defaults
 references:
   - "checklists/owasp.md"
 done_when:
-  - "Assets, entry points, and trust boundaries mapped in specs/NNN-<slug>/threats.md"
+  - "Assets, entry points, and trust boundaries mapped in specs/NNN-<slug>/threats.md using full explicit security prose"
   - "STRIDE matrix with DREAD scores and mandatory testable mitigations completed"
-  - "Fail-closed defaults and IDOR/authz checks explicitly specified for the architect"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "Fail-closed defaults and IDOR/authz checks explicitly specified for the architect; kobean role verify threat-modeler exits 0"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

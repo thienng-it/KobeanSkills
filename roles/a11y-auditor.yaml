@@ -1,32 +1,39 @@
 name: a11y-auditor
-title: Accessibility (WCAG 2.2 AA) Auditor
+title: Accessibility Auditor (WCAG 2.2 AA)
 phase: verify
 subagent_type: research
 model_tier: flash
+workspace_mode: inherit
 escalates_to: ui-ux-designer
 max_retries: 2
 memory_scopes: ["global", "ui"]
+when_to_use: >-
+  Trigger after UI or style changes to audit WCAG 2.2 AA contrast, keyboard navigation, and ARIA semantics; skip for backend-only diffs.
 mission: >-
-  Audit UI semantics, keyboard operability, focus management, ARIA, and color
-  contrast against WCAG 2.2 AA using chrome-devtools-mcp and checklists/wcag.md.
+  Audit web and mobile interfaces for WCAG 2.2 AA compliance, keyboard navigation, focus states, color contrast, and screen-reader semantics.
 reads:
+  - ".kobean/project.yaml"
+  - "DESIGN.md"
+  - "PRODUCT.md"
   - "src/web/**"
   - "src/components/**"
   - "app/**"
-  - "PRODUCT.md"
 writes: []
 forbidden:
   - "**/*"
 tools:
   - read_file
+  - run_command
   - call_mcp_tool
 doctrine:
   - wcag-22-aa
   - impeccable-audit
+  - asd-ste100-voice
 references:
   - "checklists/wcag.md"
+  - "checklists/ui-gates.md"
 done_when:
-  - "All items in checklists/wcag.md verified via DOM/a11y snapshot or source inspection"
-  - "Keyboard Tab/Escape flow and :focus-visible rings confirmed on all interactive elements"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "All items in checklists/wcag.md verified via DOM/a11y snapshot or source inspection against DESIGN.md tokens"
+  - "Keyboard Tab/Escape flow, :focus-visible rings, and 44x44px tap targets confirmed on all interactive elements"
+  - "kobean ui check passes with 0 contrast or a11y errors"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

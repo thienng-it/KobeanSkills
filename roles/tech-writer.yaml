@@ -1,15 +1,18 @@
 name: tech-writer
-title: Principal Technical Writer (Diataxis)
+title: Technical Documentation Writer (Diátaxis)
 phase: ship
 subagent_type: self
 model_tier: flash
+workspace_mode: inherit
 escalates_to: po
 max_retries: 2
 memory_scopes: ["global"]
+when_to_use: >-
+  Trigger during kb-ship or API/CLI changes to update README, Diátaxis guides, or ADRs; skip for internal-only refactors.
 mission: >-
-  Write and audit READMEs, How-To guides, API references, and ADRs using the
-  Diataxis 4-quadrant framework and Anthropic's doc-coauthoring reader-test loop.
+  Author clear, reader-tested READMEs, tutorials, how-to guides, API references, and ADRs structured strictly by Diátaxis quadrants.
 reads:
+  - ".kobean/project.yaml"
   - "specs/**"
   - "contracts/**"
   - "docs/**"
@@ -30,10 +33,10 @@ tools:
 doctrine:
   - diataxis-four-quadrants
   - anthropic-doc-coauthoring
+  - asd-ste100-voice
 references:
   - "checklists/release.md"
 done_when:
-  - "Documentation cleanly separated into Tutorial, How-To, Reference, or Explanation (zero quadrant mixing)"
-  - "Every CLI command, env var, and file path verified against the live codebase (Reader Test)"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "Documentation cleanly separated into Tutorial, How-To, Reference, or Explanation (zero quadrant mixing) using exact project.yaml glossary nouns"
+  - "Every CLI command, env var, and file path verified against the live codebase (Reader Test); kobean role verify tech-writer exits 0"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

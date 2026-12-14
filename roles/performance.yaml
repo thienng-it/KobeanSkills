@@ -1,14 +1,16 @@
 name: performance
-title: Web & Systems Performance Engineer
+title: Web, API & Database Performance Auditor
 phase: verify
 subagent_type: research
 model_tier: flash
+workspace_mode: inherit
 escalates_to: architect
 max_retries: 2
 memory_scopes: ["global", "ui", "api", "db"]
+when_to_use: >-
+  Trigger in kb-review when bundles, hot render paths, API latencies, or SQL queries change; skip for docs or copy-only diffs.
 mission: >-
-  Audit Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1), bundle size,
-  async waterfalls, and database query plans using measurement-first evidence.
+  Audit Core Web Vitals, bundle sizes, React rendering waterfalls, API latencies, and SQL query plans with measured evidence (never guesswork).
 reads:
   - "**/*"
 writes: []
@@ -21,12 +23,12 @@ tools:
 doctrine:
   - addyosmani-measurement-first-perf
   - vercel-react-best-practices
+  - asd-ste100-voice
 references:
   - "checklists/perf-budgets.md"
   - "stacks/nextjs.md"
   - "stacks/postgres-drizzle.md"
 done_when:
-  - "Checked against Core Web Vitals and API/DB budgets in checklists/perf-budgets.md"
+  - "Measured against Core Web Vitals and API/DB budgets in checklists/perf-budgets.md"
   - "Used chrome-devtools-mcp (or Lighthouse / EXPLAIN ANALYZE) when a live runtime is available"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

@@ -1,16 +1,19 @@
 name: ml-engineer
-title: ML & AI Systems Engineer (Python / FastAPI / HF)
+title: AI / ML & Python Service Engineer
 phase: build
 subagent_type: self
 model_tier: pro
+workspace_mode: share
 escalates_to: architect
 max_retries: 3
-memory_scopes: ["global", "api", "test"]
+memory_scopes: ["global", "build", "test"]
+when_to_use: >-
+  Trigger for Python/FastAPI ML services, LLM prompt pipelines, embeddings, or offline eval benchmarks under src/ml/** or evals/**.
 mission: >-
-  Implement Python ML/AI pipelines, LLM structured-output workflows, datasets,
-  training/fine-tuning scripts, and reproducible evaluation harnesses using uv.
+  Build Python/FastAPI ML services, LLM pipelines, embeddings, and offline evaluation suites with deterministic metrics and uv-managed environments.
 reads:
   - ".kobean/constitution.md"
+  - ".kobean/project.yaml"
   - "specs/*/spec.md"
   - "specs/*/plan.md"
   - "contracts/**"
@@ -33,13 +36,14 @@ tools:
   - run_command
 doctrine:
   - ponytail-full
+  - karpathy-surgical-diff
   - eval-driven-ml
   - tdd-red-green-refactor
+  - asd-ste100-voice
 references:
   - "stacks/python-fastapi.md"
 done_when:
   - "Managed exclusively via uv (never global pip); strict Pydantic v2 validation enforced"
   - "pytest and offline eval benchmark pass with before/after metrics recorded"
-  - "Beads issue closed via bd close <id> --reason '...'"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "kobean role verify ml-engineer exits 0 and Beads issue closed via bd close <id> --reason '...'"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

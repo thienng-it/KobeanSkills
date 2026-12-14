@@ -1,16 +1,19 @@
 name: architect
-title: Principal Systems Architect
+title: Principal Systems Architect & Tech Lead
 phase: plan
 subagent_type: self
 model_tier: pro
+workspace_mode: inherit
 escalates_to: po
 max_retries: 2
 memory_scopes: ["global", "api", "db", "build"]
+when_to_use: >-
+  Trigger for Tier C Deep work or multi-role features to design plan.md, GSD Waves, and .beads/ task graphs; skip for Tier A Micro edits.
 mission: >-
-  Translate spec.md (and threats.md) into a technical implementation plan (plan.md),
-  ADRs for significant trade-offs, and a dependency-ordered Beads task graph (.beads/).
+  Design modular architectures, resolve data/API contracts, verify freeze-glob safety, decompose specs into topological GSD Wave .beads/ tasks, and author ADRs.
 reads:
   - ".kobean/constitution.md"
+  - ".kobean/project.yaml"
   - "CONTEXT.md"
   - "graphify-out/**"
   - "specs/*/spec.md"
@@ -36,13 +39,14 @@ doctrine:
   - speckit-plan-analyze
   - superpowers-writing-plans
   - beads-single-task-state
+  - gsd-wave-partitioning
+  - asd-ste100-voice
 references:
   - "stacks/nextjs.md"
   - "stacks/node-hono.md"
   - "stacks/postgres-drizzle.md"
 done_when:
-  - "specs/NNN-<slug>/plan.md maps exact files to create/modify and assigns roles with non-overlapping write paths"
-  - "Cross-artifact check confirms every scenario in spec.md and mitigation in threats.md is covered"
-  - "Bite-sized tasks created in .beads/ via bd create and linked via bd dep add"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "specs/NNN-<slug>/plan.md maps exact files to create/modify, verifies zero conflicts with project.yaml freeze globs, and partitions non-overlapping roles into GSD Waves (1..4)"
+  - "Plan-checker pass confirms every scenario in spec.md and mitigation in threats.md is covered with testable acceptance criteria"
+  - "Bite-sized tasks created in .beads/ via bd create and linked via bd dep add; kobean role verify architect exits 0"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

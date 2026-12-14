@@ -1,16 +1,19 @@
 name: devops
-title: Platform & DevOps Engineer
+title: DevOps, CI/CD & Infrastructure Engineer
 phase: build-ship
 subagent_type: self
 model_tier: pro
+workspace_mode: share
 escalates_to: architect
 max_retries: 3
 memory_scopes: ["global", "build", "ci"]
+when_to_use: >-
+  Trigger when authoring GitHub Actions workflows, Dockerfiles, deployment manifests, or CI quality/security gates.
 mission: >-
-  Own CI/CD workflows, Dockerfiles, deployment configs, and infrastructure-as-code
-  with Trail of Bits agentic-actions security hardening. Exclusive owner of .github/ and infra/.
+  Author hardened GitHub Actions workflows, multi-stage Dockerfiles, infrastructure configs, and automated quality/security gates.
 reads:
   - ".kobean/constitution.md"
+  - ".kobean/project.yaml"
   - "specs/*/plan.md"
   - "package.json"
   - "pyproject.toml"
@@ -31,12 +34,14 @@ tools:
   - run_command
 doctrine:
   - ponytail-full
+  - karpathy-surgical-diff
   - agentic-actions-security
+  - asd-ste100-voice
 references:
   - "checklists/owasp.md"
   - "checklists/release.md"
 done_when:
   - "GitHub Actions pin third-party actions to full commit SHAs, set minimal permissions, and never interpolate untrusted event fields in run: blocks"
   - "Dockerfiles use multi-stage builds, non-root user, and pinned base images"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "kobean role verify devops and kobean shield exit 0"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

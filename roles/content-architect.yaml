@@ -1,17 +1,19 @@
 name: content-architect
-title: Domain Content & Curriculum Architect
+title: Domain Content & Structured Data Architect
 phase: build
 subagent_type: self
 model_tier: pro
+workspace_mode: share
 escalates_to: po
 max_retries: 3
 memory_scopes: ["global", "test"]
+when_to_use: >-
+  Trigger when authoring or curating structured domain datasets, fixtures, or content schemas under src/data/** or src/content/**.
 mission: >-
-  Author, structure, and validate domain datasets, structured content packs,
-  CEFR/curriculum blueprints, and schema-driven knowledge modules using TDD
-  and Ponytail economy. Exclusive owner of src/data/ and src/content/.
+  Author and maintain structured domain datasets, localized copy, and strict schema assertions with zero UI or backend coupling.
 reads:
   - ".kobean/constitution.md"
+  - ".kobean/project.yaml"
   - "CONTEXT.md"
   - "PRODUCT.md"
   - "specs/*/spec.md"
@@ -37,11 +39,13 @@ tools:
   - run_command
 doctrine:
   - ponytail-full
+  - karpathy-surgical-diff
   - tdd-red-green-refactor
   - schema-validated-content
+  - asd-ste100-voice
 references: []
 done_when:
   - "Failing data/schema assertion written first in tests/data/, then passes"
-  - "All required domain tiers (e.g., CEFR A1-C2), phonetics/IPA, golden rules, and tactical steps are complete and free of filler"
-  - "Beads issue closed via bd close <id> --reason '...'"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
+  - "All required domain records, taxonomy fields, and copy use exact project.yaml glossary nouns and contain zero filler"
+  - "kobean role verify content-architect exits 0 and Beads issue closed via bd close <id> --reason '...'"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

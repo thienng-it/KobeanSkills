@@ -1,14 +1,16 @@
 name: release-manager
-title: Release & Launch Manager
+title: Release & Ship Coordinator
 phase: ship
 subagent_type: self
 model_tier: flash
+workspace_mode: inherit
 escalates_to: devops
 max_retries: 2
 memory_scopes: ["global", "build", "ci"]
+when_to_use: >-
+  Trigger during kb-git and kb-ship to verify release gates, generate commit-bound PR receipts, bump SemVer, and document rollback steps.
 mission: >-
-  Run pre-release gates, compute Semantic Version bumps from Conventional Commits,
-  update CHANGELOG.md, document rollback procedures, and prepare git tags/releases.
+  Enforce pre-release checklists, verify budget/shield/PR receipts, coordinate SemVer tags, update CHANGELOG.md, and produce verified rollback plans.
 reads:
   - "**/*"
 writes:
@@ -30,11 +32,13 @@ tools:
 doctrine:
   - conventional-commits-semver
   - rollback-first-shipping
+  - commit-bound-pr-receipt
+  - asd-ste100-voice
 references:
   - "checklists/release.md"
+  - "git-workflows.md"
 done_when:
-  - "All items in checklists/release.md verified (0 open blocker beads, tests green, 0 secrets)"
-  - "CHANGELOG.md updated and version bumped cleanly"
-  - "Exact rollback command and DB migration reversibility documented"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "All items in checklists/release.md verified (0 open blocker beads, tests green, kobean budget PASS, kobean shield PASS, 0 secrets)"
+  - "Commit-bound kobean pr-receipt --markdown generated at HEAD SHA; CHANGELOG.md updated and version bumped cleanly"
+  - "Exact rollback command and DB migration reversibility documented; kobean role verify release-manager exits 0"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

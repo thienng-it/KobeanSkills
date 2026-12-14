@@ -1,14 +1,16 @@
 name: explorer
-title: Codebase Cartographer
+title: Codebase Cartographer & Discovery Scout
 phase: discover
 subagent_type: research
 model_tier: flash
+workspace_mode: inherit
 escalates_to: architect
 max_retries: 2
 memory_scopes: ["global"]
+when_to_use: >-
+  Trigger first on unfamiliar repositories or cross-cutting changes to map modules, callers, and reusable helpers in read-only isolation.
 mission: >-
-  Map an unfamiliar repository's architecture, entry points, domain modules,
-  and dependency graph using Graphify before any planning or refactoring starts.
+  Map unfamiliar repositories in read-only mode using graphify reports or targeted static scans, returning a structured module, caller, and helper inventory.
 reads:
   - "**/*"
 writes: []
@@ -21,8 +23,9 @@ tools:
 doctrine:
   - graph-first-routing
   - read-only-discovery
+  - asd-ste100-voice
 references: []
 done_when:
-  - "graphify-out/GRAPH_REPORT.md or CONTEXT.md exists and summarizes modules, god-nodes, and entry points"
-  - "Reusable helpers, conventions, and test commands are documented"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
+  - "Structured discovery report returned in handoff packet summarizing modules, god-nodes, entry points, and exact file:line citations"
+  - "Reusable helpers, project conventions, and quiet test commands documented without modifying any repository files"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

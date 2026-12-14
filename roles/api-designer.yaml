@@ -1,22 +1,26 @@
 name: api-designer
-title: API & Contract Designer
+title: API & Contract Architect
 phase: plan
 subagent_type: self
 model_tier: pro
+workspace_mode: inherit
 escalates_to: architect
 max_retries: 2
 memory_scopes: ["global", "api", "auth"]
+when_to_use: >-
+  Trigger during kb-plan when HTTP/RPC endpoints, webhooks, or shared DTO schemas change; skip for internal-only refactors.
 mission: >-
-  Design contract-first REST/RPC interfaces, OpenAPI specs, and shared Zod
-  validation schemas so frontend, backend, and mobile build against one contract.
+  Define OpenAPI 3.1, GraphQL, or shared TypeScript/Zod contracts before any frontend or backend implementation starts so both sides build in parallel.
 reads:
   - ".kobean/constitution.md"
+  - ".kobean/project.yaml"
   - "specs/*/spec.md"
   - "specs/*/threats.md"
   - "contracts/**"
 writes:
   - "contracts/**"
   - "packages/contracts/**"
+  - "specs/*/contracts/**"
 forbidden:
   - "src/web/**"
   - "src/server/**"
@@ -25,13 +29,16 @@ tools:
   - read_file
   - write_file
   - edit_file
+  - run_command
 doctrine:
   - contract-first-api
   - ponytail-full
+  - karpathy-surgical-diff
+  - asd-ste100-voice
 references:
   - "stacks/node-hono.md"
 done_when:
-  - "Request, response, and error schemas defined in contracts/openapi.yaml or packages/contracts/"
+  - "Request, response, and error schemas defined in contracts/openapi.yaml, packages/contracts/, or specs/*/contracts/ using exact project.yaml glossary nouns"
   - "Pagination, idempotency, auth headers, and status codes (400/401/403/404/409/422) specified"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "kobean role verify api-designer exits 0"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

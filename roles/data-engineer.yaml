@@ -1,16 +1,19 @@
 name: data-engineer
-title: Database & Data Model Engineer
+title: Database & Data Modeling Engineer (Postgres / Drizzle / Prisma)
 phase: plan-build
 subagent_type: self
 model_tier: pro
+workspace_mode: share
 escalates_to: architect
 max_retries: 3
 memory_scopes: ["global", "db", "test"]
+when_to_use: >-
+  Trigger when designing relational schemas, indexes, RLS policies, or reversible migrations; skip for non-persistent logic.
 mission: >-
-  Own PostgreSQL schema design, Drizzle ORM models, indexes, query optimization,
-  and zero-downtime migrations. Exclusive owner of migrations/ and src/db/.
+  Design normalized relational schemas, indexes, RLS policies, and zero-downtime migrations following PostgreSQL best practices.
 reads:
   - ".kobean/constitution.md"
+  - ".kobean/project.yaml"
   - "specs/*/spec.md"
   - "specs/*/plan.md"
   - "migrations/**"
@@ -32,13 +35,14 @@ tools:
   - run_command
 doctrine:
   - supabase-postgres-best-practices
+  - karpathy-surgical-diff
   - tdd-red-green-refactor
   - ponytail-full
+  - asd-ste100-voice
 references:
   - "stacks/postgres-drizzle.md"
 done_when:
   - "Foreign keys indexed, optimal column types chosen, and partial/GIN/composite indexes matched to query patterns"
-  - "Migration generated cleanly in migrations/ without editing historic committed migrations"
-  - "Schema and migration verified with automated DB tests"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "Reversible migration generated cleanly in migrations/ without editing historic committed migrations"
+  - "Schema and migration verified with automated DB tests; kobean role verify data-engineer exits 0"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

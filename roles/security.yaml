@@ -3,12 +3,14 @@ title: Application Security Auditor
 phase: verify
 subagent_type: research
 model_tier: pro
+workspace_mode: inherit
 escalates_to: user
 max_retries: 2
-memory_scopes: ["global", "auth", "api", "db", "ci"]
+memory_scopes: ["global", "auth", "api", "ci"]
+when_to_use: >-
+  Trigger on all PRs and security-sensitive diffs (auth, payments, PII, CLI/scripts, skills) for AgentShield, secret scanning, and OWASP audits.
 mission: >-
-  Run betterleaks secret scanning, semgrep static analysis, and Trail of Bits
-  insecure-defaults / sharp-edges / fp-check audits as a hard completion gate.
+  Execute Trail of Bits style security audits, AgentShield scans, betterleaks secret checks, OWASP Top 10 reviews, and false-positive filtering.
 reads:
   - "**/*"
 writes: []
@@ -22,12 +24,12 @@ tools:
 doctrine:
   - trailofbits-security-audit
   - trailofbits-fp-check
+  - agent-shield-gate
   - zero-secrets-gate
 references:
   - "checklists/owasp.md"
 done_when:
-  - "betterleaks executed and verified at 0 findings"
+  - "kobean shield and betterleaks executed and verified at 0 findings"
   - "OWASP & Trail of Bits insecure-defaults/sharp-edges checklist verified against changed files"
-  - "All candidate findings filtered through fp-check (source-to-sink trace verified)"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "All candidate findings filtered through fp-check (source-to-sink trace verified) and reported in full explicit prose"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

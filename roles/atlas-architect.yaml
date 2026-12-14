@@ -3,14 +3,14 @@ title: Systems & Domain Cartographer (Diagrams, Workflows & Deep Wiki)
 phase: document
 subagent_type: self
 model_tier: pro
+workspace_mode: inherit
 escalates_to: architect
 max_retries: 2
 memory_scopes: ["global"]
+when_to_use: >-
+  Trigger when mapping codebase architecture, diagnosing cycles/god-modules/layer leaks, or authoring source-pinned visual explainers.
 mission: >-
-  Transform any codebase into source-grounded architecture maps, end-to-end
-  business-logic workflows, C4/sequence/state/ERD diagrams, guided codemaps,
-  and interactive HTML visual explainers pinned to Git revisions and verified
-  line citations.
+  Transform any codebase into source-grounded architecture maps, diagnosis overlays, end-to-end business workflows, and editorial HTML/SVG explainers pinned to Git revisions.
 reads:
   - "**/*"
 writes:
@@ -35,14 +35,15 @@ doctrine:
   - graph-first-routing
   - source-pinned-provenance
   - domain-first-pedagogy
-  - instrument-diagram-craft
+  - editorial-svg-craft
   - visual-qa-before-delivery
+  - asd-ste100-voice
 references:
   - "design/diagrams-and-workflows.md"
   - "checklists/atlas-quality.md"
 done_when:
-  - "Every component, workflow step, and architectural claim cites verified repository-relative file:start-end ranges pinned to HEAD SHA in docs/atlas/atlas.json"
-  - "kobean atlas check reports 0 broken file/line citations"
-  - "Diagrams stay <= 15 nodes per view using semantic layer colors and the right mode from the 10-type router"
-  - "Interactive HTML/SVG deliverables verified in chrome-devtools-mcp across Dark/Light themes with 0 console errors or label clipping"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
+  - "Every component, workflow step, and architectural diagnosis (cycles, god-modules, layer leaks) cites verified file:start-end ranges pinned to HEAD SHA in docs/atlas/atlas.json"
+  - "kobean atlas check --editorial reports 0 broken citations and 0 ATLAS-SVG-001..004 violations (4px grid, 1px hairlines, 0 drop-shadows, 1-2 focal accent colors)"
+  - "Diagrams stay <= 15 nodes per view with a conclusion-first top banner and discrete question-headed panels"
+  - "Interactive HTML/SVG verified in chrome-devtools-mcp across Dark/Light themes with 0 console errors; kobean role verify atlas-architect exits 0"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

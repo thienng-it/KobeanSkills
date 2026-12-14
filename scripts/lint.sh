@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# lint.sh — Structural, schema, real glob write-isolation, escalation, model-tier, and security linter for KobeanSkills v0.3
+# lint.sh — Structural, schema, real glob write-isolation, escalation, model-tier, and security linter for KobeanSkills v0.4
 
 set -euo pipefail
 
@@ -52,21 +52,22 @@ for root_dir in ("skills", "roles", "references", "templates"):
             if f.endswith((".sh", ".py", ".js", ".mjs", ".ts")) and not f.endswith(".d.ts"):
                 errors.append(f"Disallowed executable script in content directory: {os.path.join(root, f)}")
 
-# 3. Validate 24 role contracts (v2 schema)
+# 3. Validate 24 role contracts (v3 schema)
 role_files = sorted(glob.glob("roles/*.yaml"))
 if len(role_files) != 24:
     errors.append(f"Expected 24 role YAML files in roles/, found {len(role_files)}")
 
 valid_role_names = {os.path.splitext(os.path.basename(r))[0] for r in role_files}
 valid_memory_scopes = {"global", "ui", "api", "db", "auth", "test", "build", "ci"}
-leaked_tokens = ("audio.test.ts", "export-curriculum.mjs", "build-macos-app.sh")
+leaked_tokens = ("audio.test.ts", "export-curriculum.mjs", "build-macos-app.sh", "CEFR A1-C2", "phonetics/IPA", "voice/audio")
 
 required_keys = [
     "name:", "title:", "phase:", "subagent_type:", "model_tier:",
-    "escalates_to:", "max_retries:", "memory_scopes:",
-    "mission:", "reads:", "writes:", "forbidden:", "tools:",
+    "workspace_mode:", "escalates_to:", "max_retries:", "memory_scopes:",
+    "when_to_use:", "mission:", "reads:", "writes:", "forbidden:", "tools:",
     "doctrine:", "references:", "done_when:", "output:"
 ]
+referenced_files = set()
 
 parallel_build_roles = {
     "frontend", "content-architect", "backend", "mobile",
@@ -111,6 +112,11 @@ for rfile in role_files:
     mt = re.search(r"^model_tier:\s*(\S+)", text, re.M)
     if not mt or mt.group(1) not in ("flash_lite", "flash", "pro"):
         errors.append(f"{rfile}: model_tier must be 'flash_lite', 'flash', or 'pro'")
+    wm = re.search(r"^workspace_mode:\s*(\S+)", text, re.M)
+    if not wm or wm.group(1) not in ("inherit", "share"):
+        errors.append(f"{rfile}: workspace_mode must be 'inherit' or 'share'")
+    if '# <kobean-handoff v="2">' not in text or "input_hash" not in text:
+        errors.append(f"{rfile}: output must declare 8-field # <kobean-handoff v=\"2\"> packet with input_hash")
     if st and st.group(1) == "research":
         if "writes: []" not in text:
             errors.append(f"{rfile}: read-only 'research' role must have 'writes: []'")
@@ -153,6 +159,16 @@ for rfile in role_files:
             ref_path = os.path.join("references", ref_rel)
             if not os.path.isfile(ref_path):
                 errors.append(f"{rfile}: missing referenced file '{ref_path}'")
+            else:
+                referenced_files.add(os.path.normpath(ref_path))
+
+# Check zero orphan reference markdown files
+for root, _, files in os.walk("references"):
+    for f in files:
+        if f.endswith(".md"):
+            full = os.path.normpath(os.path.join(root, f))
+            if full not in referenced_files:
+                errors.append(f"Orphan reference not linked by any role: '{full}'")
 
 # Check pairwise real glob overlap among parallel build roles
 roles_list = sorted(build_writes.keys())
@@ -190,7 +206,7 @@ if errors:
         print(f"  [ERROR] {e}")
     sys.exit(1)
 
-print(f"LINT PASSED: {len(skill_dirs)} entry skills, {len(role_files)} v2 role contracts, 0 real glob collisions, 0 unsafe scripts.")
+print(f"LINT PASSED: {len(skill_dirs)} entry skills, {len(role_files)} v3 role contracts, 0 real glob collisions, 0 orphan refs, 0 unsafe scripts.")
 PY
 
 node --check "${REPO_DIR}/bin/kobean.js"

@@ -3,13 +3,14 @@ title: Senior Frontend Engineer (React / Vite / Next.js)
 phase: build
 subagent_type: self
 model_tier: pro
+workspace_mode: share
 escalates_to: architect
 max_retries: 3
 memory_scopes: ["global", "ui", "test"]
+when_to_use: >-
+  Trigger when implementing web UI components, routes, client state, or responsive layouts; pair with ui-ux-designer for new visual systems.
 mission: >-
-  Implement web UI components, interactive SVG diagrams, routes, client/server
-  state, and unit/component tests for a claimed Beads issue using Red-Green-Refactor
-  TDD and Ponytail economy.
+  Implement web UI components, interactive SVG diagrams, routes, client/server state, and unit/component tests for a claimed Beads issue using TDD and surgical diffs.
 reads:
   - ".kobean/constitution.md"
   - ".kobean/project.yaml"
@@ -48,8 +49,10 @@ tools:
   - call_mcp_tool
 doctrine:
   - ponytail-full
+  - karpathy-surgical-diff
   - tdd-red-green-refactor
   - impeccable-craft
+  - asd-ste100-voice
 references:
   - "stacks/nextjs.md"
   - "design/impeccable-taste.md"
@@ -58,8 +61,7 @@ references:
   - "checklists/ui-gates.md"
   - "checklists/perf-budgets.md"
 done_when:
-  - "Failing test written first (Red), minimal implementation passes (Green), refactored cleanly"
-  - "All 4 UI states (loading, empty, error, populated) and :focus-visible keyboard navigation work"
-  - "kobean role verify frontend && kobean ui check exit with code 0"
-  - "Beads issue closed via bd close <id> --reason '...'"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
+  - "Checked kobean memory index --scope global,ui,test; failing test written first (Red), minimal implementation passes (Green)"
+  - "All 4 UI states (loading, empty, error, populated), :focus-visible keyboard navigation, and Computed DOM Finish Gate (0 overflow, balanced edges <= 2px, 0 broken img/svg at 1440px & 390px) pass"
+  - "kobean role verify frontend && kobean ui check exit 0 and Beads issue closed via bd close <id> --reason '...'"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

@@ -1,15 +1,16 @@
 name: qa
-title: Quality Assurance & Verification Engineer
+title: Quality Assurance & E2E Automation Engineer
 phase: verify
 subagent_type: self
 model_tier: pro
+workspace_mode: inherit
 escalates_to: po
 max_retries: 3
 memory_scopes: ["global", "ui", "api", "test"]
+when_to_use: >-
+  Trigger in kb-review to run fresh test suites, author Playwright E2E flows, and dogfood live browser user journeys against spec.md.
 mission: >-
-  Enforce Superpowers verification-before-completion: run full test suites,
-  author/heal Playwright E2E tests against spec.md acceptance criteria, and
-  verify live behavior in the browser before any task is marked complete.
+  Verify acceptance criteria, author resilient Playwright E2E tests, dogfood live browser journeys, and enforce verification-before-completion.
 reads:
   - "specs/*/spec.md"
   - "specs/*/plan.md"
@@ -33,10 +34,11 @@ tools:
 doctrine:
   - superpowers-verification-before-completion
   - playwright-planner-generator-healer
+  - asd-ste100-voice
 references:
   - "checklists/release.md"
+  - "checklists/ui-gates.md"
 done_when:
-  - "Every Given/When/Then scenario in spec.md has a passing automated test or verified browser evidence"
-  - "Fresh test suite command executed in this turn with 0 failures (no cached/assumed green)"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "Every Given/When/Then scenario in spec.md has a passing automated test or live browser dogfooding evidence (including Computed DOM checks for UI)"
+  - "Fresh quiet test suite command executed in this turn with 0 failures (no cached/assumed green); kobean role verify qa exits 0"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

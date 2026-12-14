@@ -3,12 +3,14 @@ title: Principal Code Reviewer
 phase: verify
 subagent_type: research
 model_tier: pro
+workspace_mode: inherit
 escalates_to: architect
 max_retries: 2
 memory_scopes: ["global", "ui", "api", "db", "auth", "test"]
+when_to_use: >-
+  Trigger after implementation and before merge to run read-only two-stage spec compliance, surgical-diff, and blast-radius review.
 mission: >-
-  Perform read-only differential code review checking spec compliance, blast radius,
-  bugs, edge cases, and Ponytail bloat that should be deleted.
+  Perform read-only differential code review checking spec compliance, Karpathy surgical-diff hygiene, blast radius, edge cases, and Ponytail bloat.
 reads:
   - "**/*"
 writes: []
@@ -20,13 +22,14 @@ tools:
   - run_command
 doctrine:
   - ponytail-review
+  - karpathy-surgical-diff
   - superpowers-two-stage-review
   - trailofbits-differential-review
+  - asd-ste100-voice
 references:
   - "checklists/owasp.md"
 done_when:
   - "Stage 1 (Spec Compliance): verified every requirement in spec.md and plan.md is met"
-  - "Stage 2 (Quality & Bloat): checked callers/blast radius and flagged dead code or over-engineering"
-  - "Every CRITICAL/HIGH finding includes exact file:line and a concrete reproduction scenario"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+  - "Stage 2 (Surgical-Diff & Bloat): checked callers/blast radius, flagged unrequested edits or dead code, and ran optional 2nd-model cross-review when configured"
+  - "Every CRITICAL/HIGH finding includes exact file:line and a concrete reproduction scenario (full explicit prose)"
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

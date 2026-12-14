@@ -694,6 +694,7 @@ Atlas & Diagram Verification Commands:
 Architecture & Inspection Commands:
   skills [name]                 List all 10 entry skills or display a specific skill runbook
   roles [phase|name]            List all 24 specialist role contracts or inspect a specific role
+  roles export [opts]           Opt-in compile roles to .claude/agents, .codex/agents, or .gemini/agents
   playbooks [query]             Browse 10 step-by-step engineering playbooks
 
 Examples:
@@ -841,15 +842,17 @@ Skills:
 `);
   } else if (t === 'roles' || t === 'role') {
     console.log(`
-Command: kobean roles [phase|role-name]
+Command: kobean roles [phase|role-name|export]
 
 Summary:
-  Inspect the 24 specialist role contracts with declared write paths, tools, and gates.
+  Inspect the 24 specialist role contracts or opt-in export selected roles as native host subagents.
 
 Usage:
-  bunx kobean-skills roles               List all 24 roles organized by lifecycle phase
-  bunx kobean-skills roles <phase>       Filter roles by phase (discover, document, spec, plan, build, verify, ship)
-  bunx kobean-skills role <name>         View the YAML contract for a role (e.g. atlas-architect, backend)
+  bunx kobean-skills roles                          List all 24 roles organized by lifecycle phase
+  bunx kobean-skills roles <phase>                  Filter by phase (discover, document, spec, plan, design, build, debug, verify, ship)
+  bunx kobean-skills role <name>                    View the YAML contract for a role (e.g. atlas-architect, backend)
+  bunx kobean-skills roles export [--host all|claude|codex|gemini] [--roles r1,r2] [--dir .]
+                                                    Compile roles into native host agent files (0 passive tokens until exported)
 `);
   } else {
     console.log(`No dedicated manual page for '${topic}'. Run 'kobean help' to see all commands.`);
@@ -1815,12 +1818,14 @@ function runRoles(roleArg) {
       return;
     }
 
-    // Check if it's a phase filter
+    // Check if it's a phase filter (matches exact or compound phase like plan-build / build-ship)
+    const phaseQuery = roleArg.toLowerCase();
     const phaseRoles = [];
     for (const f of roleFiles) {
       const content = fs.readFileSync(path.join(rolesDir, f), 'utf-8');
       const phaseMatch = content.match(/^phase:\s*(\S+)/m);
-      if (phaseMatch && phaseMatch[1].toLowerCase() === roleArg.toLowerCase()) {
+      const rolePhase = phaseMatch ? phaseMatch[1].toLowerCase() : '';
+      if (rolePhase && (rolePhase === phaseQuery || rolePhase.split('-').includes(phaseQuery))) {
         const titleMatch = content.match(/^title:\s*(.+)/m);
         const missionMatch = content.match(/^mission:\s*>?-?\s*([\s\S]*?)(?:reads:|forbidden:)/m);
         phaseRoles.push({
@@ -1841,7 +1846,7 @@ function runRoles(roleArg) {
     }
 
     console.error(`[error] Role or phase '${roleArg}' not found.`);
-    console.log('Phases: discover, document, spec, plan, build, verify, ship');
+    console.log('Phases: discover, document, spec, plan, design, build, debug, verify, ship');
     process.exit(1);
   }
 
@@ -1879,7 +1884,187 @@ function runRoles(roleArg) {
   }
 
   console.log('To view the full YAML contract for any role:');
-  console.log('  bunx kobean-skills role <name>  (e.g., bunx kobean-skills role backend)\n');
+  console.log('  bunx kobean-skills role <name>  (e.g., bunx kobean-skills role backend)');
+  console.log('To export selected roles as native host subagents:');
+  console.log('  bunx kobean-skills roles export --host all --roles reviewer,security\n');
+}
+
+function parseRoleContract(content) {
+  const scalar = (key) => {
+    const m = content.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
+    return m ? m[1].trim().replace(/^["']|["']$/g, '') : '';
+  };
+  const block = (key) => {
+    const m = content.match(new RegExp(`^${key}:\\s*>?-?\\s*\\n((?:  .+\\n?)+)`, 'm'));
+    if (m) return m[1].replace(/\s+/g, ' ').trim();
+    return scalar(key);
+  };
+  return {
+    name: scalar('name'),
+    title: scalar('title'),
+    phase: scalar('phase'),
+    subagentType: scalar('subagent_type') || 'self',
+    modelTier: scalar('model_tier') || 'pro',
+    workspaceMode: scalar('workspace_mode') || 'inherit',
+    escalatesTo: scalar('escalates_to') || 'architect',
+    maxRetries: Number(scalar('max_retries') || '2'),
+    whenToUse: block('when_to_use'),
+    mission: block('mission'),
+    reads: parseYamlListSection(content, 'reads'),
+    writes: parseYamlListSection(content, 'writes'),
+    forbidden: parseYamlListSection(content, 'forbidden'),
+    tools: parseYamlListSection(content, 'tools'),
+    doctrine: parseYamlListSection(content, 'doctrine'),
+    references: parseYamlListSection(content, 'references'),
+    doneWhen: parseYamlListSection(content, 'done_when')
+  };
+}
+
+function buildRolePromptBody(r) {
+  const lines = [
+    `# ${r.title} (\`${r.name}\`)`,
+    '',
+    `Mission: ${r.mission}`,
+    '',
+    `- **Phase:** \`${r.phase}\` | **Mode:** \`${r.subagentType}\` | **Workspace:** \`${r.workspaceMode}\` | **Escalates To:** \`${r.escalatesTo}\` (max_retries: ${r.maxRetries})`,
+    `- **Reads:** ${r.reads.map((x) => `\`${x}\``).join(', ') || 'none'}`,
+    `- **Writes:** ${r.writes.length ? r.writes.map((x) => `\`${x}\``).join(', ') : 'NONE (strictly read-only)'}`,
+    `- **Forbidden:** ${r.forbidden.map((x) => `\`${x}\``).join(', ') || 'none'}`,
+    r.references.length ? `- **References:** ${r.references.map((x) => `\`references/${x}\``).join(', ')}` : null,
+    '',
+    '## Done When',
+    ...r.doneWhen.map((d) => `- ${d}`),
+    '',
+    '## Required Output',
+    'Return a fenced 8-field `# <kobean-handoff v="2">` YAML packet (`status`, `role`, `bead`, `input_hash`, `files_touched`, `verification`, `next_role`, `skipped_and_risk`).'
+  ].filter((l) => l !== null);
+  return lines.join('\n');
+}
+
+function runRolesExport(exportArgs) {
+  let host = 'all';
+  let targetDirArg = '.';
+  let roleFilter = null;
+  const jsonOutput = exportArgs.includes('--json');
+
+  for (let i = 0; i < exportArgs.length; i++) {
+    const a = exportArgs[i];
+    if (a === '--host' && exportArgs[i + 1]) {
+      host = exportArgs[++i].toLowerCase();
+    } else if (a === '--roles' && exportArgs[i + 1]) {
+      roleFilter = exportArgs[++i].split(',').map((s) => s.trim()).filter(Boolean);
+    } else if (a === '--dir' && exportArgs[i + 1]) {
+      targetDirArg = exportArgs[++i];
+    }
+  }
+
+  const validHosts = new Set(['all', 'claude', 'codex', 'gemini']);
+  if (!validHosts.has(host)) {
+    console.error(`[error] Invalid --host '${host}'. Use claude, codex, gemini, or all.`);
+    process.exit(2);
+  }
+
+  const rolesDir = fs.existsSync(path.join(PKG_ROOT, 'roles'))
+    ? path.join(PKG_ROOT, 'roles')
+    : path.join(process.cwd(), '.kobean', 'roles');
+  if (!fs.existsSync(rolesDir)) {
+    console.error('[error] Could not locate roles directory.');
+    process.exit(1);
+  }
+
+  const allRoleFiles = fs.readdirSync(rolesDir).filter((f) => f.endsWith('.yaml')).sort();
+  const available = new Set(allRoleFiles.map((f) => f.replace(/\.yaml$/, '')));
+  const selected = roleFilter ? roleFilter : Array.from(available);
+
+  for (const name of selected) {
+    if (!available.has(name)) {
+      console.error(`[error] Unknown role '${name}'. Run 'kobean roles' to list valid names.`);
+      process.exit(2);
+    }
+  }
+
+  const targetDir = path.resolve(process.cwd(), targetDirArg);
+  const hosts = host === 'all' ? ['claude', 'codex', 'gemini'] : [host];
+  const claudeModelMap = { pro: 'opus', flash: 'sonnet', flash_lite: 'haiku' };
+  const effortMap = { pro: 'high', flash: 'medium', flash_lite: 'low' };
+  const written = [];
+
+  for (const name of selected) {
+    const raw = fs.readFileSync(path.join(rolesDir, `${name}.yaml`), 'utf-8');
+    const r = parseRoleContract(raw);
+    const agentId = `kb-${r.name}`;
+    const desc = (r.whenToUse || r.mission).replace(/"/g, '\\"');
+    const body = buildRolePromptBody(r);
+    const isReadOnly = r.subagentType === 'research';
+
+    if (hosts.includes('claude')) {
+      const outPath = path.join(targetDir, '.claude', 'agents', `${agentId}.md`);
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      const fm = [
+        '---',
+        `name: ${agentId}`,
+        `description: "${desc}"`,
+        `model: ${claudeModelMap[r.modelTier] || 'sonnet'}`,
+        `effort: ${effortMap[r.modelTier] || 'medium'}`,
+        isReadOnly ? 'permissionMode: plan' : null,
+        isReadOnly ? 'tools: [Read, Grep, Glob, Bash]' : 'tools: [Read, Write, Edit, Grep, Glob, Bash]',
+        isReadOnly ? 'disallowedTools: [Write, Edit]' : null,
+        r.workspaceMode === 'share' ? 'isolation: worktree' : null,
+        '---',
+        '',
+        body,
+        ''
+      ].filter((l) => l !== null).join('\n');
+      fs.writeFileSync(outPath, fm, 'utf-8');
+      written.push(path.relative(targetDir, outPath));
+    }
+
+    if (hosts.includes('codex')) {
+      const outPath = path.join(targetDir, '.codex', 'agents', `${agentId}.toml`);
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      const tomlEsc = (s) => s.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      const tomlBody = body.replace(/"""/g, '\\"\\"\\"');
+      const toml = [
+        `name = "${tomlEsc(agentId)}"`,
+        `description = "${tomlEsc(r.whenToUse || r.mission)}"`,
+        `reasoning_effort = "${effortMap[r.modelTier] || 'medium'}"`,
+        `developer_instructions = """`,
+        tomlBody,
+        `"""`,
+        ''
+      ].join('\n');
+      fs.writeFileSync(outPath, toml, 'utf-8');
+      written.push(path.relative(targetDir, outPath));
+    }
+
+    if (hosts.includes('gemini')) {
+      const outPath = path.join(targetDir, '.gemini', 'agents', `${agentId}.md`);
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      const geminiTools = isReadOnly
+        ? '[read_file, run_command]'
+        : '[read_file, write_file, edit_file, run_command]';
+      const md = [
+        '---',
+        `name: ${agentId}`,
+        `description: "${desc}"`,
+        `tools: ${geminiTools}`,
+        '---',
+        '',
+        body,
+        ''
+      ].join('\n');
+      fs.writeFileSync(outPath, md, 'utf-8');
+      written.push(path.relative(targetDir, outPath));
+    }
+  }
+
+  if (jsonOutput) {
+    console.log(JSON.stringify({ status: 'ok', hosts, roles: selected, filesWritten: written.length, files: written }, null, 2));
+    return;
+  }
+
+  console.log(`[ok] Exported ${selected.length} role(s) across [${hosts.join(', ')}] (${written.length} files written).`);
+  console.log('     Note: Native host agents add passive tokens per exported role; export only the roles you invoke frequently.');
 }
 
 function runPlaybooks(query) {
@@ -3749,6 +3934,8 @@ switch (command) {
   case 'role':
     if (args[1] === 'verify' || args[1] === 'check') {
       runRoleVerify(args.slice(2));
+    } else if (args[1] === 'export') {
+      runRolesExport(args.slice(2));
     } else {
       runRoles(args[1]);
     }

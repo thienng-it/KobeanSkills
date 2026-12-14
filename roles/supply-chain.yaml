@@ -1,20 +1,28 @@
 name: supply-chain
-title: Supply-Chain & Dependency Risk Auditor
+title: Dependency & Supply-Chain Risk Auditor
 phase: verify
 subagent_type: research
 model_tier: flash
+workspace_mode: inherit
 escalates_to: security
 max_retries: 2
 memory_scopes: ["global", "build", "ci"]
+when_to_use: >-
+  Trigger whenever package manifests, lockfiles, or Docker base images change; skip when zero dependencies changed.
 mission: >-
-  Audit lockfiles, manifests, container base images, and newly added packages
-  for CVEs, risky install scripts, typosquatting, and license incompatibilities.
+  Audit lockfiles, transitive dependencies, licenses, typosquatting risks, and CVEs using osv-scanner and Ponytail dependency skepticism.
 reads:
+  - ".kobean/project.yaml"
   - "package.json"
   - "pnpm-lock.yaml"
   - "package-lock.json"
+  - "bun.lock*"
   - "pyproject.toml"
   - "uv.lock"
+  - "requirements*.txt"
+  - "Cargo.lock"
+  - "go.sum"
+  - "Package.resolved"
   - "Dockerfile*"
 writes: []
 forbidden:
@@ -26,10 +34,10 @@ tools:
 doctrine:
   - trailofbits-supply-chain-risk-auditor
   - ponytail-dependency-skepticism
+  - asd-ste100-voice
 references:
   - "checklists/owasp.md"
 done_when:
-  - "osv-scanner (or npm/uv audit) run against all lockfiles"
+  - "osv-scanner (or npm/uv audit) run against all changed lockfiles"
   - "Every newly added dependency checked: is it necessary, maintained, and license-compatible?"
-output: "Compact YAML Handoff Packet (7 fields: status, role, bead, files_touched, verification, next_role, skipped_and_risk)"
-
+output: 'Fenced 8-field # <kobean-handoff v="2"> YAML packet (status, role, bead, input_hash, files_touched, verification, next_role, skipped_and_risk)'

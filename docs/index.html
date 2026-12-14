@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,84 +9,91 @@
       try {
         var stored = localStorage.getItem('kobean-theme');
         var meta = document.querySelector('meta[name="color-scheme"]');
-        var sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         var theme = (stored === 'light' || stored === 'dark') ? stored : sys;
         if (meta) meta.content = theme;
         document.documentElement.setAttribute('data-theme', theme);
       } catch (_) {}
     })();
   </script>
-  <title>KobeanSkills v0.4 — Autonomous AI Engineering Organization</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23D97706%22/><text y=%2268%22 x=%2250%22 text-anchor=%22middle%22 font-family=%22system-ui,-apple-system,sans-serif%22 font-size=%2256%22 font-weight=%22800%22 fill=%22%23FFFFFF%22>K</text></svg>">
+  <title>KobeanSkills v0.4 — One Folder. Your Entire AI Engineering Team.</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23B45309%22/><text y=%2268%22 x=%2250%22 text-anchor=%22middle%22 font-family=%22-apple-system,system-ui,sans-serif%22 font-size=%2256%22 font-weight=%22800%22 fill=%22%23FFFFFF%22>K</text></svg>">
   <style>
     /* ============================================================
-       DESIGN.md — Minimalist Precision + Restrained GPU Motion
+       DESIGN.md — Apple-Inspired Minimalist Precision + GPU Motion
        ============================================================ */
     :root {
       color-scheme: light dark;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --rail: 1080px;
-      --r-outer: 14px;
-      --r-inner: 8px;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --rail: 1120px;
+      --r-card: 22px;
+      --r-inner: 14px;
+      --r-ctrl: 10px;
       --r-pill: 9999px;
     }
 
     :root[data-theme="light"] {
-      --bg: #FAF9F6;
+      --bg: #FBFBFD;
       --surface: #FFFFFF;
-      --surface-2: #F3F1EC;
-      --header-bg: rgba(250, 249, 246, 0.84);
-      --dot: rgba(17, 19, 21, 0.08);
-      --border: rgba(17, 19, 21, 0.09);
-      --border-strong: rgba(17, 19, 21, 0.18);
-      --ink: #111315;
-      --ink-2: #4B525C;
-      --ink-3: #6B7280;
+      --surface-2: #F5F5F7;
+      --surface-glass: rgba(251, 251, 253, 0.78);
+      --border: rgba(29, 29, 31, 0.08);
+      --border-strong: rgba(29, 29, 31, 0.16);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --dot: rgba(29, 29, 31, 0.06);
+      --ink: #1D1D1F;
+      --ink-2: #515154;
+      --ink-3: #6E6E73;
       --accent: #B45309;
-      --accent-soft: rgba(180, 83, 9, 0.10);
+      --accent-soft: rgba(180, 83, 9, 0.09);
+      --accent-glow: rgba(245, 158, 11, 0.14);
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.10);
-      --info: #0284C7;
-      --info-soft: rgba(2, 132, 199, 0.10);
+      --info: #0071E3;
+      --info-soft: rgba(0, 113, 227, 0.10);
       --danger: #DC2626;
       --danger-soft: rgba(220, 38, 38, 0.10);
-      --code-bg: #11141A;
-      --code-ink: #F3F4F6;
-      --code-dim: #8A93A2;
-      --shadow-sm: 0 1px 2px rgba(17, 19, 21, 0.04);
-      --shadow-float: 0 20px 50px rgba(17, 19, 21, 0.16);
+      --code-bg: #111216;
+      --code-ink: #F5F5F7;
+      --code-dim: #8E8E93;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-stage: 0 24px 64px rgba(0, 0, 0, 0.09), 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-float: 0 28px 70px rgba(0, 0, 0, 0.18);
     }
 
     :root[data-theme="dark"] {
-      --bg: #0B0D10;
-      --surface: #11141A;
-      --surface-2: #161B23;
-      --header-bg: rgba(11, 13, 16, 0.84);
-      --dot: rgba(255, 255, 255, 0.07);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --ink: #F3F4F6;
-      --ink-2: #A1A8B3;
-      --ink-3: #757D8A;
+      --bg: #000000;
+      --surface: #141519;
+      --surface-2: #1C1D22;
+      --surface-glass: rgba(10, 10, 12, 0.76);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --dot: rgba(255, 255, 255, 0.06);
+      --ink: #F5F5F7;
+      --ink-2: #A1A1A6;
+      --ink-3: #86868B;
       --accent: #F59E0B;
-      --accent-soft: rgba(245, 158, 11, 0.13);
-      --ok: #10B981;
-      --ok-soft: rgba(16, 185, 129, 0.13);
-      --info: #38BDF8;
-      --info-soft: rgba(56, 189, 248, 0.13);
-      --danger: #F43F5E;
-      --danger-soft: rgba(244, 63, 94, 0.13);
-      --code-bg: #07090C;
-      --code-ink: #F3F4F6;
-      --code-dim: #7F8897;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-glow: rgba(245, 158, 11, 0.12);
+      --ok: #30D158;
+      --ok-soft: rgba(48, 209, 88, 0.14);
+      --info: #0A84FF;
+      --info-soft: rgba(10, 132, 255, 0.14);
+      --danger: #FF453A;
+      --danger-soft: rgba(255, 69, 58, 0.14);
+      --code-bg: #0A0B0E;
+      --code-ink: #F5F5F7;
+      --code-dim: #8E8E93;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-stage: 0 32px 80px rgba(0, 0, 0, 0.65);
+      --shadow-float: 0 32px 80px rgba(0, 0, 0, 0.78);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 15px; }
+    html { scroll-behavior: smooth; font-size: 16px; }
 
     body {
       font-family: var(--sans);
@@ -94,15 +101,22 @@
       color: var(--ink);
       line-height: 1.55;
       min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    :root[data-theme="dark"] body {
-      background-image: radial-gradient(ellipse 80% 420px at 50% -80px, rgba(245, 158, 11, 0.085), transparent 72%);
-      background-repeat: no-repeat;
-    }
-    :root[data-theme="light"] body {
-      background-image: radial-gradient(ellipse 80% 420px at 50% -80px, rgba(180, 83, 9, 0.055), transparent 72%);
-      background-repeat: no-repeat;
+
+    /* Subtle Ambient Apple Hero Aura */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 540px;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 68% 360px at 50% -90px, var(--accent-glow), transparent 72%),
+        radial-gradient(ellipse 42% 240px at 80% 40px, var(--info-soft), transparent 70%);
     }
 
     .sr-only:where(:not(:focus-within, :active)) {
@@ -115,7 +129,7 @@
     .skip-link:focus {
       position: fixed; top: 12px; left: 12px; z-index: 300;
       width: auto; height: auto; overflow: visible; clip-path: none;
-      padding: 8px 14px; border-radius: var(--r-inner);
+      padding: 8px 16px; border-radius: var(--r-pill);
       background: var(--surface); color: var(--ink);
       border: 2px solid var(--accent); font-weight: 600; text-decoration: none;
     }
@@ -123,32 +137,45 @@
       outline: 2px solid var(--accent); outline-offset: 2px;
     }
 
-    .rail { width: 100%; max-width: var(--rail); margin: 0 auto; padding: 0 24px; }
+    .rail { width: 100%; max-width: var(--rail); margin: 0 auto; padding: 0 28px; }
 
-    /* Top Sticky Glass Header */
+    /* Top Reading Progress Hairline */
+    .scroll-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 200;
+      background: var(--accent); transform-origin: left center; transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    /* Apple Frosted Glass Sticky Navigation */
     header.topbar {
-      position: sticky; top: 0; z-index: 100; height: 60px;
-      background: var(--header-bg);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 100; height: 56px;
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
       display: flex; align-items: center;
     }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 680; letter-spacing: -0.02em; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+      color: var(--ink); font-weight: 650; font-size: 15px; letter-spacing: -0.02em;
+    }
     .brand-mark {
-      width: 26px; height: 26px; border-radius: 7px; background: var(--accent); color: #FFFFFF;
-      display: grid; place-items: center; font-weight: 800; font-size: 13.5px;
+      width: 26px; height: 26px; border-radius: 7px;
+      background: linear-gradient(180deg, var(--accent), #92400E);
+      color: #FFFFFF; display: grid; place-items: center; font-weight: 800; font-size: 13px;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.28);
     }
     .ver-pill {
       font-family: var(--mono); font-size: 11px; font-weight: 600;
-      padding: 2px 7px; border-radius: var(--r-pill);
+      padding: 2px 8px; border-radius: var(--r-pill);
       background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums;
     }
-    nav.zoom-nav { display: flex; align-items: center; gap: 2px; }
+    nav.zoom-nav { display: flex; align-items: center; gap: 4px; }
     nav.zoom-nav a {
       text-decoration: none; color: var(--ink-2); font-size: 13px; font-weight: 500;
-      padding: 6px 11px; border-radius: var(--r-inner);
-      transition: color 130ms var(--ease), background-color 130ms var(--ease);
+      padding: 6px 12px; border-radius: var(--r-pill);
+      transition: color 180ms var(--ease), background-color 180ms var(--ease);
     }
     nav.zoom-nav a:hover, nav.zoom-nav a.active { color: var(--ink); background: var(--surface-2); }
     nav.zoom-nav a.active { font-weight: 600; }
@@ -156,381 +183,502 @@
     .top-actions { display: flex; align-items: center; gap: 8px; }
     .cmdk-trigger {
       display: inline-flex; align-items: center; gap: 10px;
-      height: 34px; padding: 0 10px; border-radius: var(--r-inner);
+      height: 34px; padding: 0 12px; border-radius: var(--r-pill);
       border: 1px solid var(--border); background: var(--surface); color: var(--ink-3);
       font-size: 12.5px; cursor: pointer;
-      transition: border-color 130ms var(--ease), color 130ms var(--ease), transform 110ms var(--ease);
+      transition: border-color 160ms var(--ease), color 160ms var(--ease), transform 140ms var(--ease);
     }
     .cmdk-trigger:hover { border-color: var(--border-strong); color: var(--ink); }
-    .cmdk-trigger:active { transform: scale(0.98); }
+    .cmdk-trigger:active { transform: scale(0.97); }
     kbd {
-      font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: 4px;
+      font-family: var(--mono); font-size: 10.5px; padding: 1px 6px; border-radius: 5px;
       background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-2);
     }
     .icon-btn {
-      width: 34px; height: 34px; border-radius: var(--r-inner);
+      width: 34px; height: 34px; border-radius: var(--r-pill);
       border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
       display: grid; place-items: center; cursor: pointer; text-decoration: none;
-      transition: transform 110ms var(--ease), color 130ms var(--ease), border-color 130ms var(--ease);
+      transition: transform 140ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
     }
     .icon-btn:hover { color: var(--ink); border-color: var(--border-strong); }
-    .icon-btn:active { transform: scale(0.97); }
+    .icon-btn:active { transform: scale(0.96); }
     .icon-btn svg { width: 15px; height: 15px; fill: currentColor; }
 
-    /* Sections & Concise Typography */
-    section.band { padding: 64px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 62px; }
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 540ms var(--ease), transform 540ms var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* Sections & Airy Apple Typography */
+    section.band { padding: 88px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 56px; }
     section.band:last-of-type { border-bottom: none; }
+    section.hero-band { padding: 76px 0 88px; }
 
-    .kicker {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-family: var(--mono); font-size: 11px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent);
-      margin-bottom: 10px;
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); padding: 5px 14px; border-radius: var(--r-pill);
+      margin-bottom: 18px; letter-spacing: -0.01em;
     }
-    .kicker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .eyebrow-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .hero-center {
+      text-align: center; display: flex; flex-direction: column; align-items: center;
+    }
     h1 {
-      font-size: clamp(32px, 4.4vw, 48px); line-height: 1.09; letter-spacing: -0.035em;
-      font-weight: 720; text-wrap: balance; max-width: 19ch;
+      font-size: clamp(38px, 5.6vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      text-wrap: balance;
+      max-width: 17ch;
     }
-    h2 {
-      font-size: clamp(22px, 2.5vw, 28px); line-height: 1.2; letter-spacing: -0.025em;
-      font-weight: 680; text-wrap: balance; margin-bottom: 6px;
+    .hero-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, #EA580C 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    h3 { font-size: 15px; line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; }
-    .sub { font-size: 15.5px; color: var(--ink-2); max-width: 56ch; text-wrap: pretty; margin-top: 10px; }
-    .sec-sub { font-size: 14.5px; color: var(--ink-2); max-width: 56ch; margin-bottom: 24px; }
-    code { font-family: var(--mono); font-size: 0.87em; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.48;
+      color: var(--ink-2);
+      max-width: 48ch;
+      text-wrap: pretty;
+      margin-top: 18px;
+      font-weight: 420;
+    }
 
-    [data-enter] { animation: fadeUp 300ms var(--ease) both; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Hero Row + Concentric Install Shell */
-    .hero-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    /* Centered Frosted Pill Install Bar */
     .install-shell {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-outer);
-      padding: 6px; width: 100%; max-width: 470px; box-shadow: var(--shadow-sm);
-    }
-    .tab-row { display: flex; gap: 4px; padding: 2px 2px 6px; }
-    .mini-tab {
-      font-family: var(--mono); font-size: 11.5px; font-weight: 500;
-      padding: 4px 9px; border-radius: 6px; border: 1px solid transparent;
-      background: transparent; color: var(--ink-3); cursor: pointer;
-      transition: color 130ms var(--ease), background-color 130ms var(--ease);
-    }
-    .mini-tab:hover { color: var(--ink); }
-    .mini-tab[aria-selected="true"] { background: var(--surface-2); color: var(--ink); border-color: var(--border); font-weight: 600; }
-    .cmd-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--code-bg); color: var(--code-ink); border-radius: var(--r-inner); padding: 10px 12px;
-    }
-    .cmd-bar pre { font-family: var(--mono); font-size: 12.5px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-    .cmd-bar pre::-webkit-scrollbar { display: none; }
-    .copy-btn {
-      flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.08); color: #FFFFFF;
-      cursor: pointer; transition: background-color 120ms var(--ease), transform 110ms var(--ease);
-    }
-    .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
-    .copy-btn:active { transform: scale(0.97); }
-
-    /* ============================================================
-       STAGE 1: INTERACTIVE ANIMATED SVG PIPELINE + LIVE TERMINAL
-       ============================================================ */
-    .stage-shell {
       margin-top: 28px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--r-outer);
+      border-radius: 18px;
+      padding: 6px;
+      width: 100%;
+      max-width: 560px;
+      box-shadow: var(--shadow-card), var(--specular);
+    }
+    .install-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 2px 6px 6px;
+    }
+    .tab-row { display: flex; gap: 4px; }
+    .mini-tab {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 550;
+      padding: 5px 10px; border-radius: var(--r-pill); border: 1px solid transparent;
+      background: transparent; color: var(--ink-3); cursor: pointer;
+      transition: color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .mini-tab:hover { color: var(--ink); }
+    .mini-tab[aria-selected="true"] {
+      background: var(--surface-2); color: var(--ink); border-color: var(--border); font-weight: 650;
+    }
+    .cmd-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--code-bg); color: var(--code-ink); border-radius: 12px; padding: 12px 14px;
+    }
+    .cmd-bar pre { font-family: var(--mono); font-size: 13px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .cmd-bar pre::-webkit-scrollbar { display: none; }
+    .copy-btn {
+      flex-shrink: 0; font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: var(--r-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
+      cursor: pointer; transition: background-color 140ms var(--ease), transform 130ms var(--ease);
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .copy-btn:active { transform: scale(0.96); }
+
+    .sec-head { margin-bottom: 36px; max-width: 58ch; }
+    .sec-head.center { text-align: center; margin-left: auto; margin-right: auto; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 650;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.4vw, 40px); line-height: 1.12; letter-spacing: -0.032em;
+      font-weight: 700; text-wrap: balance; margin-bottom: 10px;
+    }
+    h3 { font-size: 17px; line-height: 1.3; font-weight: 650; letter-spacing: -0.015em; }
+    .sec-sub { font-size: 16px; color: var(--ink-2); text-wrap: pretty; }
+    code { font-family: var(--mono); font-size: 0.86em; padding: 2px 6px; border-radius: 6px; background: var(--surface-2); }
+
+    /* ============================================================
+       STAGE 1: MACOS-STYLE LIVELY WORKFLOW SIMULATOR
+       ============================================================ */
+    .stage-shell {
+      margin-top: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-stage), var(--specular);
     }
-    .stage-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    .mac-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2);
     }
+    .mac-dots { display: flex; align-items: center; gap: 7px; }
+    .mac-dots span { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .mac-dots .d-r { background: #FF5F56; }
+    .mac-dots .d-y { background: #FFBD2E; }
+    .mac-dots .d-g { background: #27C93F; }
+
     .scenario-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .scen-btn {
       display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 12px; border-radius: var(--r-inner);
+      padding: 7px 14px; border-radius: var(--r-pill);
       border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
-      font-size: 12.5px; font-weight: 550; cursor: pointer;
-      transition: transform 110ms var(--ease), border-color 130ms var(--ease), color 130ms var(--ease), background-color 130ms var(--ease);
+      font-size: 13px; font-weight: 560; cursor: pointer;
+      transition: transform 140ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
     }
     .scen-btn:hover { color: var(--ink); border-color: var(--border-strong); }
     .scen-btn[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
-    .scen-btn:active { transform: scale(0.98); }
-    .scen-tier { font-family: var(--mono); font-size: 10.5px; opacity: 0.78; }
+    .scen-btn:active { transform: scale(0.96); }
+    .scen-tier { font-family: var(--mono); font-size: 10.5px; opacity: 0.72; }
 
-    .stage-body {
-      display: grid; grid-template-columns: 1.35fr 1fr;
+    .stage-controls { display: flex; align-items: center; gap: 6px; }
+    .stage-progress {
+      height: 2px; background: var(--border); overflow: hidden;
     }
+    .stage-progress-fill {
+      height: 100%; width: 100%; background: var(--accent);
+      transform-origin: left center; transform: scaleX(0);
+    }
+    .stage-progress-fill.running { animation: progressSweep 5.6s linear forwards; }
+    @keyframes progressSweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .stage-body { display: grid; grid-template-columns: 1.38fr 1fr; }
     .svg-canvas {
-      padding: 18px;
-      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
-      background-size: 18px 18px;
+      padding: 26px 22px;
+      background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
+      background-size: 20px 20px;
       border-right: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
-      min-height: 270px;
+      min-height: 300px;
     }
-    svg.flow-svg { width: 100%; height: auto; max-height: 250px; display: block; }
-    .svg-track { fill: none; stroke: var(--border-strong); stroke-width: 1.75; stroke-dasharray: 4 4; opacity: 0.45; transition: opacity 200ms var(--ease), stroke 200ms var(--ease); }
-    .svg-track.active { stroke: var(--accent); opacity: 1; stroke-width: 2.25; animation: dashFlow 900ms linear infinite; }
-    @keyframes dashFlow { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+    svg.flow-svg { width: 100%; height: auto; max-height: 270px; display: block; overflow: visible; }
+    .svg-track {
+      fill: none; stroke: var(--border-strong); stroke-width: 1.8;
+      stroke-dasharray: 5 5; opacity: 0.4;
+      transition: opacity 260ms var(--ease), stroke 260ms var(--ease);
+    }
+    .svg-track.active {
+      stroke: var(--accent); opacity: 1; stroke-width: 2.5;
+      animation: dashFlow 850ms linear infinite;
+    }
+    @keyframes dashFlow { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
 
-    .svg-node rect { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.25; transition: stroke 200ms var(--ease), fill 200ms var(--ease); }
-    .svg-node.dim { opacity: 0.34; }
-    .svg-node.active rect { stroke: var(--accent); stroke-width: 1.8; fill: var(--surface); }
-    .svg-node.done rect { stroke: var(--ok); stroke-width: 1.6; }
-    .svg-node text.n-title { fill: var(--ink); font-family: var(--sans); font-size: 11.5px; font-weight: 650; }
+    .svg-pulse { opacity: 0; fill: var(--accent); }
+    .svg-pulse.active { opacity: 1; }
+
+    .svg-node { transition: opacity 280ms var(--ease), transform 280ms var(--ease); }
+    .svg-node rect {
+      fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.25;
+      transition: stroke 240ms var(--ease), fill 240ms var(--ease);
+    }
+    .svg-node.dim { opacity: 0.28; }
+    .svg-node.active rect { stroke: var(--accent); stroke-width: 2; }
+    .svg-node.done rect { stroke: var(--ok); stroke-width: 2; }
+    .svg-node text.n-title { fill: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 650; }
     .svg-node text.n-sub { fill: var(--ink-3); font-family: var(--mono); font-size: 9.5px; }
 
     .live-term {
       background: var(--code-bg); color: var(--code-ink);
-      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
-      font-family: var(--mono); font-size: 12px; line-height: 1.65;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      font-family: var(--mono); font-size: 12.2px; line-height: 1.7;
     }
     .term-head {
       display: flex; align-items: center; justify-content: space-between;
-      color: var(--code-dim); font-size: 11px; padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 10px;
+      color: var(--code-dim); font-size: 11px; padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 12px;
     }
-    .term-dots { display: flex; gap: 5px; }
-    .term-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
-    .term-lines { min-height: 160px; white-space: pre-wrap; }
-    .t-line { opacity: 0; transform: translateY(4px); animation: lineIn 200ms var(--ease) forwards; }
+    .term-live-badge {
+      display: inline-flex; align-items: center; gap: 6px; color: #30D158; font-weight: 600;
+    }
+    .term-live-badge::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; background: #30D158;
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+    .term-lines { min-height: 175px; white-space: pre-wrap; }
+    .t-line { opacity: 0; transform: translateY(6px); animation: lineIn 260ms var(--ease) forwards; }
     @keyframes lineIn { to { opacity: 1; transform: translateY(0); } }
-    .t-ok { color: #34D399; }
+    .t-ok { color: #30D158; }
     .t-acc { color: #FBBF24; }
+    .t-info { color: #60A5FA; }
     .t-dim { color: var(--code-dim); }
 
     .metrics-strip {
       display: grid; grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--border); background: var(--surface);
     }
-    .m-cell { padding: 12px 16px; border-right: 1px solid var(--border); display: flex; align-items: baseline; gap: 8px; }
+    .m-cell {
+      padding: 16px 20px; border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 2px;
+    }
     .m-cell:last-child { border-right: none; }
-    .m-val { font-family: var(--mono); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .m-lbl { font-size: 12px; color: var(--ink-3); }
+    .m-val {
+      font-family: var(--sans); font-size: 24px; font-weight: 700;
+      letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+    }
+    .m-lbl { font-size: 12.5px; color: var(--ink-3); }
 
     /* ============================================================
-       STAGE 2 & 3: VISUAL SHOWCASES (UI DIFF + DUAL-LAYER PERSONAS)
+       STAGE 2: APPLE BENTO GALLERY (4 LIVELY PICTURES)
+       ============================================================ */
+    .bento-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+      margin-bottom: 32px;
+    }
+    .bento-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      box-shadow: var(--shadow-card), var(--specular);
+      transition: transform 240ms var(--ease), border-color 240ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .bento-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    }
+    .bento-visual {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--r-inner); padding: 18px;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 158px; overflow: hidden;
+    }
+    .bento-visual svg { width: 100%; max-width: 440px; height: auto; display: block; }
+    .bento-tag {
+      font-family: var(--mono); font-size: 11px; font-weight: 650;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .bento-desc { font-size: 14.5px; color: var(--ink-2); margin-top: 6px; }
+
+    /* Lively SVG Micro-Animations */
+    .anim-bar-shrink { transform-origin: left center; animation: barBreathe 4.5s var(--ease) infinite alternate; }
+    @keyframes barBreathe { 0% { transform: scaleX(1); } 100% { transform: scaleX(0.94); } }
+    .anim-float { animation: gentleFloat 3.8s ease-in-out infinite; }
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .anim-dash { stroke-dasharray: 4 4; animation: dashFlow 1.2s linear infinite; }
+    .anim-ring { transform-origin: center; animation: ringPulse 2.8s ease-out infinite; }
+    @keyframes ringPulse { 0% { transform: scale(0.92); opacity: 0.7; } 100% { transform: scale(1.18); opacity: 0; } }
+
+    .compare-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
+      overflow-x: auto; box-shadow: var(--shadow-card);
+    }
+    .compare-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .compare-tbl th, .compare-tbl td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+    .compare-tbl th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); background: var(--surface-2); }
+    .compare-tbl tr:last-child td { border-bottom: none; }
+    .compare-tbl td.col-win { background: var(--accent-soft); font-weight: 600; color: var(--ink); }
+    .compare-tbl th.col-win { background: var(--accent-soft); color: var(--accent); }
+
+    /* ============================================================
+       STAGE 3 & 4: UI CRAFT DIFF + PERSONAS
        ============================================================ */
     .seg-bar {
       display: inline-flex; flex-wrap: wrap; gap: 4px;
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 4px; margin-bottom: 18px;
+      border-radius: var(--r-pill); padding: 4px; margin-bottom: 22px;
     }
     .seg-btn {
-      font-size: 13px; font-weight: 550; padding: 6px 13px; border-radius: 7px;
+      font-size: 13.5px; font-weight: 560; padding: 7px 16px; border-radius: var(--r-pill);
       border: none; background: transparent; color: var(--ink-2); cursor: pointer;
-      transition: color 130ms var(--ease), background-color 130ms var(--ease), transform 110ms var(--ease);
+      transition: color 150ms var(--ease), background-color 150ms var(--ease), transform 130ms var(--ease);
     }
     .seg-btn:hover { color: var(--ink); }
-    .seg-btn[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); font-weight: 650; }
-    .seg-btn:active { transform: scale(0.98); }
+    .seg-btn[aria-selected="true"] {
+      background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); font-weight: 650;
+    }
+    .seg-btn:active { transform: scale(0.97); }
 
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--r-outer); padding: 20px;
+      border-radius: var(--r-card); padding: 24px; box-shadow: var(--shadow-card), var(--specular);
     }
     .badge {
       display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11px; font-weight: 600;
-      padding: 2px 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink);
+      padding: 3px 9px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink);
     }
     .badge-ok { background: var(--ok-soft); color: var(--ok); }
     .badge-accent { background: var(--accent-soft); color: var(--accent); }
     .badge-info { background: var(--info-soft); color: var(--info); }
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
 
-    /* Interactive UI Before/After Preview Stage */
     .preview-stage {
-      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
-      background-size: 16px 16px;
-      border: 1px solid var(--border); border-radius: var(--r-outer);
-      padding: 24px; display: flex; align-items: center; justify-content: center;
-      min-height: 230px;
+      background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
+      background-size: 18px 18px;
+      background-color: var(--surface-2);
+      border: 1px solid var(--border); border-radius: var(--r-card);
+      padding: 28px; display: flex; align-items: center; justify-content: center;
+      min-height: 260px;
     }
     .mock-card {
-      width: 100%; max-width: 340px; padding: 18px; border-radius: 14px;
-      transition: transform 220ms var(--ease), opacity 220ms var(--ease);
+      width: 100%; max-width: 350px; padding: 22px; border-radius: 18px;
+      animation: fadeScale 280ms var(--ease) both;
     }
+    @keyframes fadeScale { from { opacity: 0; transform: scale(0.96) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .mock-slop {
       background: linear-gradient(135deg, #3b0764, #1e1b4b); color: #f8fafc;
-      border: 2px solid #c084fc; box-shadow: 0 12px 32px rgba(192, 132, 252, 0.28);
+      border: 2px solid #c084fc; box-shadow: 0 14px 36px rgba(192, 132, 252, 0.28);
     }
     .mock-clean {
       background: var(--surface); color: var(--ink);
-      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border); box-shadow: var(--shadow-stage);
     }
-    .gate-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .gate-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
     .gate-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 12px; border-radius: var(--r-inner);
-      background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px;
+      padding: 11px 14px; border-radius: var(--r-inner);
+      background: var(--surface-2); border: 1px solid var(--border); font-size: 13px;
     }
 
-    /* Persona IDE Preview Frame */
+    /* Persona Preview Frame */
     .doc-frame {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--r-outer); overflow: hidden;
+      border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow-card), var(--specular);
     }
     .doc-frame-bar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border);
-      font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
+      padding: 12px 18px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 12px; color: var(--ink-3);
     }
-    .doc-frame-body { padding: 20px; min-height: 175px; }
-    .doc-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--ink-2); }
-    .doc-bullets li { display: flex; gap: 10px; }
+    .doc-frame-body { padding: 24px; min-height: 185px; }
+    .doc-bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: var(--ink-2); }
+    .doc-bullets li { display: flex; gap: 12px; }
     .doc-bullets li::before { content: "→"; color: var(--accent); font-family: var(--mono); font-weight: 700; }
     .doc-code {
       background: var(--code-bg); color: var(--code-ink); border-radius: var(--r-inner);
-      padding: 14px; font-family: var(--mono); font-size: 12px; line-height: 1.6; overflow-x: auto;
+      padding: 16px; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; overflow-x: auto;
     }
 
     /* ============================================================
-       STAGE 4: COMPACT SMALL PIECES EXPLORER + ANATOMY
+       STAGE 5 & 6: EXPLORER + SYMMETRIC 3x2 ANATOMY
        ============================================================ */
-    .explorer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .explorer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .search-box {
-      flex: 1; min-width: 220px; max-width: 360px; height: 36px; padding: 0 12px;
-      border-radius: var(--r-inner); border: 1px solid var(--border);
-      background: var(--surface); color: var(--ink); font-size: 13px;
+      flex: 1; min-width: 240px; max-width: 380px; height: 40px; padding: 0 16px;
+      border-radius: var(--r-pill); border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 14px;
     }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
     .chip {
-      font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: var(--r-pill);
+      font-size: 12.5px; font-weight: 550; padding: 5px 12px; border-radius: var(--r-pill);
       border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); cursor: pointer;
-      transition: background-color 120ms var(--ease), color 120ms var(--ease);
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
     }
     .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
 
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
     .mini-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-outer);
-      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-      transition: transform 150ms var(--ease), border-color 150ms var(--ease);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-card);
+      transition: transform 200ms var(--ease), border-color 200ms var(--ease);
     }
     @media (hover: hover) and (pointer: fine) {
       .mini-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
     }
     .mini-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .mini-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+    .mini-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.48; }
     .mini-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 6px; }
     .cmd-pill {
-      width: 100%; text-align: left; padding: 7px 9px; border-radius: var(--r-inner);
+      width: 100%; text-align: left; padding: 8px 11px; border-radius: var(--r-ctrl);
       border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
-      font-family: var(--mono); font-size: 11px; cursor: pointer;
+      font-family: var(--mono); font-size: 11.5px; cursor: pointer;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      transition: border-color 120ms var(--ease), transform 110ms var(--ease);
+      transition: border-color 140ms var(--ease), transform 130ms var(--ease);
     }
     .cmd-pill:hover { border-color: var(--border-strong); }
-    .cmd-pill:active { transform: scale(0.99); }
+    .cmd-pill:active { transform: scale(0.98); }
     .cmd-pill span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cmd-pill span:last-child { flex-shrink: 0; font-family: var(--sans); font-weight: 600; color: var(--accent); }
 
-    /* Why Choose KobeanSkills + Symmetric 3-Column Bento */
-    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
-    .why-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-outer);
-      padding: 20px; display: flex; flex-direction: column; gap: 12px;
-      transition: transform 160ms var(--ease), border-color 160ms var(--ease);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .why-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    }
-    .why-visual {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-inner);
-      padding: 12px; font-family: var(--mono); font-size: 11.5px; line-height: 1.55;
-    }
-    .why-metric {
-      font-family: var(--mono); font-size: 26px; font-weight: 750; letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums; color: var(--ink);
-    }
-    .why-metric span { color: var(--accent); }
-    .compare-wrap {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-outer);
-      overflow-x: auto;
-    }
-    .compare-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    .compare-tbl th, .compare-tbl td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
-    .compare-tbl th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); background: var(--surface-2); }
-    .compare-tbl tr:last-child td { border-bottom: none; }
-    .compare-tbl td.col-win { background: var(--accent-soft); font-weight: 600; color: var(--ink); }
-    .compare-tbl th.col-win { background: var(--accent-soft); color: var(--accent); }
-
-    /* Anatomy Strip — Strict Symmetric 3x2 Grid (Zero Orphan Rows) */
-    .anatomy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .anatomy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .anatomy-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-outer);
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      transition: transform 150ms var(--ease), border-color 150ms var(--ease);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      box-shadow: var(--shadow-card), var(--specular);
+      transition: transform 200ms var(--ease), border-color 200ms var(--ease);
     }
     @media (hover: hover) and (pointer: fine) {
-      .anatomy-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+      .anatomy-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
     }
     .anatomy-sample {
-      font-family: var(--mono); font-size: 11px; color: var(--ink-3);
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-inner);
-      padding: 8px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-ctrl);
+      padding: 9px 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    /* Native <dialog> Raycast-style ⌘K Command Palette */
+    /* Native <dialog> Spotlight-Style ⌘K Palette */
     dialog#cmdk {
-      margin: 12vh auto auto; padding: 0; width: min(600px, calc(100vw - 32px));
-      border: 1px solid var(--border-strong); border-radius: var(--r-outer);
+      margin: 12vh auto auto; padding: 0; width: min(620px, calc(100vw - 32px));
+      border: 1px solid var(--border-strong); border-radius: var(--r-card);
       background: var(--surface); color: var(--ink); box-shadow: var(--shadow-float);
       overflow: hidden;
     }
-    dialog#cmdk::backdrop { background: rgba(0, 0, 0, 0.48); backdrop-filter: blur(4px); }
-    .cmdk-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-    .cmdk-head input {
-      flex: 1; border: none; background: transparent; color: var(--ink); font-size: 14.5px;
-    }
+    dialog#cmdk::backdrop { background: rgba(0, 0, 0, 0.44); backdrop-filter: blur(8px); }
+    .cmdk-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .cmdk-head input { flex: 1; border: none; background: transparent; color: var(--ink); font-size: 15px; }
     .cmdk-head input:focus-visible { outline: none; }
     .cmdk-list { max-height: 360px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
     .cmdk-row {
-      width: 100%; text-align: left; padding: 9px 12px; border-radius: var(--r-inner);
+      width: 100%; text-align: left; padding: 10px 14px; border-radius: var(--r-ctrl);
       border: none; background: transparent; color: var(--ink); cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px;
     }
     .cmdk-row:hover, .cmdk-row.sel { background: var(--surface-2); }
     .cmdk-foot {
-      padding: 8px 14px; border-top: 1px solid var(--border); background: var(--surface-2);
-      font-size: 11.5px; color: var(--ink-3); display: flex; justify-content: space-between;
+      padding: 10px 16px; border-top: 1px solid var(--border); background: var(--surface-2);
+      font-size: 12px; color: var(--ink-3); display: flex; justify-content: space-between;
     }
 
-    footer.site-footer { padding: 32px 0 44px; font-size: 12.5px; color: var(--ink-3); }
+    footer.site-footer { padding: 40px 0 56px; font-size: 13px; color: var(--ink-3); }
     .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .footer-inner a { color: var(--ink-2); text-decoration: none; }
     .footer-inner a:hover { color: var(--ink); }
 
-    @media (max-width: 920px) {
-      .stage-body, .two-col { grid-template-columns: 1fr; }
-      .why-grid, .anatomy-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 960px) {
+      .stage-body, .two-col, .bento-grid { grid-template-columns: 1fr; }
+      .anatomy-grid { grid-template-columns: repeat(2, 1fr); }
       .svg-canvas { border-right: none; border-bottom: 1px solid var(--border); }
       .metrics-strip { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
       nav.zoom-nav { display: none; }
-      .why-grid, .anatomy-grid { grid-template-columns: 1fr; }
-      section.band { padding: 44px 0; }
-      .rail { padding: 0 16px; }
+      .anatomy-grid { grid-template-columns: 1fr; }
+      section.band { padding: 56px 0; }
+      section.hero-band { padding: 48px 0 56px; }
+      .rail { padding: 0 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important; scroll-behavior: auto !important;
       }
+      .reveal { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
 <body>
+  <div id="scroll-bar" class="scroll-bar" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <div id="live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Sticky Top Bar -->
+  <!-- Frosted Glass Top Bar -->
   <header class="topbar">
     <div class="rail topbar-inner">
       <a href="#big-picture" class="brand">
@@ -540,8 +688,8 @@
       </a>
 
       <nav class="zoom-nav" aria-label="Page navigation">
-        <a href="#big-picture" class="active">Pipeline</a>
-        <a href="#why-kobean">Why Kobean</a>
+        <a href="#big-picture" class="active">Workflows</a>
+        <a href="#why-kobean">Highlights</a>
         <a href="#visual-craft">UI Craft</a>
         <a href="#personas">Personas</a>
         <a href="#explorer">Explorer</a>
@@ -565,23 +713,24 @@
 
   <main id="main-content" tabindex="-1">
     <!-- ============================================================
-         01 · BIG PICTURE: LIVE ANIMATED PIPELINE SIMULATOR
+         01 · HERO + AUTO-PLAYING LIVE WORKFLOW STAGE
          ============================================================ -->
-    <section id="big-picture" class="band">
-      <div class="rail" data-enter>
-        <div class="hero-top">
-          <div>
-            <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>01 · Big Picture</div>
-            <h1>An AI engineering org in one <code>.kobean/</code> folder.</h1>
-            <p class="sub">Auto-detects your stack, saves tokens with 3-tier routing, enforces <code>DESIGN.md</code> craft, and verifies every role with deterministic gates.</p>
-          </div>
+    <section id="big-picture" class="band hero-band">
+      <div class="rail">
+        <div class="hero-center reveal in">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>KobeanSkills v0.4 · Zero-Dependency Agent OS</div>
+          <h1>One folder. Your entire <span class="hero-accent">AI engineering team.</span></h1>
+          <p class="hero-sub">Drop <code>.kobean/</code> into any repo in 5 seconds. Save tokens, stop AI slop, lock sensitive folders, and ship self-proving pull requests.</p>
 
           <div class="install-shell">
-            <div class="tab-row" role="tablist" aria-label="Install method">
-              <button type="button" class="mini-tab" role="tab" aria-selected="true" onclick="setInstall('bunx', this)">bunx</button>
-              <button type="button" class="mini-tab" role="tab" aria-selected="false" onclick="setInstall('npx', this)">npx</button>
-              <button type="button" class="mini-tab" role="tab" aria-selected="false" onclick="setInstall('curl', this)">curl</button>
-              <button type="button" class="mini-tab" role="tab" aria-selected="false" onclick="setInstall('docker', this)">docker</button>
+            <div class="install-top">
+              <div class="tab-row" role="tablist" aria-label="Install method">
+                <button type="button" class="mini-tab" role="tab" aria-selected="true" onclick="setInstall('bunx', this)">bunx</button>
+                <button type="button" class="mini-tab" role="tab" aria-selected="false" onclick="setInstall('npx', this)">npx</button>
+                <button type="button" class="mini-tab" role="tab" aria-selected="false" onclick="setInstall('curl', this)">curl</button>
+                <button type="button" class="mini-tab" role="tab" aria-selected="false" onclick="setInstall('docker', this)">docker</button>
+              </div>
+              <span style="font-size:11.5px; color:var(--ink-3); font-family:var(--mono);">Antigravity · Claude · Codex</span>
             </div>
             <div class="cmd-bar">
               <pre><span id="install-cmd">bunx github:thienng-it/KobeanSkills init</span></pre>
@@ -590,72 +739,102 @@
           </div>
         </div>
 
-        <!-- Live Animated Pipeline Stage -->
-        <div class="stage-shell">
-          <div class="stage-toolbar">
-            <div class="scenario-pills" role="tablist" aria-label="Simulate a prompt">
-              <button type="button" class="scen-btn" role="tab" aria-selected="true" onclick="runSim('micro', this)">
-                <span>Fix 1-line bug</span><span class="scen-tier">Micro · ~300t</span>
+        <!-- macOS-Style Live Animated Workflow Stage -->
+        <div class="stage-shell reveal in">
+          <div class="mac-bar">
+            <div class="mac-dots" aria-hidden="true">
+              <span class="d-r"></span><span class="d-y"></span><span class="d-g"></span>
+            </div>
+
+            <div class="scenario-pills" role="tablist" aria-label="Watch a live workflow">
+              <button type="button" class="scen-btn" role="tab" aria-selected="true" onclick="userSelectSim('micro', this)">
+                <span>Fix a bug</span><span class="scen-tier">310t</span>
               </button>
-              <button type="button" class="scen-btn" role="tab" aria-selected="false" onclick="runSim('ui', this)">
-                <span>Design Dashboard</span><span class="scen-tier">Standard · kb-ui</span>
+              <button type="button" class="scen-btn" role="tab" aria-selected="false" onclick="userSelectSim('ui', this)">
+                <span>Design UI</span><span class="scen-tier">kb-ui</span>
               </button>
-              <button type="button" class="scen-btn" role="tab" aria-selected="false" onclick="runSim('deep', this)">
-                <span>Build Invite Auth</span><span class="scen-tier">Deep · Parallel</span>
+              <button type="button" class="scen-btn" role="tab" aria-selected="false" onclick="userSelectSim('deep', this)">
+                <span>Build Feature</span><span class="scen-tier">Waves</span>
+              </button>
+              <button type="button" class="scen-btn" role="tab" aria-selected="false" onclick="userSelectSim('atlas', this)">
+                <span>Diagnose Repo</span><span class="scen-tier">Atlas</span>
               </button>
             </div>
-            <button type="button" class="mini-tab" onclick="runSim(activeSim)" aria-label="Replay animation">↻ Replay</button>
+
+            <div class="stage-controls">
+              <button type="button" id="autoplay-btn" class="mini-tab" onclick="toggleAutoplay()" aria-pressed="true">Pause</button>
+              <button type="button" class="mini-tab" onclick="runSim(activeSim)" aria-label="Replay animation">↻ Replay</button>
+            </div>
           </div>
+          <div class="stage-progress" aria-hidden="true"><div id="stage-progress-fill" class="stage-progress-fill"></div></div>
 
           <div class="stage-body">
-            <!-- Dynamic SVG Topology -->
+            <!-- Dynamic SVG Topology with Travelling Signal Dots -->
             <div class="svg-canvas">
-              <svg class="flow-svg" viewBox="0 0 600 230" role="img" aria-label="Live animated KobeanSkills routing topology">
+              <svg id="flow-svg" class="flow-svg" viewBox="0 0 640 250" role="img" aria-label="Live animated KobeanSkills routing workflow">
+                <defs>
+                  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur" />
+                    <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                </defs>
                 <!-- Tracks -->
-                <path id="tr-in" class="svg-track" d="M 108 115 L 154 115" />
-                <path id="tr-micro" class="svg-track" d="M 248 115 C 290 115, 290 42, 336 42" />
-                <path id="tr-ui" class="svg-track" d="M 248 115 L 336 115" />
-                <path id="tr-deep" class="svg-track" d="M 248 115 C 290 115, 290 188, 336 188" />
-                <path id="tr-out-1" class="svg-track" d="M 454 42 C 482 42, 482 115, 502 115" />
-                <path id="tr-out-2" class="svg-track" d="M 454 115 L 502 115" />
-                <path id="tr-out-3" class="svg-track" d="M 454 188 C 482 188, 482 115, 502 115" />
+                <path id="tr-in" class="svg-track" d="M 112 125 L 160 125" />
+                <path id="tr-micro" class="svg-track" d="M 262 125 C 304 125, 304 34, 348 34" />
+                <path id="tr-ui" class="svg-track" d="M 262 125 C 304 125, 304 94, 348 94" />
+                <path id="tr-deep" class="svg-track" d="M 262 125 C 304 125, 304 156, 348 156" />
+                <path id="tr-atlas" class="svg-track" d="M 262 125 C 304 125, 304 216, 348 216" />
+
+                <path id="tr-out-1" class="svg-track" d="M 480 34 C 508 34, 508 125, 532 125" />
+                <path id="tr-out-2" class="svg-track" d="M 480 94 C 508 94, 508 125, 532 125" />
+                <path id="tr-out-3" class="svg-track" d="M 480 156 C 508 156, 508 125, 532 125" />
+                <path id="tr-out-4" class="svg-track" d="M 480 216 C 508 216, 508 125, 532 125" />
 
                 <!-- Nodes -->
                 <g id="n-prompt" class="svg-node">
-                  <rect x="12" y="88" width="96" height="54" rx="10" />
-                  <text class="n-title" x="60" y="112" text-anchor="middle">Prompt</text>
-                  <text class="n-sub" x="60" y="128" text-anchor="middle">Natural intent</text>
+                  <rect x="12" y="96" width="100" height="58" rx="14" />
+                  <text class="n-title" x="62" y="121" text-anchor="middle">You Ask</text>
+                  <text class="n-sub" x="62" y="138" text-anchor="middle">Plain English</text>
                 </g>
 
                 <g id="n-router" class="svg-node">
-                  <rect x="154" y="88" width="94" height="54" rx="10" />
-                  <text class="n-title" x="201" y="112" text-anchor="middle">kb-router</text>
-                  <text class="n-sub" x="201" y="128" text-anchor="middle">Token budget</text>
+                  <rect x="160" y="96" width="102" height="58" rx="14" />
+                  <text class="n-title" x="211" y="121" text-anchor="middle">kb-router</text>
+                  <text class="n-sub" x="211" y="138" text-anchor="middle">Smart budget</text>
                 </g>
 
                 <g id="n-micro" class="svg-node">
-                  <rect x="336" y="18" width="118" height="48" rx="10" />
-                  <text class="n-title" x="395" y="39" text-anchor="middle">Inline Fix</text>
-                  <text class="n-sub" x="395" y="54" text-anchor="middle">Skip spec · ~300t</text>
+                  <rect x="348" y="10" width="132" height="48" rx="12" />
+                  <text class="n-title" x="414" y="31" text-anchor="middle">Quick Inline Fix</text>
+                  <text class="n-sub" x="414" y="46" text-anchor="middle">Surgical diff · 310t</text>
                 </g>
 
                 <g id="n-ui" class="svg-node">
-                  <rect x="336" y="91" width="118" height="48" rx="10" />
-                  <text class="n-title" x="395" y="112" text-anchor="middle">kb-ui + DESIGN</text>
-                  <text class="n-sub" x="395" y="127" text-anchor="middle">Optical + ui check</text>
+                  <rect x="348" y="70" width="132" height="48" rx="12" />
+                  <text class="n-title" x="414" y="91" text-anchor="middle">kb-ui + DESIGN</text>
+                  <text class="n-sub" x="414" y="106" text-anchor="middle">Zero slop + DOM gate</text>
                 </g>
 
                 <g id="n-deep" class="svg-node">
-                  <rect x="336" y="164" width="118" height="48" rx="10" />
-                  <text class="n-title" x="395" y="185" text-anchor="middle">Parallel Roles</text>
-                  <text class="n-sub" x="395" y="200" text-anchor="middle">po · back · front</text>
+                  <rect x="348" y="132" width="132" height="48" rx="12" />
+                  <text class="n-title" x="414" y="153" text-anchor="middle">Parallel Waves</text>
+                  <text class="n-sub" x="414" y="168" text-anchor="middle">Spec · Back · Front</text>
+                </g>
+
+                <g id="n-atlas" class="svg-node">
+                  <rect x="348" y="192" width="132" height="48" rx="12" />
+                  <text class="n-title" x="414" y="213" text-anchor="middle">Editorial Atlas</text>
+                  <text class="n-sub" x="414" y="228" text-anchor="middle">Diagnose + 4px SVG</text>
                 </g>
 
                 <g id="n-gate" class="svg-node">
-                  <rect x="502" y="88" width="88" height="54" rx="10" />
-                  <text class="n-title" x="546" y="112" text-anchor="middle">Gates</text>
-                  <text class="n-sub" x="546" y="128" text-anchor="middle">PASS + mem</text>
+                  <rect x="532" y="96" width="96" height="58" rx="14" />
+                  <text class="n-title" x="580" y="121" text-anchor="middle">Verified</text>
+                  <text class="n-sub" x="580" y="138" text-anchor="middle">PR Receipt ✓</text>
                 </g>
+
+                <!-- Travelling Light Pulse -->
+                <circle id="pulse-dot" class="svg-pulse" r="5" cx="112" cy="125" filter="url(#softGlow)" />
               </svg>
             </div>
 
@@ -663,85 +842,160 @@
             <div class="live-term">
               <div>
                 <div class="term-head">
-                  <div class="term-dots"><span></span><span></span><span></span></div>
                   <span id="term-label">kobean live trace</span>
+                  <span class="term-live-badge">LIVE</span>
                 </div>
                 <div id="term-lines" class="term-lines"></div>
               </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); font-size:11px;">
-                <span class="t-dim">Antigravity · Claude · Codex</span>
-                <a href="./atlas/workflow-explainer.html" style="color:var(--accent); text-decoration:none; font-weight:600;">3-View Atlas &rarr;</a>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid rgba(255,255,255,0.08); font-size:11.5px;">
+                <span class="t-dim">Zero npm deps · Node 18+</span>
+                <a href="./atlas/workflow-explainer.html" style="color:#FBBF24; text-decoration:none; font-weight:600;">Open 3-View Atlas &rarr;</a>
               </div>
             </div>
           </div>
 
           <div class="metrics-strip">
-            <div class="m-cell"><span class="m-val">10</span><span class="m-lbl">Skills</span></div>
-            <div class="m-cell"><span class="m-val">24</span><span class="m-lbl">Isolated Roles</span></div>
-            <div class="m-cell"><span class="m-val">48</span><span class="m-lbl">MCP Connectors</span></div>
-            <div class="m-cell"><span class="m-val">&le; 1.8k</span><span class="m-lbl">Passive Token Cap</span></div>
+            <div class="m-cell"><span class="m-val">1,185t</span><span class="m-lbl">Passive startup cap (&le; 1.8k)</span></div>
+            <div class="m-cell"><span class="m-val">3.65&times;</span><span class="m-lbl">Leaner 2-tier memory recall</span></div>
+            <div class="m-cell"><span class="m-val">48</span><span class="m-lbl">Vetted MCP connectors</span></div>
+            <div class="m-cell"><span class="m-val">100%</span><span class="m-lbl">Shield, freeze &amp; eval pass rate</span></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         02 · WHY CHOOSE KOBEANSKILLS (REAL EXAMPLES + COMPARISON)
+         02 · FOUR LIVELY PICTURES (APPLE BENTO SHOWCASE)
          ============================================================ -->
     <section id="why-kobean" class="band">
       <div class="rail">
-        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>02 · Why KobeanSkills</div>
-        <h2>Built to replace fragile prompts and bloated rules.</h2>
-        <p class="sec-sub">Three everyday engineering problems solved out of the box—across Antigravity, Claude Code, Gemini CLI, and Codex.</p>
+        <div class="sec-head center reveal">
+          <div class="kicker">02 · Built Different</div>
+          <h2>Fast to start. Impossible to bluff.</h2>
+          <p class="sec-sub">Four real engineering problems solved visually—without background daemons or fragile prompt packs.</p>
+        </div>
 
-        <div class="why-grid">
-          <article class="why-card">
-            <div class="why-metric"><span>1,185</span> / 1,800t cap</div>
-            <h3>Zero passive skill bloat</h3>
-            <p class="mini-desc">CI-enforced <code>kobean budget</code> caps startup overhead while <code>memory index</code> cuts recall tokens <code>3.65&times;</code>.</p>
-            <div class="why-visual">
-              <div style="color:var(--ink-3);">300-skill packs: 9,200+ passive tokens</div>
-              <div style="color:var(--ok); font-weight:600;">Kobean v0.4: 1,185t · ASD-STE100 crisp</div>
+        <div class="bento-grid">
+          <!-- Picture 1: Passive Context-Bill Gauge -->
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-tag">Token Economy · kobean budget</div>
+              <h3 style="margin-top:6px;">87% less startup bloat than 300-skill packs.</h3>
+              <p class="bento-desc">Strictly 10 entry skills enforced by CI so your agent starts sharp and spends tokens on real code.</p>
+            </div>
+            <div class="bento-visual">
+              <svg viewBox="0 0 420 128" role="img" aria-label="Token budget comparison chart">
+                <text x="12" y="26" fill="var(--ink-3)" font-family="var(--sans)" font-size="12" font-weight="600">Typical 300-Skill Pack</text>
+                <text x="408" y="26" text-anchor="end" fill="var(--danger)" font-family="var(--mono)" font-size="12" font-weight="700">9,200 tokens</text>
+                <rect x="12" y="36" width="396" height="16" rx="8" fill="var(--danger-soft)" />
+                <rect class="anim-bar-shrink" x="12" y="36" width="372" height="16" rx="8" fill="var(--danger)" opacity="0.82" />
+
+                <text x="12" y="84" fill="var(--ink)" font-family="var(--sans)" font-size="12.5" font-weight="700">KobeanSkills v0.4 (10 Skills)</text>
+                <text x="408" y="84" text-anchor="end" fill="var(--ok)" font-family="var(--mono)" font-size="12.5" font-weight="700">1,185 / 1,800t ✓</text>
+                <rect x="12" y="94" width="396" height="18" rx="9" fill="var(--border)" />
+                <rect x="12" y="94" width="64" height="18" rx="9" fill="var(--ok)" />
+                <line x1="94" y1="90" x2="94" y2="116" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 2" />
+              </svg>
             </div>
           </article>
 
-          <article class="why-card">
-            <div class="why-metric"><span>1</span> folder · <span>4</span> agents</div>
-            <h3>Zero MCP &amp; rule drift</h3>
-            <p class="mini-desc">Edit <code>.kobean/mcp.json</code> once and sync 48 presets across Claude, Antigravity, Gemini CLI, and Codex TOML.</p>
-            <div class="why-visual">
-              <div style="color:var(--ink-3);">$ kobean mcp add headroom</div>
-              <div style="color:var(--ok); font-weight:600;">✓ Shield clean · Synced 4 agent configs</div>
+          <!-- Picture 2: AgentShield & Freeze Lock -->
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-tag">Security &amp; Boundaries · shield + freeze</div>
+              <h3 style="margin-top:6px;">Lock sensitive folders. Catch hidden injections.</h3>
+              <p class="bento-desc"><code>kobean freeze</code> overrides all 24 roles, and <code>kobean shield</code> scans MCPs &amp; rules offline.</p>
+            </div>
+            <div class="bento-visual">
+              <svg viewBox="0 0 420 128" role="img" aria-label="AgentShield and freeze lock diagram">
+                <circle class="anim-ring" cx="76" cy="64" r="36" fill="none" stroke="var(--ok)" stroke-width="2" />
+                <path class="anim-float" d="M76 26 L108 38 V66 C108 86 94 100 76 108 C58 100 44 86 44 66 V38 Z" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2.2" />
+                <path class="anim-float" d="M64 65 L73 74 L90 55" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+                <rect x="142" y="20" width="262" height="36" rx="10" fill="var(--surface)" stroke="var(--border-strong)" />
+                <text x="156" y="42" fill="var(--ink)" font-family="var(--mono)" font-size="11.5">migrations/locked/**</text>
+                <rect x="330" y="28" width="64" height="20" rx="10" fill="var(--danger-soft)" />
+                <text x="362" y="42" text-anchor="middle" fill="var(--danger)" font-family="var(--mono)" font-size="10" font-weight="700">FROZEN</text>
+
+                <rect x="142" y="70" width="262" height="36" rx="10" fill="var(--surface)" stroke="var(--border-strong)" />
+                <text x="156" y="92" fill="var(--ink)" font-family="var(--mono)" font-size="11.5">SHIELD-INJ · EXEC · SEC</text>
+                <rect x="340" y="78" width="54" height="20" rx="10" fill="var(--ok-soft)" />
+                <text x="367" y="92" text-anchor="middle" fill="var(--ok)" font-family="var(--mono)" font-size="10" font-weight="700">0 HITS</text>
+              </svg>
             </div>
           </article>
 
-          <article class="why-card">
-            <div class="why-metric"><span>100%</span> verifiable gates</div>
-            <h3>Shield, freeze &amp; PR receipts</h3>
-            <p class="mini-desc"><code>kobean shield</code> catches prompt injection, <code>freeze</code> locks paths across all 24 roles, and <code>pr-receipt</code> binds proofs to <code>HEAD</code>.</p>
-            <div class="why-visual">
-              <div style="color:var(--danger);">✗ frontend touched frozen migrations/</div>
-              <div style="color:var(--ok); font-weight:600;">✓ Blocked · PR Receipt VERIFIED (4/4 evals)</div>
+          <!-- Picture 3: 4-Agent Sync Hub -->
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-tag">Universal Sync · 1 Folder → 4 Agents</div>
+              <h3 style="margin-top:6px;">Configure once. Run on every AI IDE.</h3>
+              <p class="bento-desc">One <code>.kobean/mcp.json</code> compiles instantly into Antigravity, Claude Code, Gemini CLI, and Codex TOML.</p>
+            </div>
+            <div class="bento-visual">
+              <svg viewBox="0 0 420 128" role="img" aria-label="4-agent MCP sync hub">
+                <path class="anim-dash" d="M 142 64 C 195 64, 215 24, 272 24" fill="none" stroke="var(--accent)" stroke-width="2" />
+                <path class="anim-dash" d="M 142 64 C 195 64, 215 50, 272 50" fill="none" stroke="var(--info)" stroke-width="2" />
+                <path class="anim-dash" d="M 142 64 C 195 64, 215 78, 272 78" fill="none" stroke="var(--ok)" stroke-width="2" />
+                <path class="anim-dash" d="M 142 64 C 195 64, 215 104, 272 104" fill="none" stroke="var(--accent)" stroke-width="2" />
+
+                <rect x="14" y="38" width="128" height="52" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+                <text x="78" y="61" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="12" font-weight="700">.kobean/</text>
+                <text x="78" y="78" text-anchor="middle" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">48 MCP Presets</text>
+
+                <rect x="272" y="12" width="134" height="23" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+                <text x="339" y="27" text-anchor="middle" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="600">Antigravity</text>
+
+                <rect x="272" y="39" width="134" height="23" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+                <text x="339" y="54" text-anchor="middle" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="600">Claude Code</text>
+
+                <rect x="272" y="66" width="134" height="23" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+                <text x="339" y="81" text-anchor="middle" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="600">Gemini CLI</text>
+
+                <rect x="272" y="93" width="134" height="23" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+                <text x="339" y="108" text-anchor="middle" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="600">OpenAI Codex</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Picture 4: Commit-Bound PR Evidence Receipt -->
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-tag">Self-Proving PRs · kobean pr-receipt</div>
+              <h3 style="margin-top:6px;">Every pull request carries its own proof.</h3>
+              <p class="bento-desc">Cryptographically binds <code>HEAD</code> SHA, test results, budget, shield, and evals right into the PR body.</p>
+            </div>
+            <div class="bento-visual">
+              <svg viewBox="0 0 420 128" role="img" aria-label="Commit-bound PR evidence receipt card">
+                <rect x="18" y="12" width="384" height="104" rx="14" fill="var(--surface)" stroke="var(--border-strong)" />
+                <text x="34" y="36" fill="var(--ink)" font-family="var(--sans)" font-size="13" font-weight="700">PR Evidence Receipt</text>
+                <rect x="304" y="21" width="84" height="22" rx="11" fill="var(--ok-soft)" />
+                <text x="346" y="36" text-anchor="middle" fill="var(--ok)" font-family="var(--mono)" font-size="10.5" font-weight="700">VERIFIED</text>
+                <line x1="34" y1="50" x2="386" y2="50" stroke="var(--border)" />
+
+                <text x="34" y="72" fill="var(--ink-3)" font-family="var(--mono)" font-size="11">HEAD 06662c7 · sha256:8e16dc97...</text>
+                <text x="34" y="96" fill="var(--ok)" font-family="var(--mono)" font-size="11.5" font-weight="600">✓ budget  ✓ shield  ✓ 16/16 tests  ✓ 4/4 evals</text>
+              </svg>
             </div>
           </article>
         </div>
 
-        <div class="compare-wrap">
+        <div class="compare-wrap reveal">
           <table class="compare-tbl">
             <thead>
               <tr>
-                <th>Capability</th>
-                <th>Raw CLAUDE.md / Prompts</th>
-                <th>Scattered Skill Packs</th>
+                <th>What Matters</th>
+                <th>Raw Prompts</th>
+                <th>Huge Skill Packs</th>
                 <th class="col-win">KobeanSkills v0.4</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>Passive Context Budget</strong></td><td>Unbounded drift</td><td>5,000–12,000t startup tax</td><td class="col-win">CI-capped <code>kobean budget</code> (1,185 / 1,800t)</td></tr>
-              <tr><td><strong>Trust, Shield &amp; Freeze Locks</strong></td><td>Honor system</td><td>Prompt-only hints</td><td class="col-win"><code>kobean shield</code> + <code>freeze</code> + <code>role verify</code></td></tr>
-              <tr><td><strong>Minimalist UI &amp; Editorial SVG</strong></td><td>Generic AI slop</td><td>Static prompts only</td><td class="col-win"><code>DESIGN.md</code> + DOM gate + <code>ATLAS-SVG-*</code> lint</td></tr>
-              <tr><td><strong>Glossary &amp; 2-Tier Memory</strong></td><td>2,000-line messy file</td><td>Heavy SQLite daemons</td><td class="col-win"><code>glossary:</code> + <code>memory index</code> (3.65&times; leaner, 0 daemons)</td></tr>
-              <tr><td><strong>Self-Proving PRs &amp; Evals</strong></td><td>Unchecked checkboxes</td><td>Unmeasured skills</td><td class="col-win">Commit-bound <code>pr-receipt</code> + <code>npm run eval</code> (4/4)</td></tr>
+              <tr><td><strong>Startup Token Cost</strong></td><td>Grows messy fast</td><td>5,000–12,000t tax</td><td class="col-win">CI-capped <code>1,185 / 1,800t</code></td></tr>
+              <tr><td><strong>Safety &amp; Edit Locks</strong></td><td>Honor system</td><td>Prompt hints only</td><td class="col-win"><code>kobean shield</code> + <code>freeze</code> + <code>role verify</code></td></tr>
+              <tr><td><strong>Visual &amp; Diagram Quality</strong></td><td>Generic AI slop</td><td>Static tips</td><td class="col-win"><code>DESIGN.md</code> + DOM gate + <code>ATLAS-SVG-*</code></td></tr>
+              <tr><td><strong>Project Memory &amp; Terms</strong></td><td>Copy-paste walls</td><td>Heavy daemons</td><td class="col-win"><code>glossary</code> + <code>memory index</code> (<code>3.65&times;</code> leaner)</td></tr>
+              <tr><td><strong>PR Trust &amp; Upgrades</strong></td><td>Manual checkboxes</td><td>Wipes custom edits</td><td class="col-win"><code>pr-receipt</code> + upgrade-safe <code>init</code> · 0 deps</td></tr>
             </tbody>
           </table>
         </div>
@@ -749,20 +1003,22 @@
     </section>
 
     <!-- ============================================================
-         03 · VISUAL UI CRAFT: SHOW, DON'T TELL (SLOP VS DESIGN.MD)
+         03 · VISUAL UI CRAFT: BEFORE VS AFTER
          ============================================================ -->
     <section id="visual-craft" class="band">
       <div class="rail">
-        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>03 · Minimalist UI Craft</div>
-        <h2>Zero AI slop. Verified by <code>kobean ui check</code>.</h2>
-        <p class="sec-sub">Toggle the live preview to see how <code>DESIGN.md</code> and <code>optical-motion.md</code> transform generic LLM output.</p>
+        <div class="sec-head reveal">
+          <div class="kicker">03 · Minimalist UI Craft</div>
+          <h2>Goodbye AI slop. Hello <code>DESIGN.md</code>.</h2>
+          <p class="sec-sub">Flip the switch to see how <code>kb-ui</code> and <code>kobean ui check</code> turn generic purple cards into calm, accessible product UI.</p>
+        </div>
 
-        <div class="seg-bar" role="tablist" aria-label="UI quality comparison">
+        <div class="seg-bar reveal" role="tablist" aria-label="UI quality comparison">
           <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="setUiDemo('after', this)">After · Kobean DESIGN.md</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setUiDemo('before', this)">Before · Generic AI Slop</button>
         </div>
 
-        <div class="two-col">
+        <div class="two-col reveal">
           <div class="preview-stage" id="ui-preview-box"></div>
           <div class="card">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
@@ -776,25 +1032,27 @@
     </section>
 
     <!-- ============================================================
-         03 · DUAL-LAYER PERSONAS: ONE FEATURE, 4 VIEWS
+         04 · DUAL-LAYER PERSONAS: ONE SPEC, 4 VIEWS
          ============================================================ -->
     <section id="personas" class="band">
       <div class="rail">
-        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>04 · Dual-Layer Output</div>
-        <h2>Simple for humans. Exact schemas for AI.</h2>
-        <p class="sec-sub">Click a persona to see the same <strong>Team Invite</strong> spec adapt automatically via <code>.kobean/project.yaml</code>.</p>
+        <div class="sec-head reveal">
+          <div class="kicker">04 · Dual-Layer Output</div>
+          <h2>Plain English for humans. Exact schemas for AI.</h2>
+          <p class="sec-sub">Switch roles to see how one <strong>Team Invite</strong> spec speaks your language automatically via <code>.kobean/project.yaml</code>.</p>
+        </div>
 
-        <div class="seg-bar" role="tablist" aria-label="Reader persona">
+        <div class="seg-bar reveal" role="tablist" aria-label="Select audience persona">
           <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="setPersona('executive', this)">Founder / PM</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setPersona('designer', this)">Designer</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setPersona('engineer', this)">Engineer</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setPersona('ai', this)">AI Machine YAML</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setPersona('ai', this)">AI Contract (Layer 2)</button>
         </div>
 
-        <div class="doc-frame">
+        <div class="doc-frame reveal">
           <div class="doc-frame-bar">
             <span id="persona-file">specs/001-invites/spec.md · Layer 1 (executive)</span>
-            <span id="persona-tokens" class="badge badge-ok">~90 tokens</span>
+            <span id="persona-tokens" class="badge badge-info">~75 tokens</span>
           </div>
           <div id="persona-body" class="doc-frame-body"></div>
         </div>
@@ -802,62 +1060,66 @@
     </section>
 
     <!-- ============================================================
-         04 · SMALL PIECES EXPLORER (112 BUILDING BLOCKS)
+         05 · SMALL PIECES EXPLORER (112 BUILDING BLOCKS)
          ============================================================ -->
     <section id="explorer" class="band">
       <div class="rail">
-        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>05 · Small Pieces</div>
-        <h2>Inspect every skill, role, MCP, and CLI command.</h2>
-        <p class="sec-sub">Click any card to copy its command—or press <kbd>&#8984;K</kbd> from anywhere to jump instantly.</p>
+        <div class="sec-head reveal">
+          <div class="kicker">05 · Small Pieces</div>
+          <h2>Every skill, role, MCP, and CLI command.</h2>
+          <p class="sec-sub">Click any card to copy its command—or press <kbd>&#8984;K</kbd> from anywhere to jump instantly.</p>
+        </div>
 
-        <div class="seg-bar" role="tablist" aria-label="Small pieces collections">
+        <div class="seg-bar reveal" role="tablist" aria-label="Small pieces collections">
           <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="setExp('skills', this)">Skills (10)</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setExp('roles', this)">Roles (24)</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setExp('mcp', this)">MCPs (48)</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="setExp('cli', this)">CLI (30)</button>
         </div>
 
-        <div class="explorer-top">
+        <div class="explorer-top reveal">
           <input type="search" id="exp-search" class="search-box" aria-label="Filter items" placeholder="Filter by name, scope, or flag..." oninput="renderExp()">
           <span id="exp-count" class="ver-pill"></span>
         </div>
 
-        <div id="exp-chips" class="chip-row" role="group" aria-label="Category filter"></div>
+        <div id="exp-chips" class="chip-row reveal" role="group" aria-label="Category filter"></div>
         <div id="exp-grid" class="grid-cards"></div>
       </div>
     </section>
 
     <!-- ============================================================
-         06 · ANATOMY: UPGRADE-SAFE REPO MAP (SYMMETRIC 3x2)
+         06 · UPGRADE-SAFE REPO ANATOMY (SYMMETRIC 3x2)
          ============================================================ -->
     <section id="anatomy" class="band">
       <div class="rail">
-        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>06 · Repo Anatomy</div>
-        <h2>Upgrade the engine. Keep your project memory.</h2>
-        <p class="sec-sub">Running <code>kobean init --upgrade</code> refreshes skills and roles while strictly preserving your local files.</p>
+        <div class="sec-head reveal">
+          <div class="kicker">06 · Repo Anatomy</div>
+          <h2>Upgrade the engine. Keep what's yours.</h2>
+          <p class="sec-sub">Running <code>kobean init --upgrade</code> refreshes skills and roles while preserving your memory, glossary, and design tokens.</p>
+        </div>
 
         <div class="anatomy-grid">
-          <article class="anatomy-card">
+          <article class="anatomy-card reveal">
             <div><div class="mini-card-head"><span class="badge">.kobean/project.yaml</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Auto-sensed stack, <code>persona</code>, <code>freeze</code> locks, Ubiquitous <code>glossary</code>, and role overrides.</p></div>
             <div class="anatomy-sample">persona: "auto" · freeze · glossary</div>
           </article>
-          <article class="anatomy-card">
+          <article class="anatomy-card reveal">
             <div><div class="mini-card-head"><span class="badge">.kobean/memory.yaml</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">2-tier indexed (&le; 30), confidence-scored repo learnings (<code>3.65&times;</code> leaner recall).</p></div>
             <div class="anatomy-sample">MEM-001 [ui] (0.90) Use &lt;dialog&gt;</div>
           </article>
-          <article class="anatomy-card">
+          <article class="anatomy-card reveal">
             <div><div class="mini-card-head"><span class="badge">DESIGN.md</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Portable visual tokens &amp; geometry. Auto-allowlists brand hex colors in <code>ui check</code>.</p></div>
-            <div class="anatomy-sample">Canvas: #FAF9F6 · Computed DOM gate</div>
+            <div class="anatomy-sample">Canvas: #FBFBFD · Computed DOM gate</div>
           </article>
-          <article class="anatomy-card">
+          <article class="anatomy-card reveal">
             <div><div class="mini-card-head"><span class="badge">.kobean/mcp.json</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">48 vetted presets audited by <code>kobean shield</code> and compiled to 4 agent configs.</p></div>
             <div class="anatomy-sample">figma · headroom · claude-mem · rea</div>
           </article>
-          <article class="anatomy-card">
+          <article class="anatomy-card reveal">
             <div><div class="mini-card-head"><span class="badge">.beads/</span><span class="badge badge-info">Task Graph</span></div><p class="mini-desc">Dependency-ordered GSD Waves via <code>bd</code>. Zero ad-hoc <code>tasks.md</code> drift.</p></div>
             <div class="anatomy-sample">$ bd ready --json → Wave 2 unblocked</div>
           </article>
-          <article class="anatomy-card">
+          <article class="anatomy-card reveal">
             <div><div class="mini-card-head"><span class="badge">.kobean/{skills,roles}</span><span class="badge badge-accent">Upgradable</span></div><p class="mini-desc">Air-gapped 10 entry skills (<code>1,185/1,800t</code> cap), 24 v2 roles, and <code>doctrine.md</code>.</p></div>
             <div class="anatomy-sample">budget · shield · pr-receipt · 4/4 evals</div>
           </article>
@@ -869,15 +1131,15 @@
   <footer class="site-footer">
     <div class="rail footer-inner">
       <span><strong>KobeanSkills v0.4.0</strong> · Zero-dependency Node CLI · MIT License</span>
-      <div style="display:flex; gap:16px;">
+      <div style="display:flex; gap:18px;">
         <a href="https://github.com/thienng-it/KobeanSkills" target="_blank" rel="noopener">GitHub</a>
         <a href="./atlas/workflow-explainer.html">3-View Atlas</a>
-        <a href="#big-picture">Top &uarr;</a>
+        <a href="#big-picture">Back to top &uarr;</a>
       </div>
     </div>
   </footer>
 
-  <!-- Raycast-Style Native <dialog> ⌘K Command Palette -->
+  <!-- Spotlight-Style Native <dialog> ⌘K Command Palette -->
   <dialog id="cmdk" aria-label="Command palette">
     <div class="cmdk-head">
       <input type="search" id="cmdk-input" placeholder="Search 10 skills, 24 roles, 48 MCPs, 30 CLI commands..." oninput="renderCmdK()">
@@ -894,84 +1156,160 @@
     const liveStatus = document.getElementById('live-status');
     const announce = (m) => { if (!liveStatus) return; liveStatus.textContent = ''; setTimeout(() => { liveStatus.textContent = m; }, 20); };
 
-    // Theme
-    const metaScheme = document.querySelector('meta[name="color-scheme"]');
-    const sunSvg = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 0 1-1.41 1.41L4.22 5.64zm12.73 12.73a1 1 0 0 1 1.41-1.41l1.42 1.41a1 1 0 1 1-1.42 1.42l-1.41-1.42zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM5.64 19.78a1 1 0 0 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.41 1.42zm12.73-12.73a1 1 0 0 1-1.41-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41z"/>';
-    const moonSvg = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
-    function applyTheme(t, save) {
-      document.documentElement.setAttribute('data-theme', t);
-      if (metaScheme) metaScheme.content = t;
-      const ic = document.getElementById('theme-icon');
-      if (ic) ic.innerHTML = t === 'dark' ? sunSvg : moonSvg;
-      if (save) { try { localStorage.setItem('kobean-theme', t); } catch (_) {} }
+    // Theme Toggle
+    function updateThemeIcon() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const el = document.getElementById('theme-icon');
+      if (!el) return;
+      el.innerHTML = dark
+        ? '<path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm12.95 5.36a1 1 0 0 1 1.41 0l.71.71a1 1 0 1 1-1.41 1.41l-.71-.71a1 1 0 0 1 0-1.41zM4.93 4.93a1 1 0 0 1 1.41 0l.71.71a1 1 0 0 1-1.41 1.41l-.71-.71a1 1 0 0 1 0-1.41zm14.14 0a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zM6.34 17.66a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
     }
     function toggleTheme() {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next, true); announce('Switched to ' + next + ' theme');
-    }
-    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark', false);
-
-    function copyText(text, btn) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          if (btn) { const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = o; }, 1200); }
-          announce('Copied command');
-        }).catch(() => {});
-      }
+      document.documentElement.setAttribute('data-theme', next);
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = next;
+      try { localStorage.setItem('kobean-theme', next); } catch (_) {}
+      updateThemeIcon();
     }
 
     // Install Switcher
-    const INSTALLS = {
+    const INSTALL_CMDS = {
       bunx: 'bunx github:thienng-it/KobeanSkills init',
       npx: 'npx github:thienng-it/KobeanSkills init',
       curl: 'curl -fsSL https://raw.githubusercontent.com/thienng-it/KobeanSkills/main/setup.sh | bash',
       docker: 'docker run --rm -v "$(pwd):/workspace" ghcr.io/thienng-it/kobean-skills:latest kobean init'
     };
-    function setInstall(k, btn) {
+    function setInstall(key, btn) {
+      document.getElementById('install-cmd').textContent = INSTALL_CMDS[key];
       btn.parentElement.querySelectorAll('.mini-tab').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-      document.getElementById('install-cmd').textContent = INSTALLS[k];
+    }
+    function copyText(text, btn) {
+      const finish = () => {
+        if (btn) { const old = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = old; }, 1200); }
+        announce('Copied ' + text);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(finish).catch(finish);
+      else finish();
     }
 
-    // Stage 1: Animated SVG Pipeline Simulator
+    // Stage 1: Auto-Playing Live Pipeline Simulator with Travelling Signal Pulse
+    const SIM_KEYS = ['micro', 'ui', 'deep', 'atlas'];
     const SIMS = {
       micro: {
-        label: 'Tier A · Micro Express (~300 tokens)',
+        label: 'Tier A · Quick Fix (Micro)',
         tracks: ['tr-in', 'tr-micro', 'tr-out-1'],
         nodes: ['n-prompt', 'n-router', 'n-micro', 'n-gate'],
         lines: [
-          { cls: 't-dim', txt: '$ prompt: "Fix typo in EmptyState button"' },
-          { cls: 't-acc', txt: '[kb-router] Tier A Micro (1 file, <20 lines) -> Inline' },
-          { cls: 't-dim', txt: '[edit] src/components/EmptyState.tsx (+1/-1)' },
+          { cls: 't-dim', txt: '$ "Fix typo in EmptyState button"' },
+          { cls: 't-acc', txt: '[kb-router] Tier A Micro (1 file, <20 lines) → Inline' },
+          { cls: 't-dim', txt: '[edit] src/components/EmptyState.tsx (+1/-1 surgical)' },
           { cls: 't-ok',  txt: '[✓] PASS · 0 spec overhead · 310 tokens used' }
         ]
       },
       ui: {
-        label: 'Tier B · Standard UI Craft (kb-ui)',
+        label: 'Tier B · Minimalist UI Craft (kb-ui)',
         tracks: ['tr-in', 'tr-ui', 'tr-out-2'],
         nodes: ['n-prompt', 'n-router', 'n-ui', 'n-gate'],
         lines: [
-          { cls: 't-dim', txt: '$ prompt: "Design analytics dashboard"' },
-          { cls: 't-acc', txt: '[kb-ui] Loaded DESIGN.md + optical-motion.md + scope=ui' },
-          { cls: 't-dim', txt: '[frontend] Built 4 states + tabular-nums + :focus-visible' },
-          { cls: 't-ok',  txt: '[✓] kobean ui check --strict -> PASS (0 errors, 0 warnings)' },
-          { cls: 't-ok',  txt: '[✓] kobean role verify frontend -> PASS (2 files in bounds)' }
+          { cls: 't-dim', txt: '$ "Design clean billing dashboard"' },
+          { cls: 't-acc', txt: '[kb-ui] Loaded DESIGN.md + optical-motion + memory index' },
+          { cls: 't-info', txt: '[frontend] 4 states + tabular-nums + :focus-visible' },
+          { cls: 't-ok',  txt: '[✓] kobean ui check --strict → 0 errors, 0 warnings' },
+          { cls: 't-ok',  txt: '[✓] Computed DOM gate → 0 overflow, <=2px symmetry' }
         ]
       },
       deep: {
-        label: 'Tier C · Deep Parallel Organization',
+        label: 'Tier C · Parallel GSD Waves + Receipt',
         tracks: ['tr-in', 'tr-deep', 'tr-out-3'],
         nodes: ['n-prompt', 'n-router', 'n-deep', 'n-gate'],
         lines: [
-          { cls: 't-dim', txt: '$ prompt: "Build expiring team invite system"' },
-          { cls: 't-acc', txt: '[kb-spec] Dual-Layer spec.md + glossary + STRIDE threats -> .beads/' },
-          { cls: 't-dim', txt: '[wave 2] backend (src/server/**) + frontend (src/web/**) [input_hash]' },
-          { cls: 't-ok',  txt: '[✓] shield + role verify + betterleaks (0) + 16/16 tests PASS' },
-          { cls: 't-ok',  txt: '[✓] kobean pr-receipt -> VERIFIED (1,185/1,800t · 4/4 evals)' }
+          { cls: 't-dim', txt: '$ "Build expiring team invite system"' },
+          { cls: 't-acc', txt: '[kb-spec] spec.md + glossary + STRIDE threats → .beads/' },
+          { cls: 't-info', txt: '[wave 2] backend + frontend [sha256 input_hash]' },
+          { cls: 't-ok',  txt: '[✓] shield + freeze + role verify + 16/16 tests PASS' },
+          { cls: 't-ok',  txt: '[✓] kobean pr-receipt → VERIFIED (1,185/1,800t)' }
+        ]
+      },
+      atlas: {
+        label: 'Editorial Atlas 2.0 · Diagnose & SVG',
+        tracks: ['tr-in', 'tr-atlas', 'tr-out-4'],
+        nodes: ['n-prompt', 'n-router', 'n-atlas', 'n-gate'],
+        lines: [
+          { cls: 't-dim', txt: '$ "Diagnose repo architecture & draw 4px SVG"' },
+          { cls: 't-acc', txt: '[kb-atlas] AST scan → 1 cycle, 0 layer leaks cited' },
+          { cls: 't-info', txt: '[editorial-svg] 4px grid · 1px hairlines · 0 shadows' },
+          { cls: 't-ok',  txt: '[✓] kobean atlas check --editorial → 0 collisions' }
         ]
       }
     };
+
     let activeSim = 'micro';
     let simTimers = [];
+    let autoplayOn = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let autoplayTimer = null;
+    let pulseRaf = null;
+
+    function animatePulseAlongTracks(trackIds) {
+      if (pulseRaf) cancelAnimationFrame(pulseRaf);
+      const dot = document.getElementById('pulse-dot');
+      if (!dot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const paths = trackIds.map((id) => document.getElementById(id)).filter(Boolean);
+      if (!paths.length) return;
+      const lengths = paths.map((p) => p.getTotalLength());
+      const total = lengths.reduce((a, b) => a + b, 0);
+      const start = performance.now();
+      const duration = 1800;
+      dot.classList.add('active');
+
+      function frame(now) {
+        const elapsed = (now - start) % duration;
+        let dist = (elapsed / duration) * total;
+        for (let i = 0; i < paths.length; i++) {
+          if (dist <= lengths[i] || i === paths.length - 1) {
+            const pt = paths[i].getPointAtLength(Math.min(dist, lengths[i]));
+            dot.setAttribute('cx', pt.x.toFixed(1));
+            dot.setAttribute('cy', pt.y.toFixed(1));
+            break;
+          }
+          dist -= lengths[i];
+        }
+        pulseRaf = requestAnimationFrame(frame);
+      }
+      pulseRaf = requestAnimationFrame(frame);
+    }
+
+    function scheduleAutoplay() {
+      clearTimeout(autoplayTimer);
+      const fill = document.getElementById('stage-progress-fill');
+      if (fill) {
+        fill.classList.remove('running');
+        void fill.offsetWidth;
+        if (autoplayOn) fill.classList.add('running');
+      }
+      if (!autoplayOn) return;
+      autoplayTimer = setTimeout(() => {
+        const nextKey = SIM_KEYS[(SIM_KEYS.indexOf(activeSim) + 1) % SIM_KEYS.length];
+        const btn = document.querySelectorAll('.scen-btn')[SIM_KEYS.indexOf(nextKey)];
+        runSim(nextKey, btn);
+      }, 5600);
+    }
+
+    function toggleAutoplay() {
+      autoplayOn = !autoplayOn;
+      const btn = document.getElementById('autoplay-btn');
+      if (btn) {
+        btn.textContent = autoplayOn ? 'Pause' : 'Play';
+        btn.setAttribute('aria-pressed', String(autoplayOn));
+      }
+      scheduleAutoplay();
+    }
+
+    function userSelectSim(key, btn) {
+      runSim(key, btn);
+    }
+
     function runSim(key, btn) {
       activeSim = key;
       simTimers.forEach(clearTimeout); simTimers = [];
@@ -992,6 +1330,8 @@
         }, idx * 140));
       });
 
+      animatePulseAlongTracks(sim.tracks);
+
       const term = document.getElementById('term-lines');
       term.innerHTML = '';
       sim.lines.forEach((l, i) => {
@@ -1000,11 +1340,13 @@
           div.className = 't-line ' + l.cls;
           div.textContent = l.txt;
           term.appendChild(div);
-        }, i * 160));
+        }, i * 180));
       });
+
+      scheduleAutoplay();
     }
 
-    // Stage 2: UI Craft Before/After Interactive Demo
+    // Stage 3: UI Craft Before/After Interactive Demo
     function setUiDemo(mode, btn) {
       if (btn) btn.parentElement.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
       const box = document.getElementById('ui-preview-box');
@@ -1015,9 +1357,9 @@
         box.innerHTML = `
           <div class="mock-card mock-slop">
             <div style="font-size:11px; opacity:0.8; text-transform:uppercase;">AI Magic Metrics</div>
-            <div style="font-size:24px; font-weight:800; margin:6px 0;">$48,290</div>
-            <p style="font-size:12.5px; opacity:0.85; margin-bottom:14px;">Unleash next-gen velocity with seamless cloud synergy.</p>
-            <div style="display:inline-block; padding:8px 14px; border-radius:14px; background:#a855f7; font-size:12.5px; font-weight:700;">Get Started Now</div>
+            <div style="font-size:26px; font-weight:800; margin:6px 0;">$48,290</div>
+            <p style="font-size:13px; opacity:0.85; margin-bottom:16px;">Unleash next-gen velocity with seamless cloud synergy.</p>
+            <div style="display:inline-block; padding:9px 16px; border-radius:14px; background:#a855f7; font-size:13px; font-weight:700;">Get Started Now</div>
           </div>`;
         badge.className = 'badge badge-danger'; badge.textContent = 'FAIL · 3 errors';
         list.innerHTML = `
@@ -1028,46 +1370,46 @@
         box.innerHTML = `
           <div class="mock-card mock-clean">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:12px; color:var(--ink-3); font-weight:500;">Monthly Recurring Revenue</span>
+              <span style="font-size:12.5px; color:var(--ink-3); font-weight:550;">Monthly Recurring Revenue</span>
               <span class="badge badge-ok">+12.4%</span>
             </div>
-            <div style="font-family:var(--mono); font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; margin:8px 0 4px;">$48,290</div>
-            <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:14px;">Updated 2m ago · 142 active teams</p>
-            <button type="button" style="width:100%; padding:8px 12px; border-radius:8px; border:1px solid var(--border-strong); background:var(--ink); color:var(--bg); font-size:12.5px; font-weight:600; cursor:pointer;">Export CSV</button>
+            <div style="font-family:var(--sans); font-size:30px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.03em; margin:8px 0 4px;">$48,290</div>
+            <p style="font-size:13px; color:var(--ink-2); margin-bottom:16px;">Updated 2m ago · 142 active teams</p>
+            <button type="button" style="width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border-strong); background:var(--ink); color:var(--bg); font-size:13px; font-weight:600; cursor:pointer;">Export CSV</button>
           </div>`;
         badge.className = 'badge badge-ok'; badge.textContent = 'PASS · 0 errors';
         list.innerHTML = `
-          <div class="gate-row"><span><code>DESIGN.md</code> Tinted surface + hairline border</span><span class="badge badge-ok">PASS</span></div>
+          <div class="gate-row"><span><code>DESIGN.md</code> Calm surface + specular hairline</span><span class="badge badge-ok">PASS</span></div>
           <div class="gate-row"><span><code>UI-A11Y-002</code> Semantic button + :focus-visible ring</span><span class="badge badge-ok">PASS</span></div>
-          <div class="gate-row"><span><code>OPTICAL-01</code> Concentric radii (14px outer / 8px inner)</span><span class="badge badge-ok">PASS</span></div>`;
+          <div class="gate-row"><span><code>DOM-GATE</code> 0 overflow · &le;2px symmetric edges</span><span class="badge badge-ok">PASS</span></div>`;
       }
     }
 
-    // Stage 3: Live Dual-Layer Persona Switcher
+    // Stage 4: Dual-Layer Persona Switcher
     const PERSONAS = {
       executive: {
         file: 'specs/001-invites/spec.md · Layer 1 (executive)',
         tokens: '~75 tokens',
         html: `<ul class="doc-bullets">
           <li><strong>Outcome:</strong> Workspace admins invite teammates by email with 1-click onboarding.</li>
-          <li><strong>Expiry Rule:</strong> Unused invite links expire after 72 hours and offer a 1-click "Request New Link" screen instead of a dead 404.</li>
-          <li><strong>Scope Cut:</strong> Bulk CSV upload deferred to v2 so v1 ships in 1 sprint.</li>
+          <li><strong>Expiry Rule:</strong> Unused links expire after 72 hours and show a friendly "Request New Link" button instead of a dead 404.</li>
+          <li><strong>Scope Cut:</strong> Bulk CSV upload deferred to v2 so v1 ships cleanly this week.</li>
         </ul>`
       },
       designer: {
         file: 'specs/001-invites/spec.md · Layer 1 (designer)',
         tokens: '~85 tokens',
         html: `<ul class="doc-bullets">
-          <li><strong>4 Required States:</strong> Skeleton table row (<code>CLS = 0</code>), Empty team state with primary CTA, Inline error banner with retry, and Populated list.</li>
-          <li><strong>Geometry:</strong> Native <code>&lt;dialog&gt;</code> modal (<code>16px</code> radius, <code>8px</code> inset controls, <code>:focus-visible</code> trap).</li>
-          <li><strong>Motion:</strong> <code>180ms</code> ease-out fade/scale from <code>0.96</code>; zero bounce on dropdowns.</li>
+          <li><strong>4 Required States:</strong> Skeleton row (<code>CLS = 0</code>), Empty team state with CTA, Inline error banner with retry, and Populated list.</li>
+          <li><strong>Geometry:</strong> Native <code>&lt;dialog&gt;</code> modal (<code>22px</code> outer radius, <code>12px</code> inner controls, <code>:focus-visible</code> trap).</li>
+          <li><strong>Motion:</strong> <code>200ms</code> smooth ease-out scale from <code>0.96</code>; zero spring overshoot.</li>
         </ul>`
       },
       engineer: {
         file: 'specs/001-invites/spec.md · Layer 1 (engineer)',
         tokens: '~95 tokens',
         html: `<ul class="doc-bullets">
-          <li><strong>Invariant:</strong> Single-use SHA-256 hashed tokens stored in <code>team_invites</code> with partial unique index on <code>(org_id, email) WHERE accepted_at IS NULL</code>.</li>
+          <li><strong>Invariant:</strong> Single-use SHA-256 tokens in <code>team_invites</code> with partial unique index on <code>(org_id, email) WHERE accepted_at IS NULL</code>.</li>
           <li><strong>Security:</strong> Rate-limit <code>POST /api/invites</code> (10 req/min/org) + RBAC admin check.</li>
           <li><strong>TDD Proof:</strong> Red-phase tests in <code>tests/server/invites.test.ts</code> cover replay &amp; expiry.</li>
         </ul>`
@@ -1081,7 +1423,7 @@ invariants:
   - token_ttl_hours: 72
   - hash_alg: "sha256"
   - unique_pending: ["org_id", "email"]
-gates: ["kobean role verify", "kobean ui check --strict", "betterleaks"]</pre>`
+gates: ["kobean role verify", "kobean shield", "kobean ui check --strict", "kobean pr-receipt"]</pre>`
       }
     };
     function setPersona(key, btn) {
@@ -1092,7 +1434,7 @@ gates: ["kobean role verify", "kobean ui check --strict", "betterleaks"]</pre>`
       document.getElementById('persona-body').innerHTML = p.html;
     }
 
-    // Stage 4: Small Pieces Data (10 Skills, 24 Roles, 48 MCPs, 30 CLI)
+    // Stage 5: Small Pieces Data (10 Skills, 24 Roles, 48 MCPs, 30 CLI)
     const SKILLS = [
       { id: 'kb-router', cat: 'Core', desc: 'Micro/Standard/Deep routing, glossary, 2-tier memory index & GSD Waves.', cmd: 'bunx kobean-skills skill router' },
       { id: 'kb-spec', cat: 'Plan', desc: 'Ponytail Ultra gate, glossary grilling, Dual-Layer spec.md & STRIDE.', cmd: 'bunx kobean-skills skill spec' },
@@ -1118,12 +1460,12 @@ gates: ["kobean role verify", "kobean ui check --strict", "betterleaks"]</pre>`
       { id: 'content-architect', cat: 'build', tier: 'pro', sub: 'self', esc: 'po', scopes: 'global, test' },
       { id: 'backend', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, api, db, auth, test' },
       { id: 'mobile', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, ui, build, test' },
-      { id: 'ml-engineer', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, api, test' },
-      { id: 'devops', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, build, ci' },
-      { id: 'refactorer', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, build, test' },
-      { id: 'debugger', cat: 'verify', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, ui, api, db, auth, test' },
-      { id: 'reviewer', cat: 'verify', tier: 'pro', sub: 'research', esc: 'architect', scopes: 'global, ui, api, db, auth, test' },
-      { id: 'security', cat: 'verify', tier: 'pro', sub: 'research', esc: 'user', scopes: 'global, auth, api, db, ci' },
+      { id: 'ml-engineer', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, build, test' },
+      { id: 'devops', cat: 'build', tier: 'pro', sub: 'self', esc: 'security', scopes: 'global, build, ci' },
+      { id: 'refactorer', cat: 'build', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, test' },
+      { id: 'debugger', cat: 'verify', tier: 'pro', sub: 'self', esc: 'architect', scopes: 'global, api, ui, test' },
+      { id: 'reviewer', cat: 'verify', tier: 'pro', sub: 'research', esc: 'architect', scopes: 'global, api, ui, auth' },
+      { id: 'security', cat: 'verify', tier: 'pro', sub: 'research', esc: 'user', scopes: 'global, auth, api, ci' },
       { id: 'supply-chain', cat: 'verify', tier: 'flash', sub: 'research', esc: 'security', scopes: 'global, build, ci' },
       { id: 'performance', cat: 'verify', tier: 'flash', sub: 'research', esc: 'architect', scopes: 'global, ui, api, db' },
       { id: 'a11y-auditor', cat: 'verify', tier: 'flash', sub: 'research', esc: 'ui-ux-designer', scopes: 'global, ui' },
@@ -1136,6 +1478,9 @@ gates: ["kobean role verify", "kobean ui check --strict", "betterleaks"]</pre>`
       { id: 'agentation', cat: 'Design & UI', env: '', desc: 'Localhost visual pin-to-fix annotation bridge.' },
       { id: 'shadcn', cat: 'Design & UI', env: '', desc: 'Official shadcn/ui minimalist component registry.' },
       { id: '21st-dev', cat: 'Design & UI', env: 'TWENTY_FIRST_API_KEY', desc: 'Vetted React & Tailwind UI component blocks.' },
+      { id: 'headroom', cat: 'Agent Opt & RE', env: '', desc: 'Local <1ms tool-output, JSON & AST token compressor.' },
+      { id: 'claude-mem', cat: 'Agent Opt & RE', env: '', desc: 'Cross-session SQLite observer & 3-step memory search.' },
+      { id: 'rea', cat: 'Agent Opt & RE', env: '', desc: 'Binary, Electron, JS & web reverse-engineering with evidence.' },
       { id: 'postgres', cat: 'Databases', env: 'DATABASE_URL', desc: 'PostgreSQL query runner & schema inspector.' },
       { id: 'sqlite', cat: 'Databases', env: '', desc: 'Local SQLite querying & index inspection.' },
       { id: 'mysql', cat: 'Databases', env: 'MYSQL_URL', desc: 'MySQL relational queries & schema analysis.' },
@@ -1176,10 +1521,7 @@ gates: ["kobean role verify", "kobean ui check --strict", "betterleaks"]</pre>`
       { id: 'resend', cat: 'Productivity', env: 'RESEND_API_KEY', desc: 'Transactional email delivery & templates.' },
       { id: 'drawio', cat: 'Architecture', env: '', desc: 'Editable draw.io live browser canvas.' },
       { id: 'deepwiki', cat: 'Architecture', env: '', desc: 'External GitHub repo wikis as Markdown.' },
-      { id: 'gitdiagram', cat: 'Architecture', env: '', desc: 'Instant GitHub architecture diagrams.' },
-      { id: 'headroom', cat: 'Agent Opt & RE', env: '', desc: 'Local <1ms tool-output, JSON & AST token compressor.' },
-      { id: 'claude-mem', cat: 'Agent Opt & RE', env: '', desc: 'Cross-session SQLite observer & 3-step memory search.' },
-      { id: 'rea', cat: 'Agent Opt & RE', env: '', desc: 'Binary, Electron, JS & web reverse-engineering with evidence.' }
+      { id: 'gitdiagram', cat: 'Architecture', env: '', desc: 'Instant GitHub architecture diagrams.' }
     ];
     const CLIS = [
       { id: 'kobean init', cat: 'Setup', desc: 'Auto-sense stack into project.yaml; upgrade-safe.', cmd: 'bunx kobean-skills init --upgrade' },
@@ -1226,70 +1568,81 @@ gates: ["kobean role verify", "kobean ui check --strict", "betterleaks"]</pre>`
       const q = (document.getElementById('exp-search').value || '').toLowerCase().trim();
       const src = expTab === 'skills' ? SKILLS : expTab === 'roles' ? ROLES : expTab === 'mcp' ? MCPS : CLIS;
       const cats = ['all', ...Array.from(new Set(src.map((x) => x.cat)))];
-      document.getElementById('exp-chips').innerHTML = cats.map((c) => `
-        <button type="button" class="chip" aria-pressed="${c === expCat}" onclick="setExpCat('${c}')">${c === 'all' ? 'All (' + src.length + ')' : c}</button>`).join('');
+      document.getElementById('exp-chips').innerHTML = cats.map((c) =>
+        `<button type="button" class="chip" aria-pressed="${expCat === c}" onclick="setExpCat('${c}')">${c === 'all' ? 'All' : c}</button>`
+      ).join('');
+
       const list = src.filter((x) => (expCat === 'all' || x.cat === expCat) && (!q || JSON.stringify(x).toLowerCase().includes(q)));
       document.getElementById('exp-count').textContent = `${list.length} / ${src.length}`;
       const grid = document.getElementById('exp-grid');
-      if (!list.length) { grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--ink-3);">No matches for "${q}".</div>`; return; }
+      if (!list.length) {
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1; color:var(--ink-3);">No matching items. Try another keyword or press &#8984;K.</div>';
+        return;
+      }
       grid.innerHTML = list.map((x) => {
         const cmd = expTab === 'roles' ? `bunx kobean-skills role ${x.id}` : expTab === 'mcp' ? `bunx kobean-skills mcp add ${x.id}` : x.cmd;
-        const rightBadge = expTab === 'roles'
-          ? `<span class="badge ${x.tier === 'pro' ? 'badge-accent' : 'badge-info'}">${x.tier} · ${x.sub}</span>`
-          : expTab === 'mcp'
-            ? `<span class="badge ${x.env ? 'badge-accent' : 'badge-ok'}">${x.env ? x.env : 'Zero Config'}</span>`
-            : `<span class="badge badge-info">${x.cat}</span>`;
+        const badgeCls = expTab === 'roles' ? (x.sub === 'research' ? 'badge-info' : 'badge-accent') : 'badge';
+        const badgeTxt = expTab === 'roles' ? `${x.cat} · ${x.tier}` : x.cat;
         const body = expTab === 'roles'
-          ? `<div class="mini-meta">Escalates → ${x.esc} · Scopes: [${x.scopes}]</div>`
-          : `<p class="mini-desc">${x.desc}</p>`;
+          ? `<p class="mini-desc">Escalates → <code>${x.esc}</code> · ${x.sub === 'research' ? 'read-only' : 'writes'}</p><div class="mini-meta">scopes: ${x.scopes}</div>`
+          : `<p class="mini-desc">${x.desc}</p>${x.env ? `<div class="mini-meta">env: ${x.env}</div>` : ''}`;
         return `<article class="mini-card">
-          <div><div class="mini-card-head"><span class="badge">${x.id}</span>${rightBadge}</div>${body}</div>
-          <button type="button" class="cmd-pill" onclick="copyText('${cmd}', this.lastElementChild)"><span>${cmd}</span><span>Copy</span></button>
+          <div><div class="mini-card-head"><h3>${x.id}</h3><span class="badge ${badgeCls}">${badgeTxt}</span></div>${body}</div>
+          <button type="button" class="cmd-pill" onclick="copyText('${cmd}', this)"><span>$ ${cmd}</span><span>Copy</span></button>
         </article>`;
       }).join('');
     }
 
-    // Raycast-style ⌘K Palette
-    const ALL_CMDK = [
-      ...SKILLS.map((x) => ({ type: 'Skill', id: x.id, desc: x.desc, cmd: x.cmd })),
-      ...ROLES.map((x) => ({ type: 'Role', id: x.id, desc: `${x.cat} · ${x.tier} · escalates → ${x.esc}`, cmd: `bunx kobean-skills role ${x.id}` })),
-      ...MCPS.map((x) => ({ type: 'MCP', id: x.id, desc: x.desc, cmd: `bunx kobean-skills mcp add ${x.id}` })),
-      ...CLIS.map((x) => ({ type: 'CLI', id: x.id, desc: x.desc, cmd: x.cmd }))
+    // Native <dialog> ⌘K Spotlight Palette
+    const ALL_ITEMS = [
+      ...SKILLS.map((x) => ({ type: 'Skill', name: x.id, desc: x.desc, cmd: x.cmd })),
+      ...ROLES.map((x) => ({ type: 'Role', name: x.id, desc: `${x.cat} · ${x.tier} · escalates → ${x.esc}`, cmd: `bunx kobean-skills role ${x.id}` })),
+      ...MCPS.map((x) => ({ type: 'MCP', name: x.id, desc: `${x.cat} · ${x.desc}`, cmd: `bunx kobean-skills mcp add ${x.id}` })),
+      ...CLIS.map((x) => ({ type: 'CLI', name: x.id, desc: x.desc, cmd: x.cmd }))
     ];
     const cmdkDlg = document.getElementById('cmdk');
-    const cmdkInput = document.getElementById('cmdk-input');
-    function openCmdK() { cmdkDlg.showModal(); cmdkInput.value = ''; renderCmdK(); cmdkInput.focus(); }
+    function openCmdK() {
+      cmdkDlg.showModal();
+      const inp = document.getElementById('cmdk-input');
+      inp.value = ''; renderCmdK(); inp.focus();
+    }
     function renderCmdK() {
-      const q = (cmdkInput.value || '').toLowerCase().trim();
-      const hits = ALL_CMDK.filter((i) => !q || (i.id + ' ' + i.desc + ' ' + i.type).toLowerCase().includes(q)).slice(0, 18);
+      const q = (document.getElementById('cmdk-input').value || '').toLowerCase().trim();
+      const hits = ALL_ITEMS.filter((x) => !q || (x.name + ' ' + x.desc + ' ' + x.type).toLowerCase().includes(q)).slice(0, 24);
       document.getElementById('cmdk-count').textContent = `${hits.length} results`;
-      document.getElementById('cmdk-list').innerHTML = hits.map((h) => `
-        <button type="button" class="cmdk-row" onclick="copyText('${h.cmd}'); cmdkDlg.close();">
-          <span><strong>${h.id}</strong> <span style="color:var(--ink-3); margin-left:6px;">${h.desc}</span></span>
-          <span class="badge">${h.type}</span>
-        </button>`).join('') || '<div style="padding:20px; text-align:center; color:var(--ink-3);">No matching items</div>';
+      document.getElementById('cmdk-list').innerHTML = hits.map((x, idx) =>
+        `<button type="button" class="cmdk-row${idx === 0 ? ' sel' : ''}" onclick="copyText('${x.cmd}'); cmdkDlg.close();">
+          <span><strong>${x.name}</strong> <span style="color:var(--ink-3); font-size:12px;">— ${x.desc}</span></span>
+          <span class="badge">${x.type}</span>
+        </button>`
+      ).join('') || '<div style="padding:18px; color:var(--ink-3); font-size:13px;">No matches found.</div>';
     }
     cmdkDlg.addEventListener('click', (e) => { if (e.target === cmdkDlg) cmdkDlg.close(); });
     document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdkDlg.open ? cmdkDlg.close() : openCmdK(); }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdK(); }
     });
 
-    // ScrollSpy
-    const navLinks = Array.from(document.querySelectorAll('nav.zoom-nav a'));
-    const secs = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    if ('IntersectionObserver' in window && secs.length) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const h = '#' + e.target.id;
-            navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === h));
-          }
-        });
-      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
-      secs.forEach((s) => io.observe(s));
-    }
+    // Smooth Scroll-Reveal + Top Reading Progress + Nav Spy
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
 
-    // Boot
+    const navLinks = Array.from(document.querySelectorAll('nav.zoom-nav a'));
+    const navObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    document.querySelectorAll('section.band').forEach((s) => navObs.observe(s));
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const bar = document.getElementById('scroll-bar');
+      if (bar && h > 0) bar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / h))})`;
+    }, { passive: true });
+
+    updateThemeIcon();
     runSim('micro');
     setUiDemo('after');
     setPersona('executive');

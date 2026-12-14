@@ -71,17 +71,22 @@ If you have already cloned KobeanSkills locally or want a machine-wide global in
 | :--- | :--- |
 | `npx kobean-skills init [--upgrade] [--persona <p>]` | Auto-detect stack into `.kobean/project.yaml`, preserve local memory/MCPs, and wire all agents. |
 | `npx kobean-skills status` | 1-screen org compass showing stack, persona, Beads queue, memory count, and next step. |
-| `npx kobean-skills role verify <role>` | Deterministically verify `git diff` stays within a role's `writes`/`forbidden` globs. |
+| `npx kobean-skills budget [--max-passive 1800]` | Enforce passive Context-Bill token ceiling (`<= 1,800t`) across `AGENTS.md` + 10 skill frontmatters. |
+| `npx kobean-skills shield [--strict]` | Offline AgentShield scanner for stealth prompt injection, MCP pipe-to-shell traps, and hardcoded secrets. |
+| `npx kobean-skills freeze <list\|add\|remove> [glob]` | Manage immutable `freeze:` globs in `.kobean/project.yaml` overriding all 24 roles. |
+| `npx kobean-skills glossary <list\|add\|remove>` | Manage Ubiquitous Language domain nouns in `.kobean/project.yaml` so human and AI share exact terms. |
+| `npx kobean-skills pr-receipt [--base <ref>]` | Generate commit-bound `HEAD` SHA + SHA-256 `inputHash` + gate evidence receipt for Pull Requests. |
+| `npx kobean-skills role verify <role>` | Deterministically verify `git diff` obeys `freeze`, `forbidden`, and role `writes` globs. |
 | `npx kobean-skills ui check [--strict] [--url <u >]` | Deterministic accessibility (`alt`, `:focus-visible`) & anti-slop UI gate with `DESIGN.md` allowlisting. |
-| `npx kobean-skills memory <list\|add\|remove\|compact>` | Manage bounded (`<= 30`) scope-tagged self-learned project rules (`.kobean/memory.yaml`). |
+| `npx kobean-skills memory <index\|list\|add\|hit\|mine\|compact>` | Manage 2-tier progressive, confidence-scored (`0.30..1.00`) project rules (`.kobean/memory.yaml`). |
 | `npx kobean-skills help [cmd]` | Context-aware manual for any command (e.g. `init`, `mcp`, `skills`, `doctor`). |
 | `npx kobean-skills skills [name]` | Terminal inspector for all 10 entry skills; `kobean skill <name>` prints runbook. |
 | `npx kobean-skills roles [phase]` | Terminal inspector for 24 specialist roles; `kobean role <name>` prints YAML. |
 | `npx kobean-skills playbooks [q]` | Browse 10 engineering playbooks; `kobean playbook <name>` extracts playbook. |
-| `npx kobean-skills atlas check` | Deterministically verify `docs/atlas` file:line citations and detect git freshness drift. |
+| `npx kobean-skills atlas check [--editorial]` | Deterministically verify `docs/atlas` file:line citations, git drift, and Editorial SVG geometry (`ATLAS-SVG-001..004`). |
 | `npx kobean-skills atlas pr-check` | Evaluate 3-dot merge-base diff materiality for PR architecture delta diagrams. |
 | `npx kobean-skills mcp` | Inspect configured MCP connectors, agent sync status, and environment variables. |
-| `npx kobean-skills mcp marketplace [category]` | Browse 45+ vetted MCP connectors across 8 categories (including `Design & UI`). |
+| `npx kobean-skills mcp marketplace [category]` | Browse 48 vetted MCP connectors across 9 categories (including `Design & UI` and `Agent Optimization & RE`). |
 | `npx kobean-skills mcp search <query>` | Search marketplace connectors by keyword, technology, or provider (e.g. `figma`, `shadcn`). |
 | `npx kobean-skills mcp add <name>` | Add a vetted or custom MCP connector and auto-sync across all 4 agent files. |
 | `npx kobean-skills mcp sync` | Synchronize `.kobean/mcp.json` across Claude Code, Gemini CLI, Antigravity, and Codex. |
@@ -101,7 +106,7 @@ Different AI tools store Model Context Protocol (MCP) servers in incompatible lo
 - **Antigravity & Gemini CLI:** `.agents/mcp.json` & `~/.gemini/config/mcp_config.json`
 - **OpenAI Codex:** `.codex/config.toml` & `~/.codex/config.toml` (TOML `[mcp_servers.<name>]`)
 
-KobeanSkills eliminates config drift by establishing a single source of truth in **`.kobean/mcp.json`** and providing a built-in catalog of **41+ pre-vetted connectors**:
+KobeanSkills eliminates config drift by establishing a single source of truth in **`.kobean/mcp.json`** and providing a built-in catalog of **48 pre-vetted connectors**:
 
 ```bash
 # 1. Browse 41+ connectors in the Marketplace directory:
@@ -130,6 +135,8 @@ bunx kobean-skills mcp sync
 5. **Cloud & Big Data (4):** `cloudflare`, `bigquery`, `aws-kb`, `snowflake`
 6. **Productivity & Comms (7):** `filesystem`, `slack`, `discord`, `notion`, `google-drive`, `google-maps`, `resend`
 7. **Architecture & Diagrams (3):** `drawio`, `deepwiki`, `gitdiagram`
+8. **Design & UI (4):** `figma-context`, `agentation`, `shadcn`, `21st-dev`
+9. **Agent Optimization & RE (3):** `headroom`, `claude-mem`, `rea`
 
 ### Zero-Leak Credential Safety
 KobeanSkills preserves `${ENV_VAR}` template references in all generated configs. Your API keys (`GITHUB_TOKEN`, `DATABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) are read securely from your environment or `.env` at runtime and are **never committed to Git in plaintext**. Kobean's `doctor` and `mcp list` audit missing variables automatically.

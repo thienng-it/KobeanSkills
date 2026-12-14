@@ -1,10 +1,10 @@
 # Diagrams, Business Workflows & Codebase Atlas Craft Doctrine
 
-> Distilled from `tt-a1i/archify` (Apache-2.0), `AsyncFuncAI/deepwiki-open` (MIT), `Egonex-AI/Understand-Anything` (MIT), `The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge` (MIT), `FSoft-AI4Code/CodeWiki` (MIT), `nicobailon/visual-explainer` (MIT), `sopaco/deepwiki-rs` (MIT), `Agents365-ai/drawio-skill` (MIT), `CodeBoarding/CodeBoarding` (MIT), and `haydenschmitty/floorplan` (MIT).
+> Distilled from `tt-a1i/archify` (Apache-2.0), `cathrynlavery/diagram-design` (MIT), `AsyncFuncAI/deepwiki-open` (MIT), `Egonex-AI/Understand-Anything` (MIT), `The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge` (MIT), `FSoft-AI4Code/CodeWiki` (MIT), `nicobailon/visual-explainer` (MIT), `sopaco/deepwiki-rs` (MIT), `Agents365-ai/drawio-skill` (MIT), `CodeBoarding/CodeBoarding` (MIT), and `haydenschmitty/floorplan` (MIT).
 
 ---
 
-## 1. The 10-Mode Diagram Router
+## 1. The 14-Mode Diagram & Strategic Archetype Router
 
 Never force every architectural question into a generic boxes-and-arrows flowchart. Select the exact canonical diagram type that matches the reader's question:
 
@@ -20,6 +20,10 @@ Never force every architectural question into a generic boxes-and-arrows flowcha
 | **`tree`** | Capability/feature breakdown, repository module hierarchy, single-parent containment | `flowchart TD` tree or nested interactive perspective groups |
 | **`timeline`** | Release histories, migration phases, timestamped incident sequences | Ordered milestone table or proportional horizontal lane in `atlas-explainer.html` |
 | **`waterfall`** | Request latency breakdown, parallel spans, startup or agent execution timing | Timed span bars in `atlas-explainer.html` (mark `"illustrative"` if unmeasured) |
+| **`event-modeling`** | Event-sourced / CQRS slices (`UI Wireframe -> Command -> Event -> Read Model`) | Swimlane Editorial SVG or `flowchart LR` grouped by time-ordered vertical slices |
+| **`service-blueprint`** | End-to-end customer & ops choreography (`Customer Action / Frontstage / Backstage / Support`) | Horizontal 4-lane Editorial SVG separating Line of Interaction and Line of Visibility |
+| **`wardley-map`** | Build-vs-buy strategy and architecture evolution (`Value Chain Visibility × Genesis -> Custom -> Product -> Commodity`) | 2-axis Editorial SVG canvas (`viewBox` with explicit evolution bands and movement arrows) |
+| **`quadrant-2x2`** | Architectural trade-offs, risk prioritization, migration sequencing (`Low/High Axis X × Low/High Axis Y`) | Editorial SVG 2×2 grid or `atlas-explainer.html` decision matrix with cited options |
 
 ---
 
@@ -45,7 +49,31 @@ Every diagram—whether rendered in `templates/atlas-explainer.html`, SVG, D2, o
 2. **No ASCII Box-Drawing Art:** Never draw multi-box architecture diagrams with Unicode box characters (`+---+`, `|`) when Mermaid, D2, or `atlas-explainer.html` can be produced.
 3. **No Unquoted Special Characters in Mermaid:** Always quote node labels containing parentheses, brackets, colons, or slashes: `api["API Router (/v1/orders)"]`. Keep node titles to **2–4 words** and put protocols/details in edge labels or the Semantic Passport.
 4. **Strict Sequence Syntax:** Pre-declare all `participant` aliases at the top of `sequenceDiagram`, use `: Label` (never flowchart pipe syntax `-->|label|`), use `->>` (sync call), `-->>` (response), `->x` (error), `-)` (async event), and show `alt` / `opt` / `par` branches explicitly.
-5. **No Decorative Gradients or Drop-Shadow Noise:** Diagrams stay flat-at-rest (`1px` structural borders, crisp contrast $\ge 4.5:1$). Shadows appear only on floating inspector drawers or active focus highlights.
+5. **No Decorative Gradients or Drop-Shadow Noise:** Diagrams stay flat-at-rest (`1px` structural borders, crisp contrast $\ge 4.5:1$). Shadows appear only on floating inspector drawers or active focus highlights (and are strictly `0` in `editorial-svg` mode).
+
+### Editorial SVG Style (`style: "editorial-svg"` — `cathrynlavery/diagram-design`)
+When generating publication-grade inline `<svg>` or standalone `.svg` diagrams:
+1. **`4px` Coordinate Grid:** Snap every `x`, `y`, `width`, `height`, and gap to multiples of `4` inside an explicit `viewBox` (`ATLAS-SVG-001`, `ATLAS-SVG-002`).
+2. **`1px` Hairlines & `0` Drop-Shadows:** Use crisp `stroke-width="1"` geometric primitives with zero `<feDropShadow>` or `drop-shadow(...)` filters (`ATLAS-SVG-003`, enforced via `kobean atlas check --editorial`).
+3. **`4/10` Target Visual Density:** Keep generous negative space (*"the highest-quality move is deletion"*); ensure zero sibling `<text>` bounding-box overlaps (`ATLAS-SVG-004`).
+4. **Single Focal Accent Color:** Render ~85% of context nodes and connectors in neutral monochrome strokes/tints; reserve the saturated focal accent color strictly for the **1–2 key nodes** that answer the reader's primary question.
+
+---
+
+## 2.5 Architecture Diagnosis (`diagnose` Mode) & Conclusion-First 1-Page Explainers
+
+### Architecture Diagnosis (`mode: "diagnose"`)
+Inspect the deterministic AST/import graph (`graphify-out/graph.json` or static import scan) and overlay structural smells directly onto the diagram and `docs/atlas/atlas.json` (`version: 2`, `diagnostics[]`):
+- **`cycle` (Circular Dependencies):** Mutual or multi-hop import cycles (`A -> B -> A`) blocking clean module boundaries.
+- **`god-module` (God-Files / Hub Bottlenecks):** Modules exceeding `> 800` LOC or extreme fan-in/fan-out centralizing unrelated responsibilities.
+- **`layer-violation` (Cross-Layer Leaks):** Forbidden boundary crossings (e.g., UI components importing DB drivers directly, or domain core importing HTTP transport adapters).
+- **`orphan-export` (Dead Architectural Surface):** Public entrypoints or exported adapters with zero verified callers.
+- **Mandatory Line-Bound Provenance:** Every item in `diagnostics[]` MUST include `id`, `kind`, `severity` (`HIGH | MEDIUM | LOW`), `summary`, and `sources: [{ "path": "...", "line": N, "end_line": M }]` verified by `kobean atlas check`.
+
+### Conclusion-First 1-Page Explainer Pattern
+Structure `explainer` / `codemap` HTML and Markdown deliverables for instant executive/engineer comprehension and surgical updates:
+1. **Top Conclusion Banner (2 Sentences Max):** State the direct answer, architectural invariant, or bottleneck verdict before any diagram or trace.
+2. **1 Panel Per Sub-Question:** Partition the body into discrete, question-headed panels (e.g., *"1. Where is quota enforced?"*, *"2. How do retries stay idempotent?"*, *"3. What fails open vs. closed?"*) so follow-up prompts can edit a single panel surgically without regenerating the entire page.
 
 ---
 
@@ -90,3 +118,4 @@ When documenting an entire repository (`wiki` / `domain` mode), **never generate
 | **Deep Interactive Review / Onboarding** | Standalone `docs/atlas/<slug>.html` from `templates/atlas-explainer.html` | Offline-capable, Dark/Light/Blueprint toggle, clickable **Semantic Passport**, Flow Trace stepper, verified in `chrome-devtools-mcp`. |
 | **Confluence / Manual Co-Editing** | Editable `.drawio` via `drawio` MCP (`@next-ai-drawio/mcp-server`) or `D2` source | Separate semantic facts in `atlas.json` so updates don't lose human layout edits. |
 | **Pull Request Review (`pr-delta`)** | Change-marked merged-superset Mermaid (`ADDED`/`MODIFIED`/`REMOVED` classes) pinned to `merge-base...HEAD` | Run `kobean atlas pr-check` first; stay silent on trivial PRs; never issue subjective `SAFE`/`MERGEABLE` verdicts. |
+| **Architecture Smell Audit (`diagnose`)** | Editorial SVG or Mermaid overlay + `docs/atlas/atlas.json` `diagnostics[]` (`cycle`, `god-module`, `layer-violation`) | Every smell cites `file:start-end` in `diagnostics[].sources`; verified by `kobean atlas check --editorial`. |

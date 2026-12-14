@@ -1,10 +1,9 @@
 ---
 name: kb-ui
 description: >-
-  Minimalist UI/UX design, art direction, and frontend craft using DESIGN.md,
-  Impeccable (default), Taste-Skill (bold), optical-motion laws, kobean ui check,
-  and chrome-devtools-mcp verification. Use when designing, building, restyling,
-  polishing, or auditing web or mobile interfaces.
+  Minimalist UI/UX design and frontend craft using domain-driven DESIGN.md
+  synthesis, Impeccable (default), Taste-Skill (bold), optical-motion laws,
+  kobean ui check, and chrome-devtools-mcp Computed DOM Finish Gate.
 ---
 
 # `kb-ui` — Minimalist UI/UX Craft, `DESIGN.md` & Closed-Loop Verification
@@ -24,13 +23,12 @@ Distilled from **Impeccable** (`pbakaus/impeccable`), **Taste-Skill** (`Leonxlnx
 1. **Mandatory on Antigravity:** On HTML/CSS/DOM work, read and apply the installed `modern-web-guidance` skill first so modern native primitives (`<dialog>`, popover, container queries, `:focus-visible`) are used over legacy hacks.
 2. Read `references/design/impeccable-taste.md` and `references/checklists/wcag.md` (from `.kobean/` or `~/.kobean/`).
 3. **Progressive Disclosure — Optical & Motion Laws:** Whenever styling components, refining spacing/radii, or authoring transitions, load `references/design/optical-motion.md` (`R_outer = R_inner + padding`, `4px/8px` grid, `150ms–220ms` GPU-only `transform/opacity`, `scale(0.98)` press, zero utility spring bounce, `prefers-reduced-motion`).
-4. Load scoped UI learnings if `.kobean/memory.yaml` exists: `kobean memory list --scope ui`.
+4. Load 2-tier scoped UI learnings if `.kobean/memory.yaml` exists: `kobean memory index --scope ui` (then `kobean memory list --scope ui` for matching triggers).
 
-### 2. Establish `DESIGN.md` First (`PRODUCT.md` Optional) & Mode
-1. **Contract Precedence:**
-   - Read **`DESIGN.md`** in the project root first for visual tokens, typography, geometry, and motion.
-   - Read **`PRODUCT.md`** (if present) for business domain, audience, and copy voice.
-   - If neither exists, scaffold `DESIGN.md` from `templates/DESIGN.md` (from `.kobean/` or `~/.kobean/`), and scaffold `PRODUCT.md` only when product copy or positioning is needed.
+### 2. Establish `DESIGN.md` First (Domain-Driven Synthesis) & Mode
+1. **Contract Precedence & Greenfield Synthesis:**
+   - Read **`DESIGN.md`** in the project root first for visual tokens, typography, geometry, and motion, plus **`PRODUCT.md`** (if present) and `project.yaml` `glossary:` for domain nouns and audience voice.
+   - **Domain-Driven `DESIGN.md` Synthesis (`ui-ux-pro-max v2.0` subordinate to Impeccable):** When scaffolding a new `DESIGN.md` from `templates/DESIGN.md` on a greenfield product, map product domain + audience -> section rhythm, typographic pairing (`display`/`sans`/`mono` with `tabular-nums`), tinted neutral surface ramp, and single focal accent token *before* writing components. All Impeccable anti-slop bans override lookup palettes unconditionally.
 2. Select the design mode:
    - **`default` (Impeccable Craft):** For product UIs, dashboards, forms, tables, settings, and workflows. Focus on clarity, hierarchy, `tabular-nums`, tinted neutrals, hairline borders, and complete states.
    - **`bold` (Taste-Skill 2.5 Art Direction):** Triggered when the user asks for `bold`, a landing page, marketing site, or portfolio. Enforce 1-section-per-screen rhythm at `1440x900`, equal left/right edges, `data-enter` hero entrance + 1–2 dealt visual moments, plain copy, and zero captions underneath visuals.
@@ -58,9 +56,9 @@ Never declare a UI task finished from static code alone:
    kobean ui check            # Add --strict for release/PR polish, or --url http://localhost:3000 for live axe-core
    ```
    Resolve every `UI-A11Y-*`, `UI-SLOP-*`, `UI-ASSET-*`, `UI-SURF-*`, and `UI-MOTION-*` finding per `references/checklists/ui-gates.md`.
-2. **Live Browser Verification (`chrome-devtools-mcp`):**
-   - Inspect layout, equal edges, and visual polish at `1440px`, `1024px`, `768px`, and `390px` (`resize_page` + `take_screenshot`).
-   - Verify the accessibility tree (`take_snapshot`) and zero console errors (`list_console_messages`).
+2. **Live Browser & Computed DOM Finish Gate (`chrome-devtools-mcp`):**
+   - Inspect layout, equal edges, accessibility tree (`take_snapshot`), and zero console errors (`list_console_messages`) across `1440px`, `1024px`, `768px`, and `390px` (`resize_page` + `take_screenshot`).
+   - **Mandatory Computed DOM Finish Gate (`taste-skill v2.5`):** At **`1440px` (`1440x900`)** and **`390px` (`390x844`)**, run `evaluate_script` (snippet in `references/checklists/ui-gates.md` §3) to prove: (a) `document.documentElement.scrollWidth <= window.innerWidth` (`0` horizontal overflow), (b) centered section containers satisfy `Math.abs(rect.left - (window.innerWidth - rect.right)) <= 2` (`<= 2px` left/right symmetry), and (c) `0` broken `<img>` (`complete && naturalWidth > 0`) or `0`-dimension `<svg>` elements.
    - On Antigravity, delegate deep accessibility or LCP regressions to `a11y-debugging` and `debug-optimize-lcp`.
 
 ## Required Output Footer

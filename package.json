@@ -1,6 +1,6 @@
 {
   "name": "kobean-skills",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Universal engineering skill distribution and multi-role agent orchestrator natively supporting Gemini CLI, Claude CLI, and Codex CLI.",
   "main": "bin/kobean.js",
   "bin": {
@@ -27,7 +27,8 @@
   "scripts": {
     "lint": "./scripts/lint.sh",
     "test": "node --test tests/*.test.js",
-    "check": "npm run lint && npm test",
+    "eval": "node evals/run-evals.js",
+    "check": "npm run lint && npm test && npm run eval",
     "install:global": "./scripts/install.sh",
     "init:repo": "./init.sh"
   },

@@ -53,7 +53,7 @@ flowchart TD
 | **6. Verify** | `kb-review` | `reviewer`, `security`, `supply-chain`, `performance`, `a11y-auditor`, `qa` | **Hard Block** on any secret (`betterleaks`), `CRITICAL`/`HIGH` AppSec bug, or failing test. |
 | **7. Deliver** | `kb-git`, `kb-ship` | `release-manager`, `tech-writer`, `devops` | Linear rebase, optional PR materiality delta, Diátaxis release docs, SemVer `CHANGELOG.md`. |
 
-Sources: [skills/kb-router/SKILL.md:23-37](../../skills/kb-router/SKILL.md#L23-L37), [skills/kb-spec/SKILL.md:21-55](../../skills/kb-spec/SKILL.md#L21-L55), [skills/kb-plan/SKILL.md:21-68](../../skills/kb-plan/SKILL.md#L21-L68), [skills/kb-build/SKILL.md:26-66](../../skills/kb-build/SKILL.md#L26-L66), [skills/kb-review/SKILL.md:24-79](../../skills/kb-review/SKILL.md#L24-L79), [skills/kb-git/SKILL.md:20-103](../../skills/kb-git/SKILL.md#L20-L103), [skills/kb-ship/SKILL.md:20-50](../../skills/kb-ship/SKILL.md#L20-L50)
+Sources: [skills/kb-router/SKILL.md:23-37](../../skills/kb-router/SKILL.md#L23-L37), [skills/kb-spec/SKILL.md:21-55](../../skills/kb-spec/SKILL.md#L21-L55), [skills/kb-plan/SKILL.md:20-65](../../skills/kb-plan/SKILL.md#L20-L65), [skills/kb-build/SKILL.md:26-66](../../skills/kb-build/SKILL.md#L26-L66), [skills/kb-review/SKILL.md:23-73](../../skills/kb-review/SKILL.md#L23-L73), [skills/kb-git/SKILL.md:19-102](../../skills/kb-git/SKILL.md#L19-L102), [skills/kb-ship/SKILL.md:20-50](../../skills/kb-ship/SKILL.md#L20-L50)
 
 ---
 
@@ -187,4 +187,4 @@ stateDiagram-v2
     ShipReady --> [*]
 ```
 
-Sources: [scripts/lint.sh:1-136](../../scripts/lint.sh#L1-L136), [bin/kobean.js:1687-1833](../../bin/kobean.js#L1687-L1833), [skills/kb-atlas/SKILL.md:67-76](../../skills/kb-atlas/SKILL.md#L67-L76), [skills/kb-review/SKILL.md:34-79](../../skills/kb-review/SKILL.md#L34-L79)
+Sources: [scripts/lint.sh:1-136](../../scripts/lint.sh#L1-L136), [bin/kobean.js:1687-1833](../../bin/kobean.js#L1687-L1833), [skills/kb-atlas/SKILL.md:67-76](../../skills/kb-atlas/SKILL.md#L67-L76), [skills/kb-review/SKILL.md:34-73](../../skills/kb-review/SKILL.md#L34-L73)

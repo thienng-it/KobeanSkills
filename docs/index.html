@@ -443,36 +443,67 @@
       margin-bottom: 32px;
     }
     .bento-card {
+      position: relative; overflow: hidden;
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--r-card); padding: 26px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
       box-shadow: var(--shadow-card), var(--specular);
-      transition: transform 240ms var(--ease), border-color 240ms var(--ease);
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), border-color 320ms var(--ease);
+    }
+    .bento-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--ink) 5%, transparent), transparent 65%);
+      transition: opacity 320ms var(--ease);
     }
     @media (hover: hover) and (pointer: fine) {
-      .bento-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+      .bento-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+      .bento-card:hover::before { opacity: 1; }
     }
     .bento-visual {
+      position: relative; z-index: 1;
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: var(--r-inner); padding: 18px;
+      border-radius: var(--r-inner); padding: 16px;
       display: flex; align-items: center; justify-content: center;
-      min-height: 158px; overflow: hidden;
+      min-height: 166px; overflow: hidden;
     }
     .bento-visual svg { width: 100%; max-width: 440px; height: auto; display: block; }
     .bento-tag {
-      font-family: var(--mono); font-size: 11px; font-weight: 650;
-      color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em;
     }
-    .bento-desc { font-size: 14.5px; color: var(--ink-2); margin-top: 6px; }
+    .bento-desc { font-size: 14.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.55; }
 
-    /* Lively SVG Micro-Animations */
-    .anim-bar-shrink { transform-origin: left center; animation: barBreathe 4.5s var(--ease) infinite alternate; }
-    @keyframes barBreathe { 0% { transform: scaleX(1); } 100% { transform: scaleX(0.94); } }
-    .anim-float { animation: gentleFloat 3.8s ease-in-out infinite; }
-    @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    .anim-dash { stroke-dasharray: 4 4; animation: dashFlow 1.2s linear infinite; }
-    .anim-ring { transform-origin: center; animation: ringPulse 2.8s ease-out infinite; }
-    @keyframes ringPulse { 0% { transform: scale(0.92); opacity: 0.7; } 100% { transform: scale(1.18); opacity: 0; } }
+    /* Refined Optical-Motion Micro-Animations (Apple / Linear Restraint) */
+    .meter-fill {
+      transform-box: fill-box; transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bento-card.in .meter-fill { transform: scaleX(1); }
+    .meter-fill-fast { transition-delay: 140ms; }
+    .sheen-sweep { animation: sheenGlide 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    @keyframes sheenGlide {
+      0%, 58% { transform: translateX(-140px); opacity: 0; }
+      68% { opacity: 0.55; }
+      88% { transform: translateX(460px); opacity: 0; }
+      100% { transform: translateX(460px); opacity: 0; }
+    }
+    .scan-beam { animation: scanVertical 5.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    @keyframes scanVertical {
+      0%, 8% { transform: translateY(0px); opacity: 0; }
+      16% { opacity: 0.9; }
+      84% { opacity: 0.9; }
+      92%, 100% { transform: translateY(92px); opacity: 0; }
+    }
+    .receipt-chip {
+      opacity: 0; transform: translateY(4px);
+      transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bento-card.in .receipt-chip { opacity: 1; transform: translateY(0); }
+    .bento-card.in .rc-1 { transition-delay: 120ms; }
+    .bento-card.in .rc-2 { transition-delay: 220ms; }
+    .bento-card.in .rc-3 { transition-delay: 320ms; }
+    .bento-card.in .rc-4 { transition-delay: 420ms; }
 
     .compare-wrap {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
@@ -876,7 +907,7 @@
         </div>
 
         <div class="bento-grid">
-          <!-- Picture 1: Passive Context-Bill Gauge -->
+          <!-- Picture 1: Passive Context-Bill Meter (Architectural Spring Reveal + Subtle Specular Gleam) -->
           <article class="bento-card reveal">
             <div>
               <div class="bento-tag">Token Economy · kobean budget</div>
@@ -884,22 +915,42 @@
               <p class="bento-desc">Strictly 10 entry skills enforced by CI so your agent starts sharp and spends tokens on real code.</p>
             </div>
             <div class="bento-visual">
-              <svg viewBox="0 0 420 128" role="img" aria-label="Token budget comparison chart">
-                <text x="12" y="26" fill="var(--ink-3)" font-family="var(--sans)" font-size="12" font-weight="600">Typical 300-Skill Pack</text>
-                <text x="408" y="26" text-anchor="end" fill="var(--danger)" font-family="var(--mono)" font-size="12" font-weight="700">9,200 tokens</text>
-                <rect x="12" y="36" width="396" height="16" rx="8" fill="var(--danger-soft)" />
-                <rect class="anim-bar-shrink" x="12" y="36" width="372" height="16" rx="8" fill="var(--danger)" opacity="0.82" />
+              <svg viewBox="0 0 420 132" role="img" aria-label="Token budget comparison meter">
+                <defs>
+                  <linearGradient id="gleam1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="white" stop-opacity="0"/>
+                    <stop offset="50%" stop-color="white" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="clip-kb-bar"><rect x="12" y="88" width="52" height="14" rx="7"/></clipPath>
+                </defs>
+                <!-- Subtle Ruler Ticks -->
+                <line x1="12" y1="116" x2="408" y2="116" stroke="var(--border)" stroke-width="1"/>
+                <text x="12" y="128" fill="var(--ink-3)" font-family="var(--mono)" font-size="9.5">0t</text>
+                <text x="90" y="128" text-anchor="middle" fill="var(--ink-3)" font-family="var(--mono)" font-size="9.5">1,800t cap</text>
+                <text x="408" y="128" text-anchor="end" fill="var(--ink-3)" font-family="var(--mono)" font-size="9.5">9,200t</text>
 
-                <text x="12" y="84" fill="var(--ink)" font-family="var(--sans)" font-size="12.5" font-weight="700">KobeanSkills v0.4 (10 Skills)</text>
-                <text x="408" y="84" text-anchor="end" fill="var(--ok)" font-family="var(--mono)" font-size="12.5" font-weight="700">1,185 / 1,800t ✓</text>
-                <rect x="12" y="94" width="396" height="18" rx="9" fill="var(--border)" />
-                <rect x="12" y="94" width="64" height="18" rx="9" fill="var(--ok)" />
-                <line x1="94" y1="90" x2="94" y2="116" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 2" />
+                <!-- Row 1: 300-Skill Pack (Calm Matte Neutral) -->
+                <text x="12" y="24" fill="var(--ink-3)" font-family="var(--sans)" font-size="12" font-weight="550">Typical 300-Skill Pack</text>
+                <text x="408" y="24" text-anchor="end" fill="var(--ink-3)" font-family="var(--mono)" font-size="11.5" font-weight="600">9,200 tokens</text>
+                <rect x="12" y="34" width="396" height="12" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+                <rect class="meter-fill" x="12" y="34" width="388" height="12" rx="6" fill="var(--ink-3)" opacity="0.32"/>
+
+                <!-- Row 2: KobeanSkills (Single Crisp Focal Accent) -->
+                <text x="12" y="78" fill="var(--ink)" font-family="var(--sans)" font-size="12.5" font-weight="650">KobeanSkills v0.4.1 (10 Skills)</text>
+                <text x="408" y="78" text-anchor="end" fill="var(--ink)" font-family="var(--mono)" font-size="12" font-weight="650">1,185 / 1,800t</text>
+                <rect x="12" y="88" width="396" height="14" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+                <rect class="meter-fill meter-fill-fast" x="12" y="88" width="52" height="14" rx="7" fill="var(--info)"/>
+                <g clip-path="url(#clip-kb-bar)">
+                  <rect class="sheen-sweep" x="0" y="84" width="60" height="24" fill="url(#gleam1)"/>
+                </g>
+                <!-- Hairline CI Cap Marker -->
+                <line x1="90" y1="82" x2="90" y2="112" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="2 2"/>
               </svg>
             </div>
           </article>
 
-          <!-- Picture 2: AgentShield & Freeze Lock -->
+          <!-- Picture 2: Editorial Guardrail Console (Optical Scan Sweep, Zero Antivirus Cliché) -->
           <article class="bento-card reveal">
             <div>
               <div class="bento-tag">Security &amp; Boundaries · shield + freeze</div>
@@ -907,25 +958,49 @@
               <p class="bento-desc"><code>kobean freeze</code> overrides all 24 roles, and <code>kobean shield</code> scans MCPs &amp; rules offline.</p>
             </div>
             <div class="bento-visual">
-              <svg viewBox="0 0 420 128" role="img" aria-label="AgentShield and freeze lock diagram">
-                <circle class="anim-ring" cx="76" cy="64" r="36" fill="none" stroke="var(--ok)" stroke-width="2" />
-                <path class="anim-float" d="M76 26 L108 38 V66 C108 86 94 100 76 108 C58 100 44 86 44 66 V38 Z" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2.2" />
-                <path class="anim-float" d="M64 65 L73 74 L90 55" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <svg viewBox="0 0 420 132" role="img" aria-label="Freeze lock and AgentShield file guard console">
+                <defs>
+                  <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--info)" stop-opacity="0"/>
+                    <stop offset="50%" stop-color="var(--info)" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="var(--info)" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="clip-guard"><rect x="16" y="10" width="388" height="112" rx="12"/></clipPath>
+                </defs>
+                <rect x="16" y="10" width="388" height="112" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
 
-                <rect x="142" y="20" width="262" height="36" rx="10" fill="var(--surface)" stroke="var(--border-strong)" />
-                <text x="156" y="42" fill="var(--ink)" font-family="var(--mono)" font-size="11.5">migrations/locked/**</text>
-                <rect x="330" y="28" width="64" height="20" rx="10" fill="var(--danger-soft)" />
-                <text x="362" y="42" text-anchor="middle" fill="var(--danger)" font-family="var(--mono)" font-size="10" font-weight="700">FROZEN</text>
+                <!-- Row 1: Frozen Path -->
+                <text x="32" y="34" fill="var(--ink)" font-family="var(--mono)" font-size="11.5">migrations/locked/**</text>
+                <rect x="316" y="20" width="72" height="20" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1"/>
+                <circle cx="328" cy="30" r="3" fill="var(--ink-2)"/>
+                <text x="336" y="33.5" fill="var(--ink)" font-family="var(--mono)" font-size="9.5" font-weight="600">FROZEN</text>
+                <line x1="32" y1="48" x2="388" y2="48" stroke="var(--border)" stroke-width="1"/>
 
-                <rect x="142" y="70" width="262" height="36" rx="10" fill="var(--surface)" stroke="var(--border-strong)" />
-                <text x="156" y="92" fill="var(--ink)" font-family="var(--mono)" font-size="11.5">SHIELD-INJ · EXEC · SEC</text>
-                <rect x="340" y="78" width="54" height="20" rx="10" fill="var(--ok-soft)" />
-                <text x="367" y="92" text-anchor="middle" fill="var(--ok)" font-family="var(--mono)" font-size="10" font-weight="700">0 HITS</text>
+                <!-- Row 2: Rules Scan -->
+                <text x="32" y="70" fill="var(--ink-2)" font-family="var(--mono)" font-size="11.5">rules/AGENTS.md · skills/**</text>
+                <rect x="316" y="56" width="72" height="20" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+                <circle cx="328" cy="66" r="3" fill="var(--ok)"/>
+                <text x="336" y="69.5" fill="var(--ink-2)" font-family="var(--mono)" font-size="9.5" font-weight="600">0 HITS</text>
+                <line x1="32" y1="84" x2="388" y2="84" stroke="var(--border)" stroke-width="1"/>
+
+                <!-- Row 3: MCP Audit -->
+                <text x="32" y="106" fill="var(--ink-2)" font-family="var(--mono)" font-size="11.5">.kobean/mcp.json · 48 presets</text>
+                <rect x="316" y="92" width="72" height="20" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+                <circle cx="328" cy="102" r="3" fill="var(--ok)"/>
+                <text x="336" y="105.5" fill="var(--ink-2)" font-family="var(--mono)" font-size="9.5" font-weight="600">CLEAN</text>
+
+                <!-- Whisper-Thin Optical Scan Line -->
+                <g clip-path="url(#clip-guard)">
+                  <g class="scan-beam">
+                    <rect x="16" y="10" width="388" height="22" fill="url(#scanGrad)"/>
+                    <line x1="16" y1="21" x2="404" y2="21" stroke="var(--info)" stroke-width="1" opacity="0.55"/>
+                  </g>
+                </g>
               </svg>
             </div>
           </article>
 
-          <!-- Picture 3: 4-Agent Sync Hub -->
+          <!-- Picture 3: 4-Agent Sync Bus (Monochrome Hairlines + Physics-Eased Light Beads) -->
           <article class="bento-card reveal">
             <div>
               <div class="bento-tag">Universal Sync · 1 Folder → 4 Agents</div>
@@ -933,32 +1008,57 @@
               <p class="bento-desc">One <code>.kobean/mcp.json</code> compiles instantly into Antigravity, Claude Code, Gemini CLI, and Codex TOML.</p>
             </div>
             <div class="bento-visual">
-              <svg viewBox="0 0 420 128" role="img" aria-label="4-agent MCP sync hub">
-                <path class="anim-dash" d="M 142 64 C 195 64, 215 24, 272 24" fill="none" stroke="var(--accent)" stroke-width="2" />
-                <path class="anim-dash" d="M 142 64 C 195 64, 215 50, 272 50" fill="none" stroke="var(--info)" stroke-width="2" />
-                <path class="anim-dash" d="M 142 64 C 195 64, 215 78, 272 78" fill="none" stroke="var(--ok)" stroke-width="2" />
-                <path class="anim-dash" d="M 142 64 C 195 64, 215 104, 272 104" fill="none" stroke="var(--accent)" stroke-width="2" />
+              <svg viewBox="0 0 420 132" role="img" aria-label="4-agent MCP sync hub">
+                <!-- Crisp 1px Monochrome Bus Tracks -->
+                <path id="sync-p1" d="M 146 66 C 204 66, 212 24, 272 24" fill="none" stroke="var(--border-strong)" stroke-width="1.25"/>
+                <path id="sync-p2" d="M 146 66 C 204 66, 212 52, 272 52" fill="none" stroke="var(--border-strong)" stroke-width="1.25"/>
+                <path id="sync-p3" d="M 146 66 C 204 66, 212 80, 272 80" fill="none" stroke="var(--border-strong)" stroke-width="1.25"/>
+                <path id="sync-p4" d="M 146 66 C 204 66, 212 108, 272 108" fill="none" stroke="var(--border-strong)" stroke-width="1.25"/>
 
-                <rect x="14" y="38" width="128" height="52" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
-                <text x="78" y="61" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="12" font-weight="700">.kobean/</text>
-                <text x="78" y="78" text-anchor="middle" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">48 MCP Presets</text>
+                <!-- Calm Staggered Optical Light Packets (Single Accent) -->
+                <circle r="2.75" fill="var(--info)" opacity="0">
+                  <animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"><mpath href="#sync-p1"/></animateMotion>
+                  <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.85;1" dur="3.6s" begin="0s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="2.75" fill="var(--info)" opacity="0">
+                  <animateMotion dur="3.6s" begin="0.9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"><mpath href="#sync-p2"/></animateMotion>
+                  <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.85;1" dur="3.6s" begin="0.9s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="2.75" fill="var(--info)" opacity="0">
+                  <animateMotion dur="3.6s" begin="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"><mpath href="#sync-p3"/></animateMotion>
+                  <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.85;1" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
+                </circle>
+                <circle r="2.75" fill="var(--info)" opacity="0">
+                  <animateMotion dur="3.6s" begin="2.7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"><mpath href="#sync-p4"/></animateMotion>
+                  <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.85;1" dur="3.6s" begin="2.7s" repeatCount="indefinite"/>
+                </circle>
 
-                <rect x="272" y="12" width="134" height="23" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
-                <text x="339" y="27" text-anchor="middle" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="600">Antigravity</text>
+                <!-- Source Node -->
+                <rect x="14" y="40" width="132" height="52" rx="12" fill="var(--surface)" stroke="var(--info)" stroke-width="1.25"/>
+                <text x="80" y="63" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="12" font-weight="650">.kobean/</text>
+                <text x="80" y="80" text-anchor="middle" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">48 MCP · 24 Roles</text>
 
-                <rect x="272" y="39" width="134" height="23" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
-                <text x="339" y="54" text-anchor="middle" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="600">Claude Code</text>
+                <!-- 4 Target IDE Pills -->
+                <rect x="272" y="12" width="134" height="24" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+                <circle cx="286" cy="24" r="2.5" fill="var(--ink-3)"/>
+                <text x="296" y="28" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="550">Antigravity</text>
 
-                <rect x="272" y="66" width="134" height="23" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
-                <text x="339" y="81" text-anchor="middle" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="600">Gemini CLI</text>
+                <rect x="272" y="40" width="134" height="24" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+                <circle cx="286" cy="52" r="2.5" fill="var(--ink-3)"/>
+                <text x="296" y="56" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="550">Claude Code</text>
 
-                <rect x="272" y="93" width="134" height="23" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
-                <text x="339" y="108" text-anchor="middle" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="600">OpenAI Codex</text>
+                <rect x="272" y="68" width="134" height="24" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+                <circle cx="286" cy="80" r="2.5" fill="var(--ink-3)"/>
+                <text x="296" y="84" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="550">Gemini CLI</text>
+
+                <rect x="272" y="96" width="134" height="24" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+                <circle cx="286" cy="108" r="2.5" fill="var(--ink-3)"/>
+                <text x="296" y="112" fill="var(--ink)" font-family="var(--sans)" font-size="11.5" font-weight="550">OpenAI Codex</text>
               </svg>
             </div>
           </article>
 
-          <!-- Picture 4: Commit-Bound PR Evidence Receipt -->
+          <!-- Picture 4: Commit-Bound PR Evidence Receipt (Staggered Gate Chips + Subtle Glass Sheen) -->
           <article class="bento-card reveal">
             <div>
               <div class="bento-tag">Self-Proving PRs · kobean pr-receipt</div>
@@ -966,15 +1066,45 @@
               <p class="bento-desc">Cryptographically binds <code>HEAD</code> SHA, test results, budget, shield, and evals right into the PR body.</p>
             </div>
             <div class="bento-visual">
-              <svg viewBox="0 0 420 128" role="img" aria-label="Commit-bound PR evidence receipt card">
-                <rect x="18" y="12" width="384" height="104" rx="14" fill="var(--surface)" stroke="var(--border-strong)" />
-                <text x="34" y="36" fill="var(--ink)" font-family="var(--sans)" font-size="13" font-weight="700">PR Evidence Receipt</text>
-                <rect x="304" y="21" width="84" height="22" rx="11" fill="var(--ok-soft)" />
-                <text x="346" y="36" text-anchor="middle" fill="var(--ok)" font-family="var(--mono)" font-size="10.5" font-weight="700">VERIFIED</text>
-                <line x1="34" y1="50" x2="386" y2="50" stroke="var(--border)" />
+              <svg viewBox="0 0 420 132" role="img" aria-label="Commit-bound PR evidence receipt card">
+                <defs>
+                  <linearGradient id="gleam4" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="white" stop-opacity="0"/>
+                    <stop offset="50%" stop-color="white" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="clip-rcpt"><rect x="16" y="10" width="388" height="112" rx="12"/></clipPath>
+                </defs>
+                <rect x="16" y="10" width="388" height="112" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"/>
+                <text x="32" y="34" fill="var(--ink)" font-family="var(--sans)" font-size="13" font-weight="650">PR Evidence Receipt</text>
+                <rect x="306" y="20" width="82" height="20" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1"/>
+                <circle cx="318" cy="30" r="3" fill="var(--ok)"/>
+                <text x="326" y="33.5" fill="var(--ink)" font-family="var(--mono)" font-size="9.5" font-weight="600">VERIFIED</text>
+                <line x1="32" y1="48" x2="388" y2="48" stroke="var(--border)" stroke-width="1"/>
 
-                <text x="34" y="72" fill="var(--ink-3)" font-family="var(--mono)" font-size="11">HEAD 06662c7 · sha256:8e16dc97...</text>
-                <text x="34" y="96" fill="var(--ok)" font-family="var(--mono)" font-size="11.5" font-weight="600">✓ budget  ✓ shield  ✓ 16/16 tests  ✓ 4/4 evals</text>
+                <text x="32" y="70" fill="var(--ink-3)" font-family="var(--mono)" font-size="11">HEAD d96b663 · sha256:5eaab9ae...</text>
+
+                <!-- 4 Staggered Gate Pills -->
+                <g class="receipt-chip rc-1">
+                  <rect x="32" y="84" width="76" height="22" rx="6" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+                  <text x="70" y="98.5" text-anchor="middle" fill="var(--ink-2)" font-family="var(--mono)" font-size="10">✓ budget</text>
+                </g>
+                <g class="receipt-chip rc-2">
+                  <rect x="116" y="84" width="76" height="22" rx="6" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+                  <text x="154" y="98.5" text-anchor="middle" fill="var(--ink-2)" font-family="var(--mono)" font-size="10">✓ shield</text>
+                </g>
+                <g class="receipt-chip rc-3">
+                  <rect x="200" y="84" width="96" height="22" rx="6" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+                  <text x="248" y="98.5" text-anchor="middle" fill="var(--ink-2)" font-family="var(--mono)" font-size="10">✓ 20/20 test</text>
+                </g>
+                <g class="receipt-chip rc-4">
+                  <rect x="304" y="84" width="84" height="22" rx="6" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+                  <text x="346" y="98.5" text-anchor="middle" fill="var(--ink-2)" font-family="var(--mono)" font-size="10">✓ 4/4 eval</text>
+                </g>
+
+                <g clip-path="url(#clip-rcpt)">
+                  <rect class="sheen-sweep" x="0" y="10" width="96" height="112" fill="url(#gleam4)"/>
+                </g>
               </svg>
             </div>
           </article>
@@ -987,7 +1117,7 @@
                 <th>What Matters</th>
                 <th>Raw Prompts</th>
                 <th>Huge Skill Packs</th>
-                <th class="col-win">KobeanSkills v0.4</th>
+                <th class="col-win">KobeanSkills v0.4.1</th>
               </tr>
             </thead>
             <tbody>
@@ -1171,7 +1301,18 @@
       const meta = document.querySelector('meta[name="color-scheme"]');
       if (meta) meta.content = next;
       try { localStorage.setItem('kobean-theme', next); } catch (_) {}
-      updateThemeIcon();
+      // Subtle Pointer-Tracking Spotlight on Bento Cards (Linear / Apple Restraint)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.bento-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+          card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+        }, { passive: true });
+      });
+    }
+
+    updateThemeIcon();
     }
 
     // Install Switcher
@@ -1641,6 +1782,17 @@ gates: ["kobean role verify", "kobean shield", "kobean ui check --strict", "kobe
       const bar = document.getElementById('scroll-bar');
       if (bar && h > 0) bar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / h))})`;
     }, { passive: true });
+
+    // Subtle Pointer-Tracking Spotlight on Bento Cards (Linear / Apple Restraint)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.bento-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+          card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+        }, { passive: true });
+      });
+    }
 
     updateThemeIcon();
     runSim('micro');

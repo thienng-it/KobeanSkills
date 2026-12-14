@@ -696,32 +696,32 @@
 
         <div class="why-grid">
           <article class="why-card">
-            <div class="why-metric"><span>65%</span> fewer tokens</div>
-            <h3>Right-sized context per task</h3>
-            <p class="mini-desc">A 1-line fix never loads 5 architecture manuals. <code>kb-router</code> picks Micro, Standard, or Deep automatically.</p>
+            <div class="why-metric"><span>1,185</span> / 1,800t cap</div>
+            <h3>Zero passive skill bloat</h3>
+            <p class="mini-desc">CI-enforced <code>kobean budget</code> caps startup overhead while <code>memory index</code> cuts recall tokens <code>3.65&times;</code>.</p>
             <div class="why-visual">
-              <div style="color:var(--ink-3);">Before: 8,400 tokens for a typo</div>
-              <div style="color:var(--ok); font-weight:600;">Kobean: 310 tokens · Micro inline</div>
+              <div style="color:var(--ink-3);">300-skill packs: 9,200+ passive tokens</div>
+              <div style="color:var(--ok); font-weight:600;">Kobean v0.4: 1,185t · ASD-STE100 crisp</div>
             </div>
           </article>
 
           <article class="why-card">
             <div class="why-metric"><span>1</span> folder · <span>4</span> agents</div>
             <h3>Zero MCP &amp; rule drift</h3>
-            <p class="mini-desc">Edit <code>.kobean/mcp.json</code> once and sync Claude, Antigravity, Gemini CLI, and Codex TOML in 50ms.</p>
+            <p class="mini-desc">Edit <code>.kobean/mcp.json</code> once and sync 48 presets across Claude, Antigravity, Gemini CLI, and Codex TOML.</p>
             <div class="why-visual">
-              <div style="color:var(--ink-3);">$ kobean mcp add figma-context</div>
-              <div style="color:var(--ok); font-weight:600;">✓ Synced 4 agent configs · 0 drift</div>
+              <div style="color:var(--ink-3);">$ kobean mcp add headroom</div>
+              <div style="color:var(--ok); font-weight:600;">✓ Shield clean · Synced 4 agent configs</div>
             </div>
           </article>
 
           <article class="why-card">
-            <div class="why-metric"><span>0</span> silent overwrites</div>
-            <h3>Hard git &amp; UI gates</h3>
-            <p class="mini-desc">Subagents cannot bluff. <code>role verify</code> checks <code>git diff</code> and <code>ui check</code> blocks broken a11y &amp; AI slop.</p>
+            <div class="why-metric"><span>100%</span> verifiable gates</div>
+            <h3>Shield, freeze &amp; PR receipts</h3>
+            <p class="mini-desc"><code>kobean shield</code> catches prompt injection, <code>freeze</code> locks paths across all 24 roles, and <code>pr-receipt</code> binds proofs to <code>HEAD</code>.</p>
             <div class="why-visual">
-              <div style="color:var(--danger);">✗ frontend touched migrations/</div>
-              <div style="color:var(--ok); font-weight:600;">✓ Blocked &amp; escalated → architect</div>
+              <div style="color:var(--danger);">✗ frontend touched frozen migrations/</div>
+              <div style="color:var(--ok); font-weight:600;">✓ Blocked · PR Receipt VERIFIED (4/4 evals)</div>
             </div>
           </article>
         </div>
@@ -737,11 +737,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>Multi-Agent Runtime Support</strong></td><td>1 tool only</td><td>1–2 tools, manual copy</td><td class="col-win">Antigravity + Claude + Gemini + Codex</td></tr>
-              <tr><td><strong>Role Write Isolation</strong></td><td>Honor system</td><td>Prompt-only hints</td><td class="col-win">Deterministic <code>kobean role verify</code></td></tr>
-              <tr><td><strong>Minimalist UI/UX Enforcement</strong></td><td>Generic AI slop</td><td>Static prompts only</td><td class="col-win"><code>DESIGN.md</code> + <code>optical-motion.md</code> + <code>ui check</code></td></tr>
-              <tr><td><strong>Self-Learning Without Bloat</strong></td><td>2,000-line messy file</td><td>None</td><td class="col-win">&le; 30 scoped rules (<code>.kobean/memory.yaml</code>)</td></tr>
-              <tr><td><strong>Upgrade Safety &amp; Zero Deps</strong></td><td>Manual merge conflicts</td><td>Wipes local edits</td><td class="col-win"><code>init --upgrade</code> preserves local state · 0 npm deps</td></tr>
+              <tr><td><strong>Passive Context Budget</strong></td><td>Unbounded drift</td><td>5,000–12,000t startup tax</td><td class="col-win">CI-capped <code>kobean budget</code> (1,185 / 1,800t)</td></tr>
+              <tr><td><strong>Trust, Shield &amp; Freeze Locks</strong></td><td>Honor system</td><td>Prompt-only hints</td><td class="col-win"><code>kobean shield</code> + <code>freeze</code> + <code>role verify</code></td></tr>
+              <tr><td><strong>Minimalist UI &amp; Editorial SVG</strong></td><td>Generic AI slop</td><td>Static prompts only</td><td class="col-win"><code>DESIGN.md</code> + DOM gate + <code>ATLAS-SVG-*</code> lint</td></tr>
+              <tr><td><strong>Glossary &amp; 2-Tier Memory</strong></td><td>2,000-line messy file</td><td>Heavy SQLite daemons</td><td class="col-win"><code>glossary:</code> + <code>memory index</code> (3.65&times; leaner, 0 daemons)</td></tr>
+              <tr><td><strong>Self-Proving PRs &amp; Evals</strong></td><td>Unchecked checkboxes</td><td>Unmeasured skills</td><td class="col-win">Commit-bound <code>pr-receipt</code> + <code>npm run eval</code> (4/4)</td></tr>
             </tbody>
           </table>
         </div>
@@ -838,28 +838,28 @@
 
         <div class="anatomy-grid">
           <article class="anatomy-card">
-            <div><div class="mini-card-head"><span class="badge">.kobean/project.yaml</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Auto-detected stack, test commands, human <code>persona</code>, and role folder overrides.</p></div>
-            <div class="anatomy-sample">persona: "auto" · frameworks: ["nextjs"]</div>
+            <div><div class="mini-card-head"><span class="badge">.kobean/project.yaml</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Auto-sensed stack, <code>persona</code>, <code>freeze</code> locks, Ubiquitous <code>glossary</code>, and role overrides.</p></div>
+            <div class="anatomy-sample">persona: "auto" · freeze · glossary</div>
           </article>
           <article class="anatomy-card">
-            <div><div class="mini-card-head"><span class="badge">.kobean/memory.yaml</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Bounded (&le; 30) scope-tagged repo learnings injected selectively by role.</p></div>
-            <div class="anatomy-sample">MEM-001 [ui] Use native &lt;dialog&gt;</div>
+            <div><div class="mini-card-head"><span class="badge">.kobean/memory.yaml</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">2-tier indexed (&le; 30), confidence-scored repo learnings (<code>3.65&times;</code> leaner recall).</p></div>
+            <div class="anatomy-sample">MEM-001 [ui] (0.90) Use &lt;dialog&gt;</div>
           </article>
           <article class="anatomy-card">
             <div><div class="mini-card-head"><span class="badge">DESIGN.md</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Portable visual tokens &amp; geometry. Auto-allowlists brand hex colors in <code>ui check</code>.</p></div>
-            <div class="anatomy-sample">Canvas: #FAF9F6 · Radius: R_in + pad</div>
+            <div class="anatomy-sample">Canvas: #FAF9F6 · Computed DOM gate</div>
           </article>
           <article class="anatomy-card">
-            <div><div class="mini-card-head"><span class="badge">.kobean/mcp.json</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">Single source of truth compiled into Claude, Antigravity, Gemini, and Codex configs.</p></div>
-            <div class="anatomy-sample">figma-context · agentation · shadcn</div>
+            <div><div class="mini-card-head"><span class="badge">.kobean/mcp.json</span><span class="badge badge-ok">Preserved</span></div><p class="mini-desc">48 vetted presets audited by <code>kobean shield</code> and compiled to 4 agent configs.</p></div>
+            <div class="anatomy-sample">figma · headroom · claude-mem · rea</div>
           </article>
           <article class="anatomy-card">
-            <div><div class="mini-card-head"><span class="badge">.beads/</span><span class="badge badge-info">Task Graph</span></div><p class="mini-desc">Dependency-ordered issue queue via <code>bd</code>. Zero ad-hoc <code>tasks.md</code> drift.</p></div>
-            <div class="anatomy-sample">$ bd ready --json → 2 unblocked</div>
+            <div><div class="mini-card-head"><span class="badge">.beads/</span><span class="badge badge-info">Task Graph</span></div><p class="mini-desc">Dependency-ordered GSD Waves via <code>bd</code>. Zero ad-hoc <code>tasks.md</code> drift.</p></div>
+            <div class="anatomy-sample">$ bd ready --json → Wave 2 unblocked</div>
           </article>
           <article class="anatomy-card">
-            <div><div class="mini-card-head"><span class="badge">.kobean/{skills,roles}</span><span class="badge badge-accent">Upgradable</span></div><p class="mini-desc">Air-gapped 10 entry skills, 24 v2 role contracts, and <code>doctrine.md</code>.</p></div>
-            <div class="anatomy-sample">escalates_to · max_retries · 0 leaks</div>
+            <div><div class="mini-card-head"><span class="badge">.kobean/{skills,roles}</span><span class="badge badge-accent">Upgradable</span></div><p class="mini-desc">Air-gapped 10 entry skills (<code>1,185/1,800t</code> cap), 24 v2 roles, and <code>doctrine.md</code>.</p></div>
+            <div class="anatomy-sample">budget · shield · pr-receipt · 4/4 evals</div>
           </article>
         </div>
       </div>
@@ -963,10 +963,10 @@
         nodes: ['n-prompt', 'n-router', 'n-deep', 'n-gate'],
         lines: [
           { cls: 't-dim', txt: '$ prompt: "Build expiring team invite system"' },
-          { cls: 't-acc', txt: '[kb-spec] Dual-Layer spec.md + STRIDE threats.md -> .beads/' },
-          { cls: 't-dim', txt: '[parallel] backend (src/server/**) + frontend (src/web/**)' },
-          { cls: 't-ok',  txt: '[✓] role verify + betterleaks (0 leaks) + 18/18 tests PASS' },
-          { cls: 't-ok',  txt: '[memory] Saved MEM-005 [auth] -> .kobean/memory.yaml' }
+          { cls: 't-acc', txt: '[kb-spec] Dual-Layer spec.md + glossary + STRIDE threats -> .beads/' },
+          { cls: 't-dim', txt: '[wave 2] backend (src/server/**) + frontend (src/web/**) [input_hash]' },
+          { cls: 't-ok',  txt: '[✓] shield + role verify + betterleaks (0) + 16/16 tests PASS' },
+          { cls: 't-ok',  txt: '[✓] kobean pr-receipt -> VERIFIED (1,185/1,800t · 4/4 evals)' }
         ]
       }
     };
@@ -1092,18 +1092,18 @@ gates: ["kobean role verify", "kobean ui check --strict", "betterleaks"]</pre>`
       document.getElementById('persona-body').innerHTML = p.html;
     }
 
-    // Stage 4: Small Pieces Data (10 Skills, 24 Roles, 45 MCPs, 25 CLI)
+    // Stage 4: Small Pieces Data (10 Skills, 24 Roles, 48 MCPs, 30 CLI)
     const SKILLS = [
-      { id: 'kb-router', cat: 'Core', desc: 'Micro/Standard/Deep token routing, project.yaml persona & memory.yaml.', cmd: 'bunx kobean-skills skill router' },
-      { id: 'kb-spec', cat: 'Plan', desc: 'Ponytail Ultra gate, Dual-Layer spec.md, and conditional STRIDE threats.', cmd: 'bunx kobean-skills skill spec' },
-      { id: 'kb-plan', cat: 'Plan', desc: 'OpenAPI/DB contracts, plan.md, and dependency-ordered .beads/ tasks.', cmd: 'bunx kobean-skills skill plan' },
-      { id: 'kb-build', cat: 'Build', desc: 'TDD subagent execution, kobean role verify, and 7-field YAML handoffs.', cmd: 'bunx kobean-skills skill build' },
-      { id: 'kb-ui', cat: 'Design', desc: 'DESIGN.md + optical-motion.md + Design MCPs + kobean ui check.', cmd: 'bunx kobean-skills skill ui' },
-      { id: 'kb-atlas', cat: 'Docs', desc: '<=15-node architecture diagrams, HTML explainers & kobean atlas check.', cmd: 'bunx kobean-skills skill atlas' },
-      { id: 'kb-debug', cat: 'Verify', desc: 'Reproduce first, regression test first, 3-retry cap & memory capture.', cmd: 'bunx kobean-skills skill debug' },
-      { id: 'kb-review', cat: 'Verify', desc: 'Ponytail diff review, Trail of Bits fp-check, betterleaks & ui check.', cmd: 'bunx kobean-skills skill review' },
-      { id: 'kb-git', cat: 'Ship', desc: 'Branch lifecycle, Conventional Commits, linear rebase & clean PRs.', cmd: 'bunx kobean-skills skill git' },
-      { id: 'kb-ship', cat: 'Ship', desc: 'kobean status & ui check gates, changelogs, ADRs & rollback plans.', cmd: 'bunx kobean-skills skill ship' }
+      { id: 'kb-router', cat: 'Core', desc: 'Micro/Standard/Deep routing, glossary, 2-tier memory index & GSD Waves.', cmd: 'bunx kobean-skills skill router' },
+      { id: 'kb-spec', cat: 'Plan', desc: 'Ponytail Ultra gate, glossary grilling, Dual-Layer spec.md & STRIDE.', cmd: 'bunx kobean-skills skill spec' },
+      { id: 'kb-plan', cat: 'Plan', desc: 'OpenAPI/DB contracts, freeze-aware plan.md & .beads/ wave graph.', cmd: 'bunx kobean-skills skill plan' },
+      { id: 'kb-build', cat: 'Build', desc: 'TDD + Surgical-Diffs, freeze/role verify & 8-field input_hash handoffs.', cmd: 'bunx kobean-skills skill build' },
+      { id: 'kb-ui', cat: 'Design', desc: 'Domain DESIGN.md + optical-motion + ui check + Computed DOM gate.', cmd: 'bunx kobean-skills skill ui' },
+      { id: 'kb-atlas', cat: 'Docs', desc: 'Diagnose mode, Editorial SVG (4px/0-shadow), explainers & atlas check.', cmd: 'bunx kobean-skills skill atlas' },
+      { id: 'kb-debug', cat: 'Verify', desc: 'Reproduce first, regression test first, 3-retry cap & memory mine.', cmd: 'bunx kobean-skills skill debug' },
+      { id: 'kb-review', cat: 'Verify', desc: 'Ponytail review, AgentShield, betterleaks, 2nd-model check & QA.', cmd: 'bunx kobean-skills skill review' },
+      { id: 'kb-git', cat: 'Ship', desc: 'Branch lifecycle, Conventional Commits, shield & commit-bound pr-receipt.', cmd: 'bunx kobean-skills skill git' },
+      { id: 'kb-ship', cat: 'Ship', desc: 'budget/shield/pr-receipt gates, Diataxis docs, ADRs & rollback plans.', cmd: 'bunx kobean-skills skill ship' }
     ];
     const ROLES = [
       { id: 'explorer', cat: 'discover', tier: 'flash', sub: 'research', esc: 'architect', scopes: 'global' },

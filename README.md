@@ -1,13 +1,15 @@
-# KobeanSkills
+# KobeanSkills (`v0.4.0`)
 
 A universal engineering skill distribution and multi-role agent orchestrator natively supporting **Gemini CLI & Antigravity**, **Claude CLI (Claude Code)**, and **Codex CLI**.
 
-KobeanSkills unifies modern agent methodologies—including **GitHub Spec-Kit**, **Superpowers**, **Beads**, **Ponytail**, **Impeccable**, **Taste-Skill**, and **Trail of Bits**—into an air-gapped, context-efficient architecture:
+KobeanSkills distills the highest-signal patterns from modern agent ecosystems—**Spec-Kit**, **Superpowers**, **Beads**, **Ponytail**, **Impeccable**, **Taste-Skill**, **Trail of Bits**, **gstack**, **Caveman (ASD-STE100)**, **Karpathy Surgical-Diff**, **Matt Pocock Glossary**, **ECC AgentShield**, **Open-GSD**, **Archify**, and **Diagram-Design**—into a **100% zero-dependency, daemon-free Node.js** architecture:
 
-- **10 Entry Skills:** Progressive-disclosure interfaces that stay well within agent context limits.
-- **24 Specialist Role Contracts:** Explicit YAML definitions declaring file-path ownership, allowed tooling, model tiers, and strict completion gates.
-- **Unified Doctrine:** Binding precedence rules that eliminate conflicts between process, task tracking, and design systems.
-- **Zero-Config Project Operation:** Installs once into `.kobean/` in seconds; requires zero manual configuration.
+- **10 Entry Skills (`<= 1,800t` Context-Bill Cap):** Enforced in CI by `kobean budget` (`1,185 / 1,800` passive tokens) so your agent never suffers skill bloat.
+- **24 Specialist Role Contracts:** Strict YAML ownership enforced by `kobean role verify` (`freeze:` -> `forbidden:` -> `writes:`), circuit breakers, and 8-field `input_hash` handoffs.
+- **Trust, Shield & Self-Proving PRs:** Offline `kobean shield` prompt-injection/MCP/secret scanner, immutable `kobean freeze` locks, and commit-bound `kobean pr-receipt` evidence tables.
+- **Ubiquitous Glossary & 2-Tier Memory:** Domain nouns (`kobean glossary`) + confidence-scored `kobean memory index|hit|mine` (`3.65x` token compression, `<= 30` rules).
+- **Minimalist UI & Editorial Atlas 2.0:** `DESIGN.md` + `optical-motion.md` + `kobean ui check` + Computed DOM Finish Gate, plus `kb-atlas` `diagnose` mode and `ATLAS-SVG-001..004` geometric linting.
+- **Empirical Verification:** `16/16` zero-dep `node:test` suites + `4/4` seeded `evals/run-evals.js` benchmarks (`npm run check`).
 
 ---
 
@@ -109,7 +111,7 @@ Different AI tools store Model Context Protocol (MCP) servers in incompatible lo
 KobeanSkills eliminates config drift by establishing a single source of truth in **`.kobean/mcp.json`** and providing a built-in catalog of **48 pre-vetted connectors**:
 
 ```bash
-# 1. Browse 41+ connectors in the Marketplace directory:
+# 1. Browse 48 connectors across 9 categories in the Marketplace directory:
 bunx kobean-skills mcp marketplace
 
 # 2. Search for any connector (e.g. database, drawio, supabase, linear):
@@ -168,16 +170,16 @@ For quick reference in the terminal, see [GUIDE.md](GUIDE.md) (or run `npx kobea
 
 | Skill | Primary Focus | Active Roles Loaded on Demand |
 | :--- | :--- | :--- |
-| [`kb-router`](skills/kb-router/SKILL.md) | Request classification, pipeline selection, and subagent dispatching. | All 24 roles |
-| [`kb-atlas`](skills/kb-atlas/SKILL.md) | Business-logic wikis, 10-mode architecture/workflow/sequence/ERD diagrams, codemaps, PR deltas, and interactive HTML explainers. | `explorer`, `atlas-architect` |
-| [`kb-spec`](skills/kb-spec/SKILL.md) | Problem validation (Ponytail Ultra), Socratic clarification, `spec.md`, and STRIDE `threats.md`. | `explorer`, `po`, `threat-modeler` |
-| [`kb-plan`](skills/kb-plan/SKILL.md) | Architecture planning, contract definitions, data models, and Beads (`.beads/`) task graph generation. | `architect`, `api-designer`, `data-engineer` |
-| [`kb-build`](skills/kb-build/SKILL.md) | Red-Green-Refactor TDD execution against `.beads/` ready queue enforcing Ponytail minimal diffs. | `data-engineer`, `backend`, `frontend`, `content-architect`, `mobile`, `ml-engineer`, `devops`, `refactorer` |
-| [`kb-ui`](skills/kb-ui/SKILL.md) | Impeccable craft, optional Taste-Skill bold art direction, and live browser verification. | `ui-ux-designer`, `frontend`, `a11y-auditor` |
-| [`kb-review`](skills/kb-review/SKILL.md) | Differential review, automated secrets gate, supply-chain checks, CWV performance, and accessibility. | `reviewer`, `security`, `supply-chain`, `performance`, `a11y-auditor`, `qa` |
-| [`kb-debug`](skills/kb-debug/SKILL.md) | Systematic reproduction, caller blast-radius tracing, and regression test implementation. | `debugger` |
-| [`kb-git`](skills/kb-git/SKILL.md) | Branch lifecycle, conventional commits, rebase master/main, clean push, and GitHub PR templates. | `release-manager`, `devops` |
-| [`kb-ship`](skills/kb-ship/SKILL.md) | Diátaxis documentation, ADRs, CI workflow hardening, SemVer changelogs, and rollback runbooks. | `tech-writer`, `devops`, `release-manager` |
+| [`kb-router`](skills/kb-router/SKILL.md) | 3-Tier Token Budget routing, `glossary` + 2-tier `memory index`, ASD-STE100 voice, and GSD Waves. | All 24 roles |
+| [`kb-atlas`](skills/kb-atlas/SKILL.md) | Business wikis, Architecture Diagnosis (`diagnose`), Editorial SVG (`4px`/`1px`/`0`-shadow), Conclusion-First explainers, and `ATLAS-SVG-*` checks. | `explorer`, `atlas-architect` |
+| [`kb-spec`](skills/kb-spec/SKILL.md) | Ponytail Ultra gate, Socratic grilling + Ubiquitous Language `glossary:` capture, Dual-Layer `spec.md`, and STRIDE `threats.md`. | `explorer`, `po`, `threat-modeler` |
+| [`kb-plan`](skills/kb-plan/SKILL.md) | Architecture planning, `freeze:`-aware role contracts, data models, and dependency-ordered `.beads/` waves. | `architect`, `api-designer`, `data-engineer` |
+| [`kb-build`](skills/kb-build/SKILL.md) | Red-Green-Refactor TDD, Karpathy Surgical-Diffs, `kobean role verify` (`freeze:` precedence), and 8-field `input_hash` handoffs. | `data-engineer`, `backend`, `frontend`, `content-architect`, `mobile`, `ml-engineer`, `devops`, `refactorer` |
+| [`kb-ui`](skills/kb-ui/SKILL.md) | Domain-driven `DESIGN.md` synthesis, Impeccable + Taste-Skill `bold`, `kobean ui check`, and Computed DOM Finish Gate. | `ui-ux-designer`, `frontend`, `a11y-auditor` |
+| [`kb-review`](skills/kb-review/SKILL.md) | Differential review, `kobean shield`, `betterleaks`, Trail of Bits `fp-check`, optional 2nd-model cross-review, and QA gates. | `reviewer`, `security`, `supply-chain`, `performance`, `a11y-auditor`, `qa` |
+| [`kb-debug`](skills/kb-debug/SKILL.md) | Systematic reproduction, caller blast-radius tracing, regression test first, and proposal-only `kobean memory mine`. | `debugger` |
+| [`kb-git`](skills/kb-git/SKILL.md) | Branch lifecycle, Conventional Commits, linear rebase, `kobean shield`, and commit-bound `kobean pr-receipt`. | `release-manager`, `devops` |
+| [`kb-ship`](skills/kb-ship/SKILL.md) | Diátaxis docs, ADRs, CI hardening, `kobean budget`/`shield`/`pr-receipt`, SemVer changelogs, and rollback runbooks. | `tech-writer`, `devops`, `release-manager` |
 
 ### Specialist Roles (`roles/`)
 
@@ -195,40 +197,41 @@ Each role is defined in a strict YAML contract declaring write permissions, forb
 
 ```text
 KobeanSkills/
-├── doctrine.md              # Precedence rules and core engineering doctrine
+├── doctrine.md              # Binding precedence, ASD-STE100, Surgical-Diff, GSD Waves & gates
+├── DESIGN.md                # Visual identity tokens & geometry contract
 ├── plugin.json              # Antigravity plugin manifest
-├── package.json             # npm package manifest (npx kobean-skills)
+├── package.json             # Zero-dep npm manifest (v0.4.0: lint, test, eval, check)
 ├── bin/
-│   └── kobean.js            # Node CLI (init, doctor, install)
-├── setup.sh                 # Zero-clone curl web installer
-├── init.sh                  # Standalone repository initializer
-├── Dockerfile               # Pre-baked sandbox container with bd, betterleaks, osv-scanner
-├── docker-compose.yml       # Docker Compose service definition
+│   └── kobean.js            # Zero-dep Node CLI (30 commands, 48 MCP presets)
 ├── rules/
-│   └── AGENTS.md            # Global engineering rules injected across all workspaces
-├── skills/                  # The 10 public entry skills
+│   └── AGENTS.md            # Always-on rules (24 lines, ~550 tokens)
+├── skills/                  # Strictly 10 public entry skills (<= 1,800t passive bill)
 │   └── kb-*/SKILL.md
 ├── roles/                   # 24 specialist role contracts (*.yaml)
-├── references/              # Curated technology & audit references
-│   ├── checklists/          # OWASP, WCAG 2.2 AA, performance budgets, release checklists
-│   ├── design/              # Impeccable and Taste-Skill art direction standards
-│   └── stacks/              # Next.js, Node/Hono, PostgreSQL/Drizzle, Expo, Python/FastAPI
-├── templates/               # Standardized artifacts (spec, plan, threats, ADR, PRODUCT.md)
+├── references/              # Curated checklists (OWASP, WCAG, UI/DOM gates, Atlas SVG) & stacks
+├── templates/               # Dual-Layer spec/plan, DESIGN.md, project.yaml v2, memory.yaml v2
+├── tests/                   # 16 zero-dep node:test unit & integration suites
+├── evals/                   # Empirical benchmark harness (Context-Bill, Shield, Freeze, UI/SVG)
+├── specs/                   # Architecture blueprints (001-kobean-org-v2, 002-kobean-v04)
+├── docs/                    # Interactive GitHub Pages portal (docs/index.html) & ADRs (001–005)
 ├── scripts/
-│   ├── install.sh           # Portable installer (global, project-specific, or uninstall)
-│   └── lint.sh              # Schema, write-isolation, and frontmatter validation
-└── SOURCES.md               # Audited upstream repositories, pinned SHAs, and license ledger
+│   ├── install.sh           # Portable global installer (Antigravity, Claude, Codex)
+│   └── lint.sh              # Schema, real glob overlap, Context-Bill & AgentShield CI linter
+└── SOURCES.md               # Audited upstream commits, provenance & license ledger
 ```
 
 ---
 
 ## Verification & Integrity
 
-The repository includes automated checks for rule coherence, schema validity, write-path isolation, and secret prevention:
+The repository enforces deterministic quality, passive token budget, security, and empirical benchmarks with zero external dependencies:
 
 ```bash
-# Validate skill frontmatter, role schemas, and ensure zero write-glob collisions
-./scripts/lint.sh
+# Run full CI gate: lint (glob overlap + budget + shield) + 16 node:test suites + 4 empirical evals
+npm run check
+
+# Generate a commit-bound PR Evidence Receipt
+node bin/kobean.js pr-receipt --markdown
 
 # Scan for credentials or leaks
 betterleaks dir . -v

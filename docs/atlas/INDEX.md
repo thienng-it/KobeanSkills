@@ -1,6 +1,6 @@
 # KobeanSkills — Architecture & Engineering Workflow Atlas
 
-> **Repository Identity:** `https://github.com/thienng-it/KobeanSkills.git` · **Pinned `HEAD`:** `6633a5d8` *(clean release: v0.4.0 Golden Core 5, Apple-style docs portal, and 24 v3 role contracts)*
+> **Repository Identity:** `https://github.com/thienng-it/KobeanSkills.git` · **Pinned `HEAD`:** `9a7799b7` *(clean release: v0.5.0 cache-safe harness, budget zones, pre-tool hooks, federated evolve, and docs sync)*
 > **Interactive Visual Explainer:** Open [workflow-explainer.html](./workflow-explainer.html) in any browser for clickable Semantic Passports, verified line citations, Dark/Light/Blueprint themes, and a 7-step animated Flow Trace.
 
 ---
@@ -188,3 +188,27 @@ stateDiagram-v2
 ```
 
 Sources: [scripts/lint.sh:1-136](../../scripts/lint.sh#L1-L136), [bin/kobean.js:1687-1833](../../bin/kobean.js#L1687-L1833), [skills/kb-atlas/SKILL.md:67-76](../../skills/kb-atlas/SKILL.md#L67-L76), [skills/kb-review/SKILL.md:34-73](../../skills/kb-review/SKILL.md#L34-L73)
+
+---
+
+## 6. v0.5.0 Cache-Safe Harness, Budget Zones & Federated Self-Learning (`workflow`)
+
+`v0.5.0` moves cache protection, `$450 / $900` cost governance, and cross-repo learning from advisory prose into deterministic offline CLI code inside `bin/kobean.js` (copied into `.kobean/bin/kobean.js` by `kobean init`):
+
+```mermaid
+flowchart LR
+    Core["doctrine-core.md (482t) + Sorted MCPs"] --> Harness["kobean harness sync (Claude/Codex/Gemini)"]
+    Harness --> Hook["kobean hook pre-tool (exit 2: .env/freeze/rm -rf)"]
+    Harness --> Exec["kobean exec (0700 redacted log tee, <=25 lines)"]
+    Exec --> Tel["~/.kobean/telemetry/events.jsonl (0700/0600)"]
+    Tel --> Evolve["kobean evolve propose (>=2 repos, IP-scrubbed)"]
+    Evolve --> GMem["~/.kobean/global-memory.yaml (<=40 zero-sum)"]
+    Evolve --> Grad["Stage 3 Graduate -> 0-Token CLI Gate"]
+```
+
+- **Fast-Path & Prefix Hygiene:** `doctrine-core.md` (`482 / 600t`) serves `Tier A/B` turns; `kobean budget --cache-lint` blocks divergent prefix files, ISO timestamps, and `- [ ]` checkboxes (`CACHE-001..003`).
+- **Pre-Tool Security & Loss-Aware Exec:** `kobean hook pre-tool` blocks protected secrets, `freeze:` paths, self-modifications, and destructive commands deterministically (`exit 2`), while `kobean exec` compresses verbose logs (`27.24×` in Eval Suite 5) with secret redaction.
+- **Session-Boundary Budget Modes:** `kobean budget mode normal|conserve|survival --zdr true|false` protects warm KV caches by applying model caps only at new session/subagent boundaries and switching Codex between `24h` SSD retention and volatile `in_memory`.
+- **Federated 3-Stage Self-Learning:** Patterns scrubbed of secrets, URLs, emails, repo paths, and `glossary:` nouns promote to `global-memory.yaml` only after appearing across `>= 2` distinct repos (`confidence >= 0.90`), graduating deterministic rules (`hits >= 10`) into CLI checks.
+
+Sources: [doctrine-core.md:1-14](../../doctrine-core.md#L1-L14), [doctrine.md:196-215](../../doctrine.md#L196-L215), [roles/explorer.yaml:1-30](../../roles/explorer.yaml#L1-L30), [skills/kb-router/SKILL.md:12-20](../../skills/kb-router/SKILL.md#L12-L20)

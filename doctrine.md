@@ -194,3 +194,22 @@ Configured via `project.persona` in `.kobean/project.yaml` (or overridden per pr
 
 Every human-facing `kb-*` response ends with one scannable compass line:
 > **Next Compass:** `<Primary recommended command/step>` · *Alt:* `<Optional alternative>`
+
+---
+
+## 5.5 Tail-Scoped Role Injection for Parallel GSD Wave Cache Sharing
+
+To preserve 90–95% KV-cache read discounts when fanning out parallel `Tier C: Deep` subagents:
+1. **Byte-Identical Shared Prefix:** Every parallel worker in a wave MUST begin with the identical frozen prefix (`Tools + AGENTS.md + CONTEXT.md / repo-map`).
+2. **Tail-Scoped Role & Bead Contract:** Append role-specific contracts (`roles/<role>.yaml`), matched Tier-2 memory bodies, and Bead task targets *after* the shared prefix breakpoint so parallel workers share cached prefill instead of triggering N cold writes.
+3. **Quarantined Scouts:** Pure read-only discovery roles (`explorer`, `reviewer`, `a11y-auditor`) omit shell execution (`run_command` / `Bash`) to break the Lethal Trifecta on untrusted repositories and logs.
+
+---
+
+## 7.5 Federated 3-Stage Self-Learning & Zero-Token Graduation (`kobean evolve`)
+
+Cross-repository learning improves `KobeanSkills` without inflating passive tokens or leaking private IP:
+1. **Stage 1 — Repo-Local Memory (`.kobean/memory.yaml`):** Bounded (`<= 30` entries, `schema_version: 2`), queried progressively via `kobean memory index` -> `list`.
+2. **Stage 2 — Federated Global Memory (`~/.kobean/global-memory.yaml`):** Promoted in epoch batches via `kobean evolve promote` ONLY when a sanitized pattern (no secrets, URLs, emails, repo paths, or `glossary:` nouns) appears across **`>= 2` distinct repos** with `confidence >= 0.90`. Capacity capped at `40` entries with zero-sum utility eviction (`confidence * log2(1 + hits) * exp(-ageDays / 90)`).
+3. **Stage 3 — Zero-Token Code Graduation (`kobean evolve graduate`):** Recurring deterministic rules (`hits >= 10` across `>= 2` repos) graduate from prose into CLI checks (`exec-filter`, `ignore-glob`, `shield-rule`, `ui-check`), dropping runtime prompt cost to `0` tokens.
+

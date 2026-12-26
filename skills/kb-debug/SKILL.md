@@ -24,7 +24,7 @@ Distilled from **Superpowers** (`systematic-debugging`, `test-driven-development
 ### Phase 1: Reproduce, Observe & Check 2-Tier Scoped Memory
 1. Read the exact error message, stack trace, failing test output, or browser console/network log (`chrome-devtools-mcp` if a web UI bug).
 2. If `.kobean/memory.yaml` exists, run `kobean memory index --scope <scope>` first (~10t/entry), fetch matching rules via `kobean memory list --scope <scope>`, and call `kobean memory hit <MEM-ID>` if a known rule pinpoints the defect.
-3. Run the quietest targeted command that reliably reproduces the failure and inspect recent history (`git log -n 10 --oneline`, `git diff`) if it is a regression.
+3. Run the quietest targeted command that reliably reproduces the failure (prefer `kobean exec -- <cmd>` for redacted `0700` log tee and `<= 25` diagnostic lines) and inspect recent history (`git log -n 10 --oneline`, `git diff`) if it is a regression.
 
 ### Phase 2: Trace, Form a Single Hypothesis & Enforce Circuit Breaker
 1. Trace data flow backward from failure to the origin of the bad state.

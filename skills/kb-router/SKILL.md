@@ -12,7 +12,7 @@ You are the entry-point orchestrator for **KobeanSkills**. Before editing code o
 
 ## Step 1: Read Doctrine, Project Profile & Scoped Memory
 
-1. Read `.kobean/doctrine.md` (or `~/.kobean/doctrine.md` if not in project root) for authority hierarchy, Ponytail & Karpathy Surgical-Diff rules, UI bans, circuit breakers, and completion gates.
+1. Read `.kobean/doctrine-core.md` (or `~/.kobean/doctrine-core.md`, `<= 600t` fast-path) for `Tier A / Tier B` tasks. Load full `.kobean/doctrine.md` sections lazily ONLY for `Tier C: Deep`, `kb-ui`, or `kb-atlas`.
 2. Read lightweight workspace state:
    - `.kobean/project.yaml` (`persona`, `concise`, `freeze`, `glossary`, detected `stack`, and `role_overrides`)
    - **2-Tier Scoped Memory (`.kobean/memory.yaml`):** Run `kobean memory index --scope <active-scope>` first (~10t/entry); call `kobean memory list --scope <active-scope>` only when triggers match (never dump unrelated scopes)

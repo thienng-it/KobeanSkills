@@ -5,6 +5,10 @@ const { spawnSync } = require('child_process');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 const CLI_BIN = path.join(REPO_ROOT, 'bin', 'kobean.js');
+const TEST_KOBEAN_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'kobean-test-home-'));
+process.on('exit', () => {
+  try { fs.rmSync(TEST_KOBEAN_HOME, { recursive: true, force: true }); } catch {}
+});
 
 function makeTempDir(prefix = 'kobean-test-') {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -20,7 +24,7 @@ function runCli(args, cwd = REPO_ROOT) {
   const res = spawnSync(process.execPath, [CLI_BIN, ...args], {
     cwd,
     encoding: 'utf-8',
-    env: { ...process.env, NO_COLOR: '1' }
+    env: { ...process.env, NO_COLOR: '1', KOBEAN_HOME: process.env.KOBEAN_HOME || TEST_KOBEAN_HOME }
   });
   return {
     status: res.status,

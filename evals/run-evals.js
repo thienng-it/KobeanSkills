@@ -14,6 +14,10 @@ const { spawnSync } = require('child_process');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 const CLI_BIN = path.join(REPO_ROOT, 'bin', 'kobean.js');
+const EVAL_KOBEAN_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'kobean-eval-home-'));
+process.on('exit', () => {
+  try { fs.rmSync(EVAL_KOBEAN_HOME, { recursive: true, force: true }); } catch {}
+});
 const CASES = JSON.parse(fs.readFileSync(path.join(__dirname, 'cases', 'core-v04-cases.json'), 'utf-8'));
 const asJson = process.argv.includes('--json');
 
@@ -22,7 +26,7 @@ function runCli(cliArgs, cwd = REPO_ROOT, extraOpts = {}) {
     cwd,
     input: extraOpts.input,
     encoding: 'utf-8',
-    env: { ...process.env, NO_COLOR: '1', ...(extraOpts.env || {}) }
+    env: { ...process.env, NO_COLOR: '1', KOBEAN_HOME: EVAL_KOBEAN_HOME, ...(extraOpts.env || {}) }
   });
   return { status: res.status, stdout: res.stdout || '', stderr: res.stderr || '' };
 }

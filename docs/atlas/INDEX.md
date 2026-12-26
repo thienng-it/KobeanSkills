@@ -1,6 +1,6 @@
 # KobeanSkills — Architecture & Engineering Workflow Atlas
 
-> **Repository Identity:** `https://github.com/thienng-it/KobeanSkills.git` · **Pinned `HEAD`:** `6633a5d8` *(clean release: v0.4.0 Golden Core 5, Apple-style docs portal, and 24 v3 role contracts)*
+> **Repository Identity:** `https://github.com/thienng-it/KobeanSkills.git` · **Pinned `HEAD`:** `9a7799b7` *(clean release: v0.5.0 cache-safe harness, budget zones, pre-tool hooks, federated evolve, and docs sync)*
 > **Interactive Visual Explainer:** Open [workflow-explainer.html](./workflow-explainer.html) in any browser for clickable Semantic Passports, verified line citations, Dark/Light/Blueprint themes, and a 7-step animated Flow Trace.
 
 ---

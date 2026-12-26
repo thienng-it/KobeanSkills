@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0",
   "title": "KobeanSkills — Architecture & Engineering Workflow Atlas",
-  "headSha": "6633a5d8640cb9bb8fdefb677f67701b0719cc71",
+  "headSha": "9a7799b7e319c464bb588108a02a47650e881de7",
   "repository": {
     "url": "https://github.com/thienng-it/KobeanSkills.git",
-    "headSha": "6633a5d8640cb9bb8fdefb677f67701b0719cc71",
+    "headSha": "9a7799b7e319c464bb588108a02a47650e881de7",
     "dirty": false,
-    "dirtyNote": "Pinned to clean HEAD after v0.4.0 Golden Core 5, Apple-style portal, and v3 role contracts."
+    "dirtyNote": "Pinned to clean HEAD after v0.5.0 cache-safe harness, budget zones, pre-tool hooks, federated evolve, and docs sync."
   },
   "pages": [
     {
@@ -14,7 +14,8 @@
       "title": "Master Architecture & Workflow Atlas",
       "modes": ["c4-architecture", "workflow", "sequence", "dataflow", "lifecycle"],
       "sources": [
-        { "path": "doctrine.md", "line": 1, "end_line": 121 },
+        { "path": "doctrine.md", "line": 1, "end_line": 215 },
+        { "path": "doctrine-core.md", "line": 1, "end_line": 14 },
         { "path": "rules/AGENTS.md", "line": 1, "end_line": 19 },
         { "path": "bin/kobean.js", "line": 781, "end_line": 864 },
         { "path": "bin/kobean.js", "line": 1004, "end_line": 1113 },

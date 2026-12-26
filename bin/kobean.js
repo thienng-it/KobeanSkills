@@ -58,7 +58,7 @@ const MCP_PRESETS = {
     description: 'Supabase Postgres tables, edge functions, auth, and storage management',
     config: {
       command: 'npx',
-      args: ['-y', '@supabase/mcp-server-supabase@latest'],
+      args: ['-y', '@supabase/mcp-server-supabase'],
       env: {
         SUPABASE_URL: '${SUPABASE_URL}',
         SUPABASE_SERVICE_ROLE_KEY: '${SUPABASE_SERVICE_ROLE_KEY}'
@@ -73,7 +73,7 @@ const MCP_PRESETS = {
     description: 'Neon serverless Postgres branching, migrations, and query execution',
     config: {
       command: 'npx',
-      args: ['-y', '@neondatabase/mcp-server-neon@latest'],
+      args: ['-y', '@neondatabase/mcp-server-neon'],
       env: {
         NEON_API_KEY: '${NEON_API_KEY}'
       }
@@ -284,7 +284,7 @@ const MCP_PRESETS = {
     description: 'Chrome DevTools MCP protocol for live DOM, CSS, network requests, and performance',
     config: {
       command: 'npx',
-      args: ['-y', 'chrome-devtools-mcp@latest']
+      args: ['-y', 'chrome-devtools-mcp']
     },
     requiredEnv: [],
     sampleEnv: ''
@@ -591,7 +591,7 @@ const MCP_PRESETS = {
     description: 'Official shadcn/ui component registry inspection and minimalist primitive installation',
     config: {
       command: 'npx',
-      args: ['-y', 'shadcn@latest', 'mcp']
+      args: ['-y', 'shadcn', 'mcp']
     },
     requiredEnv: [],
     sampleEnv: ''
@@ -602,7 +602,7 @@ const MCP_PRESETS = {
     description: 'Search and pull vetted React/Tailwind minimalist UI blocks from 21st.dev (21st-dev/magic-mcp)',
     config: {
       command: 'npx',
-      args: ['-y', '@21st-dev/magic@latest'],
+      args: ['-y', '@21st-dev/magic'],
       env: {
         TWENTY_FIRST_API_KEY: '${TWENTY_FIRST_API_KEY}'
       }
@@ -650,7 +650,7 @@ const MCP_PRESETS = {
 function showHelp(topic) {
   if (!topic) {
     console.log(`
-KobeanSkills CLI (v0.4)
+KobeanSkills CLI (v0.5)
 
 Usage:
   bunx kobean-skills [command] [options]  (fastest)
@@ -658,10 +658,15 @@ Usage:
   kobean [command] [options]
 
 Core Commands:
-  init [dir] [--upgrade] [--persona <p>]  Auto-detect stack and initialize/upgrade .kobean/ safely
-  status [dir] [--json]                   Show 1-screen org compass (stack, persona, Beads, memory, next step)
-  budget [dir] [--max-passive <n>]        Enforce passive Context-Bill token ceiling (<= 1,800t) & 10-skill cap
-  shield [dir] [--strict] [--json]        Scan rules, skills, and MCP configs for prompt injection & exec traps
+  init [dir] [--upgrade] [--harness]      Auto-detect stack and initialize/upgrade .kobean/ safely
+  status [dir] [--json]                   Show 1-screen org compass (stack, persona, Beads, memory, MCP hash)
+  budget [dir] [--cache-lint]             Enforce passive token cap (<= 1,800t), doctrine-core & cache hygiene
+  budget mode [normal|conserve|survival]  Switch session-boundary $450/$900 budget zone & ZDR cache policy
+  shield [dir] [--strict] [--json]        Scan rules, skills, and MCP configs for injection, @latest & secrets
+  harness sync|status [dir] [--json]      Sync Claude/Codex/Gemini ignore shields, hooks, search & cache caps
+  hook pre-tool [--role <r>] [dir]        Deterministic PreToolUse guard (blocks .env, freeze, self-mod, rm -rf)
+  exec [--max-lines 25] -- <cmd...>       Run command with secret redaction, 0700 log tee & loss-aware summary
+  evolve status|propose|promote|graduate  Federated cross-repo learning & zero-token code graduation
   pr-receipt [dir] [--base ref]           Generate commit-bound SHA + gate evidence receipt for Pull Requests
   docs                                    Open the interactive documentation web page in your browser
   guide                                   Display the developer workflow guide and prompt cheatsheet
@@ -854,6 +859,44 @@ Usage:
   bunx kobean-skills roles export [--host all|claude|codex|gemini] [--roles r1,r2] [--dir .]
                                                     Compile roles into native host agent files (0 passive tokens until exported)
 `);
+  } else if (t === 'harness' || t === 'hook' || t === 'exec') {
+    console.log(`
+Command: kobean harness | hook | exec
+
+Summary:
+  Deterministic multi-CLI cache & security harness across Claude Code, Codex CLI, and Gemini CLI.
+
+Usage:
+  kobean harness sync [dir] [--json]           Wire .claudeignore, .geminiignore, .claude/settings.json,
+                                               .codex/config.toml (24h or ZDR in_memory), .gemini/settings.json
+  kobean harness status [dir] [--json]         Report harness sync, ZDR cache policy, and budget mode
+  kobean hook pre-tool [--role <r>] [dir]      JSON-stdin PreToolUse guard (exit 2 blocks secrets/freeze/rm -rf)
+  kobean exec [--max-lines 25] -- <cmd...>     Secret-redacted 0700 log tee returning <= 25 high-signal lines
+`);
+  } else if (t === 'evolve') {
+    console.log(`
+Command: kobean evolve <status|propose|promote|graduate>
+
+Summary:
+  Federated cross-repo self-learning with IP/secret firewall and zero-token graduation.
+
+Usage:
+  kobean evolve status [--json]                Show telemetry events, tokens saved, global rules (<= 40)
+  kobean evolve propose [--json]               List clean patterns seen across >= 2 repos (conf >= 0.90)
+  kobean evolve promote [--id <k>|--all]       Promote vetted rules to ~/.kobean/global-memory.yaml
+  kobean evolve graduate [--json]              Flag hits >= 10 deterministic rules for CLI code graduation
+`);
+  } else if (t === 'budget') {
+    console.log(`
+Command: kobean budget [dir] [--cache-lint] | kobean budget mode <m>
+
+Summary:
+  Enforce <= 1,800 passive tokens, <= 600t doctrine-core.md, KV-cache hygiene, and $450/$900 budget zones.
+
+Usage:
+  kobean budget [dir] [--cache-lint] [--json]
+  kobean budget mode [normal|conserve|survival] [--zdr true|false] [--soft 450] [--hard 900] [dir]
+`);
   } else {
     console.log(`No dedicated manual page for '${topic}'. Run 'kobean help' to see all commands.`);
   }
@@ -972,7 +1015,13 @@ function detectProjectProfile(targetDir, personaOverride) {
     frameworks: Array.from(frameworks),
     packageManager,
     commands,
-    componentStyle
+    componentStyle,
+    budget: {
+      mode: 'normal',
+      soft_limit_usd: 450,
+      hard_limit_usd: 900,
+      zdr: false
+    }
   };
 }
 
@@ -999,7 +1048,12 @@ function serializeProjectYaml(profile) {
     `  design_spec: "${esc((profile.ui && profile.ui.design_spec) || 'DESIGN.md')}"`,
     `  product_spec: "${esc((profile.ui && profile.ui.product_spec) || 'PRODUCT.md')}"`,
     `  component_style: "${esc(profile.componentStyle || (profile.ui && profile.ui.component_style) || 'none')}"`,
-    `  dev_url: "${esc((profile.ui && profile.ui.dev_url) || 'http://localhost:3000')}"`
+    `  dev_url: "${esc((profile.ui && profile.ui.dev_url) || 'http://localhost:3000')}"`,
+    'budget:',
+    `  mode: "${esc((profile.budget && profile.budget.mode) || 'normal')}"`,
+    `  soft_limit_usd: ${Number((profile.budget && profile.budget.soft_limit_usd) ?? 450)}`,
+    `  hard_limit_usd: ${Number((profile.budget && profile.budget.hard_limit_usd) ?? 900)}`,
+    `  zdr: ${Boolean(profile.budget && profile.budget.zdr)}`
   ];
 
   const freezeList = Array.isArray(profile.freeze) ? profile.freeze : [];
@@ -1046,11 +1100,13 @@ function runInit(rawArgs) {
   let isUpgrade = false;
   let personaOverride = null;
   let asJson = false;
+  let withHarness = false;
 
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
     if (a === '--upgrade') isUpgrade = true;
     else if (a === '--json') asJson = true;
+    else if (a === '--harness') withHarness = true;
     else if (a === '--persona' && rest[i + 1]) {
       personaOverride = rest[++i];
     } else if (!a.startsWith('-')) {
@@ -1067,7 +1123,7 @@ function runInit(rawArgs) {
   fs.mkdirSync(kobeanDir, { recursive: true });
 
   // 1. Copy engine items into .kobean/ (never touching project.yaml, memory.yaml, mcp.json, constitution.md)
-  const items = ['doctrine.md', 'GUIDE.md', 'roles', 'references', 'templates', 'skills', 'rules', 'SOURCES.md'];
+  const items = ['doctrine.md', 'doctrine-core.md', 'GUIDE.md', 'roles', 'references', 'templates', 'skills', 'rules', 'SOURCES.md'];
   if (PKG_ROOT !== kobeanDir) {
     for (const item of items) {
       const src = path.join(PKG_ROOT, item);
@@ -1078,6 +1134,15 @@ function runInit(rawArgs) {
         } catch {}
         fs.cpSync(src, dest, { recursive: true, force: true });
       }
+    }
+    // Copy zero-dep CLI into .kobean/bin/kobean.js for fast offline PreToolUse hooks & kobean exec
+    const cliSrc = path.join(PKG_ROOT, 'bin', 'kobean.js');
+    if (fs.existsSync(cliSrc)) {
+      const cliBinDir = path.join(kobeanDir, 'bin');
+      fs.mkdirSync(cliBinDir, { recursive: true });
+      const cliDest = path.join(cliBinDir, 'kobean.js');
+      fs.copyFileSync(cliSrc, cliDest);
+      try { fs.chmodSync(cliDest, 0o755); } catch {}
     }
   }
 
@@ -1095,7 +1160,7 @@ function runInit(rawArgs) {
   if (!fs.existsSync(memoryYamlPath)) {
     fs.writeFileSync(
       memoryYamlPath,
-      'schema_version: 1\nmax_entries: 30\ncompaction_policy: "dedupe-and-promote-to-constitution"\nentries: []\n',
+      'schema_version: 2\nmax_entries: 30\ncompaction_policy: "dedupe-decay-and-promote-to-constitution"\nentries: []\n',
       'utf-8'
     );
     memoryCreated = true;
@@ -1142,6 +1207,13 @@ function runInit(rawArgs) {
   try {
     syncMcpConfigs(targetDir, false);
   } catch {}
+  let harnessSynced = false;
+  if (withHarness) {
+    try {
+      syncHarnessConfigs(targetDir, { silent: true });
+      harnessSynced = true;
+    } catch {}
+  }
 
   // 5. Wire GitHub Pull Request template
   const prDir = path.join(targetDir, '.github');
@@ -1156,7 +1228,7 @@ function runInit(rawArgs) {
   }
 
   if (asJson) {
-    console.log(JSON.stringify({ status: 'ok', targetDir, upgraded: isUpgrade, projectCreated, memoryCreated, profile }, null, 2));
+    console.log(JSON.stringify({ status: 'ok', targetDir, upgraded: isUpgrade, projectCreated, memoryCreated, harnessSynced, profile }, null, 2));
     return;
   }
 
@@ -1252,9 +1324,47 @@ function loadMcpConfig(targetDir) {
   }
 }
 
+function getKobeanHome() {
+  return process.env.KOBEAN_HOME ? path.resolve(process.env.KOBEAN_HOME) : path.join(os.homedir(), '.kobean');
+}
+
+function sortObjectKeys(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return obj;
+  const sorted = {};
+  for (const k of Object.keys(obj).sort()) {
+    sorted[k] = sortObjectKeys(obj[k]);
+  }
+  return sorted;
+}
+
+function sortMcpServersDeterministically(mcpServers) {
+  const out = {};
+  for (const name of Object.keys(mcpServers || {}).sort()) {
+    const cfg = mcpServers[name];
+    if (!cfg || typeof cfg !== 'object') {
+      out[name] = cfg;
+      continue;
+    }
+    const ordered = {};
+    for (const k of Object.keys(cfg).sort()) {
+      ordered[k] = k === 'env' ? sortObjectKeys(cfg.env) : cfg[k];
+    }
+    out[name] = ordered;
+  }
+  return out;
+}
+
+function computeMcpSchemaHash(targetDir) {
+  const cfg = loadMcpConfig(targetDir);
+  const sorted = sortMcpServersDeterministically(cfg.servers || {});
+  if (Object.keys(sorted).length === 0) return 'none';
+  return 'sha256:' + crypto.createHash('sha256').update(JSON.stringify(sorted)).digest('hex');
+}
+
 function serializeCodexToml(mcpServers) {
+  const orderedServers = sortMcpServersDeterministically(mcpServers);
   let toml = '';
-  for (const [name, cfg] of Object.entries(mcpServers)) {
+  for (const [name, cfg] of Object.entries(orderedServers)) {
     toml += `[mcp_servers.${name}]\n`;
     if (cfg.url) {
       toml += `url = ${JSON.stringify(cfg.url)}\n`;
@@ -1326,7 +1436,7 @@ function runMcpSync(targetDirArg, isGlobal = false) {
     }
   }
 
-  const servers = configData.servers;
+  const servers = sortMcpServersDeterministically(configData.servers);
   const count = Object.keys(servers).length;
   console.log(`==> Synchronizing ${count} MCP server(s) across all supported agents...\n`);
 
@@ -2009,6 +2119,8 @@ function parseRoleContract(content) {
 
 function buildRolePromptBody(r) {
   const lines = [
+    'Follow .kobean/doctrine-core.md and AGENTS.md invariants. Keep shared prefix immutable; apply role scope below.',
+    '',
     `# ${r.title} (\`${r.name}\`)`,
     '',
     `Mission: ${r.mission}`,
@@ -2032,6 +2144,8 @@ function runRolesExport(exportArgs) {
   let host = 'all';
   let targetDirArg = '.';
   let roleFilter = null;
+  let budgetModeArg = null;
+  let forceFrontier = false;
   const jsonOutput = exportArgs.includes('--json');
 
   for (let i = 0; i < exportArgs.length; i++) {
@@ -2042,6 +2156,10 @@ function runRolesExport(exportArgs) {
       roleFilter = exportArgs[++i].split(',').map((s) => s.trim()).filter(Boolean);
     } else if (a === '--dir' && exportArgs[i + 1]) {
       targetDirArg = exportArgs[++i];
+    } else if (a === '--budget-mode' && exportArgs[i + 1]) {
+      budgetModeArg = exportArgs[++i].toLowerCase();
+    } else if (a === '--frontier') {
+      forceFrontier = true;
     }
   }
 
@@ -2071,9 +2189,25 @@ function runRolesExport(exportArgs) {
   }
 
   const targetDir = path.resolve(process.cwd(), targetDirArg);
+  const project = parseProjectYaml(path.join(targetDir, '.kobean', 'project.yaml'));
+  const budgetMode = budgetModeArg || (project.budget && project.budget.mode) || 'normal';
   const hosts = host === 'all' ? ['claude', 'codex', 'gemini'] : [host];
-  const claudeModelMap = { pro: 'opus', flash: 'sonnet', flash_lite: 'haiku' };
-  const effortMap = { pro: 'high', flash: 'medium', flash_lite: 'low' };
+  const FRONTIER_ARCH_ROLES = new Set(['architect', 'threat-modeler', 'security', 'reviewer', 'debugger']);
+  const resolveModelAndEffort = (r) => {
+    const isFrontier = FRONTIER_ARCH_ROLES.has(r.name);
+    const conserve = budgetMode === 'conserve' || budgetMode === 'survival';
+    if (r.name === 'explorer' || r.modelTier === 'flash_lite') {
+      return { claudeModel: 'haiku', effort: 'low' };
+    }
+    if (r.modelTier === 'flash') {
+      return { claudeModel: conserve ? 'haiku' : 'sonnet', effort: 'low' };
+    }
+    if (isFrontier) {
+      if (conserve && !forceFrontier) return { claudeModel: 'sonnet', effort: 'high' };
+      return { claudeModel: 'opus', effort: 'high' };
+    }
+    return { claudeModel: 'sonnet', effort: 'medium' };
+  };
   const written = [];
 
   for (const name of selected) {
@@ -2083,19 +2217,27 @@ function runRolesExport(exportArgs) {
     const desc = (r.whenToUse || r.mission).replace(/"/g, '\\"');
     const body = buildRolePromptBody(r);
     const isReadOnly = r.subagentType === 'research';
+    const hasShell = r.tools.includes('run_command');
+    const { claudeModel, effort } = resolveModelAndEffort(r);
 
     if (hosts.includes('claude')) {
       const outPath = path.join(targetDir, '.claude', 'agents', `${agentId}.md`);
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      const claudeTools = isReadOnly
+        ? (hasShell ? 'tools: [Read, Grep, Glob, Bash]' : 'tools: [Read, Grep, Glob]')
+        : 'tools: [Read, Write, Edit, Grep, Glob, Bash]';
+      const claudeDisallowed = isReadOnly
+        ? (hasShell ? 'disallowedTools: [Write, Edit]' : 'disallowedTools: [Write, Edit, Bash]')
+        : null;
       const fm = [
         '---',
         `name: ${agentId}`,
         `description: "${desc}"`,
-        `model: ${claudeModelMap[r.modelTier] || 'sonnet'}`,
-        `effort: ${effortMap[r.modelTier] || 'medium'}`,
+        `model: ${claudeModel}`,
+        `effort: ${effort}`,
         isReadOnly ? 'permissionMode: plan' : null,
-        isReadOnly ? 'tools: [Read, Grep, Glob, Bash]' : 'tools: [Read, Write, Edit, Grep, Glob, Bash]',
-        isReadOnly ? 'disallowedTools: [Write, Edit]' : null,
+        claudeTools,
+        claudeDisallowed,
         r.workspaceMode === 'share' ? 'isolation: worktree' : null,
         '---',
         '',
@@ -2114,7 +2256,7 @@ function runRolesExport(exportArgs) {
       const toml = [
         `name = "${tomlEsc(agentId)}"`,
         `description = "${tomlEsc(r.whenToUse || r.mission)}"`,
-        `reasoning_effort = "${effortMap[r.modelTier] || 'medium'}"`,
+        `reasoning_effort = "${effort}"`,
         `developer_instructions = """`,
         tomlBody,
         `"""`,
@@ -2128,7 +2270,7 @@ function runRolesExport(exportArgs) {
       const outPath = path.join(targetDir, '.gemini', 'agents', `${agentId}.md`);
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
       const geminiTools = isReadOnly
-        ? '[read_file, run_command]'
+        ? (hasShell ? '[read_file, run_command]' : '[read_file]')
         : '[read_file, write_file, edit_file, run_command]';
       const md = [
         '---',
@@ -2146,11 +2288,11 @@ function runRolesExport(exportArgs) {
   }
 
   if (jsonOutput) {
-    console.log(JSON.stringify({ status: 'ok', hosts, roles: selected, filesWritten: written.length, files: written }, null, 2));
+    console.log(JSON.stringify({ status: 'ok', hosts, budgetMode, roles: selected, filesWritten: written.length, files: written }, null, 2));
     return;
   }
 
-  console.log(`[ok] Exported ${selected.length} role(s) across [${hosts.join(', ')}] (${written.length} files written).`);
+  console.log(`[ok] Exported ${selected.length} role(s) across [${hosts.join(', ')}] (budgetMode=${budgetMode}, ${written.length} files written).`);
   console.log('     Note: Native host agents add passive tokens per exported role; export only the roles you invoke frequently.');
 }
 
@@ -2180,7 +2322,7 @@ function runPlaybooks(query) {
   }
 
   console.log('\n============================================================');
-  console.log('  KOBEANSKILLS — 10 CORE ENGINEERING PLAYBOOKS');
+  console.log('  KOBEANSKILLS — 12 CORE ENGINEERING PLAYBOOKS');
   console.log('============================================================\n');
 
   const titles = [
@@ -2193,7 +2335,9 @@ function runPlaybooks(query) {
     { num: 7, name: 'Codebase Cartography & Onboarding', trigger: '"Onboard this repo and generate CONTEXT.md"' },
     { num: 8, name: 'Universal Cross-Agent MCP Manager', trigger: 'bunx kobean-skills mcp add <connector>' },
     { num: 9, name: 'Git Branching, Rebase & PR Workflows', trigger: '"Create branch, rebase on main, and open PR"' },
-    { num: 10, name: 'Codebase Atlas, Business Workflows & Diagrams', trigger: '"Use kb-atlas to document all business logic and draw interactive workflow diagrams"' }
+    { num: 10, name: 'Codebase Atlas, Business Workflows & Diagrams', trigger: '"Use kb-atlas to document all business logic and draw interactive workflow diagrams"' },
+    { num: 11, name: 'Enterprise Cache, Token & $450/$900 Budget Governance', trigger: 'kobean harness sync && kobean budget --cache-lint' },
+    { num: 12, name: 'Federated Cross-Repo Self-Learning & Graduation', trigger: 'kobean evolve propose && kobean evolve graduate' }
   ];
 
   for (const t of titles) {
@@ -2701,6 +2845,7 @@ function parseProjectYaml(filePath) {
     packageManager: '',
     commands: { test: '', lint: '', typecheck: '', dev: '' },
     ui: { design_spec: 'DESIGN.md', product_spec: 'PRODUCT.md', component_style: 'none', dev_url: 'http://localhost:3000' },
+    budget: { mode: 'normal', soft_limit_usd: 450, hard_limit_usd: 900, zdr: false },
     componentStyle: 'none',
     freeze: [],
     glossary: {},
@@ -2745,6 +2890,18 @@ function parseProjectYaml(filePath) {
       section = topKey;
       currentRole = null;
       currentField = null;
+      continue;
+    }
+
+    if (section === 'budget') {
+      const bm = raw.match(/^  (mode|soft_limit_usd|hard_limit_usd|zdr):\s*(.+)$/);
+      if (bm) {
+        const k = bm[1];
+        const v = unq(bm[2]);
+        if (k === 'mode') result.budget.mode = v || 'normal';
+        else if (k === 'soft_limit_usd' || k === 'hard_limit_usd') result.budget[k] = Number(v) || (k === 'soft_limit_usd' ? 450 : 900);
+        else if (k === 'zdr') result.budget.zdr = v === 'true';
+      }
       continue;
     }
 
@@ -2887,21 +3044,28 @@ function runStatus(restArgs) {
   const atlasDir = path.join(targetDir, 'docs', 'atlas');
   const atlas = { status: fs.existsSync(atlasDir) ? 'present' : 'missing', staleCount: 0 };
 
+  const mcpSchemaHash = computeMcpSchemaHash(targetDir);
+  const budgetCfg = project.budget || { mode: 'normal', soft_limit_usd: 450, hard_limit_usd: 900, zdr: false };
+
   let nextRecommendedAction = 'Describe a goal to kb-router or run `kobean init` if not yet initialized.';
   if (!fs.existsSync(kobeanDir)) {
     nextRecommendedAction = 'Run `kobean init` to initialize .kobean/ and auto-detect stack.';
+  } else if (budgetCfg.mode === 'survival') {
+    nextRecommendedAction = 'Survival mode active: keep Claude for warm-cache active diffs only; overflow new tasks to Codex (24h cache) or Gemini Flash.';
   } else if (beads.readyCount > 0) {
     nextRecommendedAction = `Run \`kb-build\` on ready Bead ${beads.nextId || ''} (${beads.readyCount} ready).`;
   } else if (!designSpecPresent && (project.archetype === 'fullstack-web' || project.archetype === 'mobile-app')) {
     nextRecommendedAction = 'Scaffold DESIGN.md via `kb-ui` or drop a brand preset before building UI.';
   } else {
-    nextRecommendedAction = 'Start a feature with `kb-spec`, run `kobean ui check`, or inspect `kobean mcp marketplace design`.';
+    nextRecommendedAction = 'Start a feature with `kb-spec`, run `kobean harness sync`, or inspect `kobean mcp marketplace design`.';
   }
 
   const summary = {
     project: project.name || path.basename(targetDir),
     archetype: project.archetype,
     persona: project.persona,
+    budget: budgetCfg,
+    mcpSchemaHash,
     designSpecPresent,
     productSpecPresent,
     memory: { count: memory.entries.length, max: memory.max_entries },
@@ -2917,6 +3081,8 @@ function runStatus(restArgs) {
 
   console.log(`==> KobeanSkills Status (${summary.project})`);
   console.log(`  Archetype / Persona: ${summary.archetype} / ${summary.persona}`);
+  console.log(`  Budget Mode / ZDR:   ${budgetCfg.mode} ($${budgetCfg.soft_limit_usd} soft / $${budgetCfg.hard_limit_usd} hard, zdr=${budgetCfg.zdr})`);
+  console.log(`  MCP Schema Hash:     ${mcpSchemaHash === 'none' ? 'none' : mcpSchemaHash.slice(0, 19) + '...'}`);
   console.log(`  Design Specs:        DESIGN.md [${designSpecPresent ? '✓' : ' '}] | PRODUCT.md [${productSpecPresent ? '✓' : ' '}]`);
   console.log(`  Project Memory:      ${summary.memory.count}/${summary.memory.max} scoped rules (.kobean/memory.yaml)`);
   console.log(`  Beads Queue:         ${beads.readyCount} ready${beads.nextId ? ` (next: ${beads.nextId})` : ''}`);
@@ -3220,6 +3386,7 @@ function runMemory(restArgs) {
   const opts = restArgs.slice(1);
   let asJson = false;
   let dryRun = false;
+  let localOnly = false;
   let scope = null;
   let trigger = null;
   let rule = null;
@@ -3231,6 +3398,7 @@ function runMemory(restArgs) {
     const a = opts[i];
     if (a === '--json') asJson = true;
     else if (a === '--dry-run') dryRun = true;
+    else if (a === '--local-only') localOnly = true;
     else if (a === '--scope' && opts[i + 1]) scope = opts[++i];
     else if (a === '--trigger' && opts[i + 1]) trigger = opts[++i];
     else if (a === '--rule' && opts[i + 1]) rule = opts[++i];
@@ -3250,42 +3418,54 @@ function runMemory(restArgs) {
   const kobeanDir = path.join(targetDir, '.kobean');
   const memPath = path.join(kobeanDir, 'memory.yaml');
   const mem = parseMemoryYaml(memPath);
+  const loadGlobalMatching = () => {
+    if (localOnly) return [];
+    const globalPath = path.join(getKobeanHome(), 'global-memory.yaml');
+    if (!fs.existsSync(globalPath)) return [];
+    const gmem = parseMemoryYaml(globalPath);
+    const localKeys = new Set(mem.entries.map((e) => `${e.scope}::${e.trigger.trim().toLowerCase()}`));
+    return gmem.entries
+      .filter((e) => (!scope || e.scope === 'global' || e.scope === scope) && !localKeys.has(`${e.scope}::${e.trigger.trim().toLowerCase()}`))
+      .map((e) => ({ ...e, origin: 'global' }));
+  };
 
   if (sub === 'index') {
-    const filtered = scope
+    const localFiltered = scope
       ? mem.entries.filter((e) => e.scope === 'global' || e.scope === scope)
       : mem.entries;
-    const rows = filtered.map((e) => ({
-      id: e.id,
-      scope: e.scope,
-      confidence: normalizeConfidence(e.confidence),
-      hits: e.hits,
-      trigger: e.trigger
-    }));
+    const globalFiltered = loadGlobalMatching();
+    const rows = [
+      ...localFiltered.map((e) => ({ id: e.id, scope: e.scope, origin: 'local', confidence: normalizeConfidence(e.confidence), hits: e.hits, trigger: e.trigger })),
+      ...globalFiltered.map((e) => ({ id: e.id, scope: e.scope, origin: 'global', confidence: normalizeConfidence(e.confidence), hits: e.hits, trigger: e.trigger }))
+    ];
     if (asJson) {
-      console.log(JSON.stringify({ count: rows.length, total: mem.entries.length, max: mem.max_entries, index: rows }, null, 2));
+      console.log(JSON.stringify({ count: rows.length, total: mem.entries.length, globalCount: globalFiltered.length, max: mem.max_entries, index: rows }, null, 2));
       return;
     }
-    console.log(`==> Memory Index (${rows.length}/${mem.max_entries}${scope ? `, scope=${scope}` : ''})`);
+    console.log(`==> Memory Index (${rows.length}/${mem.max_entries}${scope ? `, scope=${scope}` : ''}${globalFiltered.length ? `, +${globalFiltered.length} global` : ''})`);
     if (rows.length === 0) console.log('  (empty)');
     for (const r of rows) {
-      console.log(`  ${r.id} [${r.scope}] (${r.confidence.toFixed(2)}, hits:${r.hits}) — ${r.trigger}`);
+      const scopeTag = r.origin === 'global' ? `${r.scope}|global` : r.scope;
+      console.log(`  ${r.id} [${scopeTag}] (${r.confidence.toFixed(2)}, hits:${r.hits}) — ${r.trigger}`);
     }
     return;
   }
 
   if (sub === 'list') {
-    const filtered = scope
+    const localFiltered = scope
       ? mem.entries.filter((e) => e.scope === 'global' || e.scope === scope)
       : mem.entries;
+    const globalFiltered = loadGlobalMatching();
+    const filtered = [...localFiltered, ...globalFiltered];
     if (asJson) {
-      console.log(JSON.stringify({ count: filtered.length, total: mem.entries.length, max: mem.max_entries, entries: filtered }, null, 2));
+      console.log(JSON.stringify({ count: filtered.length, total: mem.entries.length, globalCount: globalFiltered.length, max: mem.max_entries, entries: filtered }, null, 2));
       return;
     }
-    console.log(`==> Project Memory (${filtered.length}/${mem.max_entries} entries${scope ? `, scope=${scope}` : ''})`);
+    console.log(`==> Project Memory (${filtered.length}/${mem.max_entries} entries${scope ? `, scope=${scope}` : ''}${globalFiltered.length ? `, +${globalFiltered.length} global` : ''})`);
     if (filtered.length === 0) console.log('  (empty)');
     for (const e of filtered) {
-      console.log(`  ${e.id} [${e.scope}] (${normalizeConfidence(e.confidence).toFixed(2)}, hits:${e.hits}) ${e.trigger} -> ${e.rule}`);
+      const scopeTag = e.origin === 'global' ? `${e.scope}|global` : e.scope;
+      console.log(`  ${e.id} [${scopeTag}] (${normalizeConfidence(e.confidence).toFixed(2)}, hits:${e.hits}) ${e.trigger} -> ${e.rule}`);
     }
     return;
   }
@@ -3305,6 +3485,7 @@ function runMemory(restArgs) {
     target.confidence = Math.min(1, Number((normalizeConfidence(target.confidence) + 0.05).toFixed(2)));
     fs.mkdirSync(kobeanDir, { recursive: true });
     fs.writeFileSync(memPath, serializeMemoryYaml(mem), 'utf-8');
+    recordMemorySignalTelemetry(targetDir, target);
     if (asJson) console.log(JSON.stringify({ action: 'hit', entry: target }, null, 2));
     else console.log(`[ok] Hit ${target.id} (confidence: ${target.confidence}, hits: ${target.hits})`);
     return;
@@ -3382,6 +3563,7 @@ function runMemory(restArgs) {
       existing.source = source || existing.source;
       fs.mkdirSync(kobeanDir, { recursive: true });
       fs.writeFileSync(memPath, serializeMemoryYaml(mem), 'utf-8');
+      recordMemorySignalTelemetry(targetDir, existing);
       if (asJson) console.log(JSON.stringify({ action: 'reinforced', entry: existing }, null, 2));
       else console.log(`[ok] Reinforced ${existing.id} (confidence: ${existing.confidence}, hits: ${existing.hits})`);
       return;
@@ -3409,6 +3591,7 @@ function runMemory(restArgs) {
     mem.entries.push(entry);
     fs.mkdirSync(kobeanDir, { recursive: true });
     fs.writeFileSync(memPath, serializeMemoryYaml(mem), 'utf-8');
+    recordMemorySignalTelemetry(targetDir, entry);
     if (asJson) console.log(JSON.stringify({ action: 'added', entry }, null, 2));
     else console.log(`[ok] Added ${entry.id} [${entry.scope}] to .kobean/memory.yaml`);
     return;
@@ -3477,7 +3660,48 @@ function estimateTokens(text) {
   return Math.ceil(Buffer.byteLength(String(text || ''), 'utf8') / 4);
 }
 
-function evaluateBudget(targetDir, maxPassiveTokens = 1800, maxSkillBodyTokens = 2200) {
+function evaluateCacheLint(targetDir) {
+  const issues = [];
+  const rootFiles = ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md']
+    .map((name) => ({ name, full: path.join(targetDir, name) }))
+    .filter((f) => fs.existsSync(f.full));
+
+  const realContents = new Map();
+  for (const f of rootFiles) {
+    let realPath = f.full;
+    try { realPath = fs.realpathSync(f.full); } catch {}
+    const content = fs.readFileSync(f.full, 'utf-8');
+    realContents.set(f.name, { realPath, content, tokens: estimateTokens(content) });
+
+    if (/\b202\d-\d{2}-\d{2}T\d{2}:\d{2}/.test(content)) {
+      issues.push({ code: 'CACHE-002', file: f.name, message: 'Volatile ISO timestamp found in root prefix file (invalidates KV cache).' });
+    }
+    if (/^\s*-\s*\[[ xX]\]\s+/m.test(content)) {
+      issues.push({ code: 'CACHE-002', file: f.name, message: 'Mutable task checkbox list found in root prefix file; move state to .beads/.' });
+    }
+    const toks = estimateTokens(content);
+    if (toks > 1500) {
+      issues.push({ code: 'CACHE-003', file: f.name, message: `Root prefix file (${toks}t) exceeds 1,500-token cache budget.` });
+    }
+  }
+
+  if (rootFiles.length >= 2) {
+    const first = realContents.get(rootFiles[0].name);
+    for (let i = 1; i < rootFiles.length; i++) {
+      const cur = realContents.get(rootFiles[i].name);
+      if (cur.realPath !== first.realPath && cur.content !== first.content) {
+        issues.push({
+          code: 'CACHE-001',
+          file: rootFiles[i].name,
+          message: `${rootFiles[i].name} diverges from ${rootFiles[0].name}; symlink or import one canonical AGENTS.md.`
+        });
+      }
+    }
+  }
+  return { checked: true, ok: issues.length === 0, issues };
+}
+
+function evaluateBudget(targetDir, maxPassiveTokens = 1800, maxSkillBodyTokens = 2200, cacheLint = false) {
   const localRoot = fs.existsSync(path.join(targetDir, 'skills', 'kb-router'))
     ? targetDir
     : (fs.existsSync(path.join(targetDir, '.kobean', 'skills', 'kb-router')) ? path.join(targetDir, '.kobean') : PKG_ROOT);
@@ -3485,6 +3709,9 @@ function evaluateBudget(targetDir, maxPassiveTokens = 1800, maxSkillBodyTokens =
   const agentsPath = path.join(localRoot, 'rules', 'AGENTS.md');
   const agentsText = fs.existsSync(agentsPath) ? fs.readFileSync(agentsPath, 'utf-8') : '';
   const agentsRuleTokens = estimateTokens(agentsText);
+
+  const doctrineCorePath = path.join(localRoot, 'doctrine-core.md');
+  const doctrineCoreTokens = fs.existsSync(doctrineCorePath) ? estimateTokens(fs.readFileSync(doctrineCorePath, 'utf-8')) : 0;
 
   const skillsRoot = path.join(localRoot, 'skills');
   const skillDirs = fs.existsSync(skillsRoot)
@@ -3497,6 +3724,9 @@ function evaluateBudget(targetDir, maxPassiveTokens = 1800, maxSkillBodyTokens =
 
   if (skillDirs.length !== 10) {
     violations.push(`Expected strictly 10 kb-* entry skills, found ${skillDirs.length}`);
+  }
+  if (doctrineCoreTokens > 600) {
+    violations.push(`doctrine-core.md (${doctrineCoreTokens}t) exceeds 600-token fast-path ceiling`);
   }
 
   for (const dirName of skillDirs) {
@@ -3521,6 +3751,13 @@ function evaluateBudget(targetDir, maxPassiveTokens = 1800, maxSkillBodyTokens =
     violations.push(`Passive Context-Bill (${passiveTotalTokens}t) exceeds maxPassiveTokens (${maxPassiveTokens}t)`);
   }
 
+  const cacheLintReport = cacheLint ? evaluateCacheLint(targetDir) : { checked: false, ok: true, issues: [] };
+  if (cacheLint && !cacheLintReport.ok) {
+    for (const iss of cacheLintReport.issues) {
+      violations.push(`${iss.code} ${iss.file}: ${iss.message}`);
+    }
+  }
+
   return {
     ok: violations.length === 0,
     maxPassiveTokens,
@@ -3529,34 +3766,98 @@ function evaluateBudget(targetDir, maxPassiveTokens = 1800, maxSkillBodyTokens =
     breakdown: {
       agentsRuleTokens,
       skillFrontmatterTokens,
+      doctrineCoreTokens,
       skillsCount: skillDirs.length
     },
+    cacheLint: cacheLintReport,
     skills,
     violations
   };
 }
 
+function runBudgetMode(restArgs) {
+  let asJson = false;
+  let newMode = null;
+  let zdrOpt = null;
+  let softOpt = null;
+  let hardOpt = null;
+  let dirArg = '.';
+
+  for (let i = 0; i < restArgs.length; i++) {
+    const a = restArgs[i];
+    if (a === '--json') asJson = true;
+    else if (a === '--zdr' && restArgs[i + 1]) zdrOpt = restArgs[++i];
+    else if (a === '--soft' && restArgs[i + 1]) softOpt = Number(restArgs[++i]);
+    else if (a === '--hard' && restArgs[i + 1]) hardOpt = Number(restArgs[++i]);
+    else if (!a.startsWith('-')) {
+      if (!newMode && ['normal', 'conserve', 'survival'].includes(a)) newMode = a;
+      else dirArg = a;
+    }
+  }
+
+  const targetDir = path.resolve(process.cwd(), dirArg);
+  const kobeanDir = path.join(targetDir, '.kobean');
+  const projPath = path.join(kobeanDir, 'project.yaml');
+  const proj = fs.existsSync(projPath) ? parseProjectYaml(projPath) : detectProjectProfile(targetDir, null);
+  proj.budget = proj.budget || { mode: 'normal', soft_limit_usd: 450, hard_limit_usd: 900, zdr: false };
+
+  let changed = false;
+  if (newMode) { proj.budget.mode = newMode; changed = true; }
+  if (zdrOpt !== null) { proj.budget.zdr = zdrOpt === 'true' || zdrOpt === '1'; changed = true; }
+  if (softOpt !== null && !Number.isNaN(softOpt)) { proj.budget.soft_limit_usd = softOpt; changed = true; }
+  if (hardOpt !== null && !Number.isNaN(hardOpt)) { proj.budget.hard_limit_usd = hardOpt; changed = true; }
+
+  if (changed) {
+    fs.mkdirSync(kobeanDir, { recursive: true });
+    fs.writeFileSync(projPath, serializeProjectYaml(proj), 'utf-8');
+  }
+
+  const payload = {
+    changed,
+    budget: proj.budget,
+    sessionBoundaryNote: 'Apply budget mode changes at NEW session (/clear) or subagent boundaries only — never mid-thread, to avoid KV-cache eviction.'
+  };
+  if (asJson) {
+    console.log(JSON.stringify(payload, null, 2));
+  } else {
+    console.log(`==> KobeanSkills Budget Zone: ${proj.budget.mode} (soft: $${proj.budget.soft_limit_usd} / hard: $${proj.budget.hard_limit_usd}, zdr=${proj.budget.zdr})`);
+    console.log(`  Note: ${payload.sessionBoundaryNote}`);
+  }
+}
+
 function runBudget(restArgs) {
+  if (restArgs[0] === 'mode') {
+    runBudgetMode(restArgs.slice(1));
+    return;
+  }
   let targetDirArg = '.';
   let maxPassive = 1800;
   let maxBody = 2200;
+  let cacheLint = false;
   let asJson = false;
 
   for (let i = 0; i < restArgs.length; i++) {
     const a = restArgs[i];
     if (a === '--json') asJson = true;
+    else if (a === '--cache-lint') cacheLint = true;
     else if (a === '--max-passive' && restArgs[i + 1]) maxPassive = Number(restArgs[++i]) || 1800;
     else if (a === '--max-body' && restArgs[i + 1]) maxBody = Number(restArgs[++i]) || 2200;
     else if (!a.startsWith('-')) targetDirArg = a;
   }
 
   const targetDir = path.resolve(process.cwd(), targetDirArg);
-  const report = evaluateBudget(targetDir, maxPassive, maxBody);
+  const report = evaluateBudget(targetDir, maxPassive, maxBody, cacheLint);
   if (asJson) {
     console.log(JSON.stringify(report, null, 2));
   } else {
     console.log(`==> KobeanSkills Context-Bill Budget (${report.ok ? 'PASS' : 'FAIL'})`);
     console.log(`  Passive Total:  ${report.passiveTotalTokens} / ${report.maxPassiveTokens} tokens (AGENTS.md: ${report.breakdown.agentsRuleTokens}t + ${report.breakdown.skillsCount} skill frontmatters: ${report.breakdown.skillFrontmatterTokens}t)`);
+    if (report.breakdown.doctrineCoreTokens > 0) {
+      console.log(`  Doctrine Core:  ${report.breakdown.doctrineCoreTokens} / 600 tokens`);
+    }
+    if (cacheLint) {
+      console.log(`  Cache Lint:     ${report.cacheLint.ok ? 'PASS (0 issues)' : `FAIL (${report.cacheLint.issues.length} issue(s))`}`);
+    }
     for (const v of report.violations) console.error(`  [✗] ${v}`);
   }
   process.exit(report.ok ? 0 : 1);
@@ -3626,7 +3927,7 @@ function evaluateShield(targetDir) {
       }
     }
 
-    if (path.basename(file) === 'mcp.json') {
+    if (path.basename(file) === 'mcp.json' || path.basename(file) === '.mcp.json') {
       try {
         const parsed = JSON.parse(content);
         const servers = (parsed && parsed.mcpServers && typeof parsed.mcpServers === 'object') ? parsed.mcpServers : {};
@@ -3648,6 +3949,15 @@ function evaluateShield(targetDir) {
               file: rel,
               line: 1,
               message: `MCP server '${srvName}' passes unrestricted permission or root '/' mount flag`
+            });
+          }
+          if (Array.isArray(cfg.args) && cfg.args.some((arg) => String(arg).includes('@latest'))) {
+            findings.push({
+              ruleId: 'SHIELD-MCP-003',
+              severity: 'MEDIUM',
+              file: rel,
+              line: 1,
+              message: `MCP server '${srvName}' uses floating '@latest' tag (pin version to prevent rug-pull & KV-cache drift)`
             });
           }
         }
@@ -3908,6 +4218,7 @@ function runPrReceipt(restArgs) {
   const allGatesPass = Object.values(gates).every((g) => g.status === 'PASS' || g.status === 'SKIP');
   const verdict = !allGatesPass ? 'FAILED' : (dirtyWorkingTree ? 'UNVERIFIED-DIRTY' : 'VERIFIED');
 
+  const mcpSchemaHash = computeMcpSchemaHash(targetDir);
   const receipt = {
     schemaVersion: 1,
     headSha,
@@ -3918,6 +4229,7 @@ function runPrReceipt(restArgs) {
     verdict,
     diff: { filesChanged: changedFiles.length, insertions, deletions },
     inputHash,
+    mcpSchemaHash,
     gates,
     secondModelReview: secondModel,
     generatedAt: new Date().toISOString()
@@ -3946,6 +4258,680 @@ function runPrReceipt(restArgs) {
   }
 }
 
+// === v0.5: Multi-CLI Harness Sync, PreToolUse Hook, Loss-Aware Exec Tee & Federated Evolve ===
+
+const CORE_IGNORE_GLOBS = [
+  'node_modules/',
+  'dist/',
+  'build/',
+  '.next/',
+  'coverage/',
+  '*.lock',
+  '*.log',
+  '.env',
+  '.env.*',
+  '!.env.example',
+  '.kobean/logs/'
+];
+
+function redactSecrets(text) {
+  return String(text || '')
+    .replace(/\b(sk-(?:live|proj|ant|[A-Za-z0-9])[A-Za-z0-9_-]{18,})\b/g, '[REDACTED]')
+    .replace(/\b(ghp_[A-Za-z0-9]{28,})\b/g, '[REDACTED]')
+    .replace(/\b(AKIA[0-9A-Z]{16})\b/g, '[REDACTED]')
+    .replace(/(Bearer\s+)[A-Za-z0-9._\-]{20,}/gi, '$1[REDACTED]')
+    .replace(/((?:postgres|postgresql|mysql|mongodb(?:\+srv)?|redis):\/\/[^/\s:@]+:)[^@\s${]+(@)/gi, '$1[REDACTED]$2');
+}
+
+function deepMergeJson(base, patch) {
+  const out = { ...(base && typeof base === 'object' ? base : {}) };
+  for (const [k, v] of Object.entries(patch || {})) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && out[k] && typeof out[k] === 'object' && !Array.isArray(out[k])) {
+      out[k] = deepMergeJson(out[k], v);
+    } else {
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
+function upsertIgnoreFile(filePath, globs) {
+  const existing = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8').split(/\r?\n/) : [];
+  const present = new Set(existing.map((l) => l.trim()));
+  const toAdd = globs.filter((g) => !present.has(g));
+  if (toAdd.length === 0 && fs.existsSync(filePath)) return false;
+  const merged = existing.filter((l, i, arr) => !(i === arr.length - 1 && l === ''));
+  if (merged.length > 0 && !present.has('# KobeanSkills cache & secret shields')) {
+    merged.push('', '# KobeanSkills cache & secret shields');
+  } else if (merged.length === 0) {
+    merged.push('# KobeanSkills cache & secret shields');
+  }
+  merged.push(...toAdd, '');
+  fs.writeFileSync(filePath, merged.join('\n'), 'utf-8');
+  return true;
+}
+
+function upsertTomlTopLevel(existingContent, kvMap) {
+  const lines = existingContent ? existingContent.split(/\r?\n/) : [];
+  const firstSectionIdx = lines.findIndex((l) => /^\s*\[/.test(l));
+  const head = firstSectionIdx === -1 ? [...lines] : lines.slice(0, firstSectionIdx);
+  const tail = firstSectionIdx === -1 ? [] : lines.slice(firstSectionIdx);
+  for (const [key, rawVal] of Object.entries(kvMap)) {
+    const rendered = typeof rawVal === 'string' ? `${key} = ${JSON.stringify(rawVal)}` : `${key} = ${rawVal}`;
+    const idx = head.findIndex((l) => new RegExp(`^\\s*${key}\\s*=`).test(l));
+    if (idx !== -1) head[idx] = rendered;
+    else head.push(rendered);
+  }
+  const cleanHead = head.join('\n').trim();
+  const cleanTail = tail.join('\n').trim();
+  if (cleanHead && cleanTail) return `${cleanHead}\n\n${cleanTail}\n`;
+  return `${cleanHead || cleanTail}\n`;
+}
+
+function syncHarnessConfigs(targetDir, opts = {}) {
+  const proj = parseProjectYaml(path.join(targetDir, '.kobean', 'project.yaml'));
+  const budget = proj.budget || { mode: 'normal', soft_limit_usd: 450, hard_limit_usd: 900, zdr: false };
+  const retention = budget.zdr ? 'in_memory' : '24h';
+  const changed = [];
+
+  if (upsertIgnoreFile(path.join(targetDir, '.claudeignore'), CORE_IGNORE_GLOBS)) changed.push('.claudeignore');
+  if (upsertIgnoreFile(path.join(targetDir, '.geminiignore'), CORE_IGNORE_GLOBS)) changed.push('.geminiignore');
+
+  // Claude Code: .claude/settings.json
+  const claudeSettingsPath = path.join(targetDir, '.claude', 'settings.json');
+  fs.mkdirSync(path.dirname(claudeSettingsPath), { recursive: true });
+  let claudeSettings = {};
+  if (fs.existsSync(claudeSettingsPath)) {
+    try { claudeSettings = JSON.parse(fs.readFileSync(claudeSettingsPath, 'utf-8')); } catch {}
+  }
+  const denyList = [
+    'Read(./.env)',
+    'Read(./.env.*)',
+    'Read(~/.ssh/**)',
+    'Read(~/.aws/**)',
+    'Edit(.kobean/bin/**)',
+    'Edit(.claude/settings.json)'
+  ];
+  const mergedDeny = Array.from(new Set([...((claudeSettings.permissions && claudeSettings.permissions.deny) || []), ...denyList]));
+  const hookCmd = 'node "$CLAUDE_PROJECT_DIR/.kobean/bin/kobean.js" hook pre-tool';
+  const existingPre = (claudeSettings.hooks && Array.isArray(claudeSettings.hooks.PreToolUse)) ? claudeSettings.hooks.PreToolUse : [];
+  const hasKobeanHook = existingPre.some((h) => h && Array.isArray(h.hooks) && h.hooks.some((x) => String(x.command || '').includes('hook pre-tool')));
+  const nextPre = hasKobeanHook
+    ? existingPre
+    : [...existingPre, { matcher: 'Write|Edit|MultiEdit|Read|Bash', hooks: [{ type: 'command', command: hookCmd }] }];
+  const nextClaude = deepMergeJson(claudeSettings, {
+    env: { ENABLE_TOOL_SEARCH: 'auto' },
+    permissions: { deny: mergedDeny },
+    hooks: { PreToolUse: nextPre }
+  });
+  fs.writeFileSync(claudeSettingsPath, JSON.stringify(nextClaude, null, 2) + '\n', 'utf-8');
+  changed.push('.claude/settings.json');
+
+  // Codex CLI: .codex/config.toml
+  const codexTomlPath = path.join(targetDir, '.codex', 'config.toml');
+  fs.mkdirSync(path.dirname(codexTomlPath), { recursive: true });
+  const existingCodex = fs.existsSync(codexTomlPath) ? fs.readFileSync(codexTomlPath, 'utf-8') : '';
+  const updatedCodex = upsertTomlTopLevel(existingCodex, {
+    model_reasoning_effort: 'medium',
+    model_verbosity: 'low',
+    model_auto_compact_token_limit: 75000,
+    prompt_cache_retention: retention
+  });
+  fs.writeFileSync(codexTomlPath, updatedCodex, 'utf-8');
+  changed.push('.codex/config.toml');
+
+  // Gemini CLI: .gemini/settings.json
+  const geminiSettingsPath = path.join(targetDir, '.gemini', 'settings.json');
+  fs.mkdirSync(path.dirname(geminiSettingsPath), { recursive: true });
+  let geminiSettings = {};
+  if (fs.existsSync(geminiSettingsPath)) {
+    try { geminiSettings = JSON.parse(fs.readFileSync(geminiSettingsPath, 'utf-8')); } catch {}
+  }
+  const nextGemini = deepMergeJson(geminiSettings, {
+    general: { plan: { enabled: true, modelRouting: true } },
+    tools: { sandbox: true }
+  });
+  fs.writeFileSync(geminiSettingsPath, JSON.stringify(nextGemini, null, 2) + '\n', 'utf-8');
+  changed.push('.gemini/settings.json');
+
+  if (!opts.silent) {
+    console.log(`[ok] Synced multi-CLI harness (${changed.length} files, codex cache retention=${retention}, budgetMode=${budget.mode})`);
+  }
+  return { status: 'ok', budgetMode: budget.mode, zdr: Boolean(budget.zdr), codexCacheRetention: retention, files: changed };
+}
+
+function runHarness(restArgs) {
+  const sub = restArgs[0] || 'status';
+  const asJson = restArgs.includes('--json');
+  const dirArg = restArgs.slice(1).find((a) => !a.startsWith('-')) || '.';
+  const targetDir = path.resolve(process.cwd(), dirArg);
+
+  if (sub === 'sync') {
+    const res = syncHarnessConfigs(targetDir, { silent: asJson });
+    if (asJson) console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  if (sub === 'status') {
+    const proj = parseProjectYaml(path.join(targetDir, '.kobean', 'project.yaml'));
+    const check = (rel) => fs.existsSync(path.join(targetDir, rel));
+    const report = {
+      budget: proj.budget || { mode: 'normal', soft_limit_usd: 450, hard_limit_usd: 900, zdr: false },
+      files: {
+        claudeIgnore: check('.claudeignore'),
+        claudeSettings: check('.claude/settings.json'),
+        codexConfig: check('.codex/config.toml'),
+        geminiIgnore: check('.geminiignore'),
+        geminiSettings: check('.gemini/settings.json'),
+        localCliBin: check('.kobean/bin/kobean.js')
+      }
+    };
+    if (asJson) {
+      console.log(JSON.stringify(report, null, 2));
+    } else {
+      console.log(`==> KobeanSkills Multi-CLI Harness Status (${targetDir})`);
+      console.log(`  Budget / ZDR:     ${report.budget.mode} ($${report.budget.soft_limit_usd}/$${report.budget.hard_limit_usd}, zdr=${report.budget.zdr})`);
+      for (const [k, ok] of Object.entries(report.files)) {
+        console.log(`  [${ok ? '✓' : ' '}] ${k}`);
+      }
+    }
+    return;
+  }
+
+  console.error(`[error] Unknown harness subcommand: ${sub}. Use sync or status.`);
+  process.exit(1);
+}
+
+function isProtectedSecretPath(p) {
+  const norm = String(p || '').replace(/\\/g, '/').trim();
+  if (!norm) return false;
+  const base = path.basename(norm);
+  if (/^\.env\.(example|sample|template)$/i.test(base)) return false;
+  if (base === '.env' || base.startsWith('.env.')) return true;
+  if (/(?:^|\/)\.ssh(?:\/|$)/.test(norm)) return true;
+  if (/(?:^|\/)\.aws(?:\/|$)/.test(norm)) return true;
+  if (/(?:^|\/)\.config\/gcloud(?:\/|$)/.test(norm)) return true;
+  return false;
+}
+
+function runHook(restArgs) {
+  const sub = restArgs[0] || 'pre-tool';
+  if (sub !== 'pre-tool') {
+    console.error(`[error] Unknown hook subcommand: ${sub}. Use pre-tool.`);
+    process.exit(1);
+  }
+  let roleArg = process.env.KOBEAN_ROLE || null;
+  let dirArg = '.';
+  for (let i = 1; i < restArgs.length; i++) {
+    const a = restArgs[i];
+    if (a === '--role' && restArgs[i + 1]) roleArg = restArgs[++i];
+    else if (!a.startsWith('-')) dirArg = a;
+  }
+
+  let raw = '';
+  if (!process.stdin.isTTY) {
+    try { raw = fs.readFileSync(0, 'utf-8'); } catch {}
+  }
+  if (!raw.trim()) process.exit(0);
+
+  let payload;
+  try {
+    payload = JSON.parse(raw);
+  } catch (err) {
+    console.error(`[kobean hook pre-tool] BLOCKED: malformed JSON stdin (${err.message})`);
+    process.exit(2);
+  }
+
+  const toolName = String(payload.tool_name || payload.tool || '');
+  const toolInput = (payload.tool_input || payload.input || payload.parameters || {});
+  const filePath = String(toolInput.file_path || toolInput.path || toolInput.target_file || '');
+  const cmdStr = String(toolInput.command || toolInput.cmd || '');
+  const targetDir = path.resolve(process.cwd(), dirArg);
+  const relFile = filePath
+    ? (path.isAbsolute(filePath) ? path.relative(targetDir, filePath) : filePath).replace(/\\/g, '/').replace(/^\.\//, '')
+    : '';
+
+  const block = (reason) => {
+    console.error(`[kobean hook pre-tool] BLOCKED: ${reason}`);
+    process.exit(2);
+  };
+
+  // 1. Secret file access guard
+  if (/^(Read|Write|Edit|MultiEdit)$/i.test(toolName) && isProtectedSecretPath(filePath)) {
+    block(`Refusing ${toolName} on protected secret path '${filePath}'.`);
+  }
+  if (/^Bash$/i.test(toolName)) {
+    if (/(?:\bcat\b|\bsource\b|\bless\b|\bhead\b|\btail\b|\bgrep\b|\bawk\b|\bsed\b|(?:^|[;&|]\s*)\.)[^\n]*?[\s/'"]\.env(?:\.(?!example|sample|template)[a-zA-Z0-9_-]+)?\b/.test(cmdStr)
+      || /\bprintenv\b/.test(cmdStr)
+      || /~\/\.ssh\b|~\/\.aws\b|~\/\.config\/gcloud\b/.test(cmdStr)) {
+      block(`Refusing Bash command accessing protected secrets/credentials.`);
+    }
+    // 2. Destructive / exfil shell guard
+    if (/\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+(?:\/|~|\$HOME|\.git)(?:\s|$|\/\*)/.test(cmdStr)
+      || /\brm\s+-[a-zA-Z]*f[a-zA-Z]*r[a-zA-Z]*\s+(?:\/|~|\$HOME|\.git)(?:\s|$|\/\*)/.test(cmdStr)) {
+      block('Refusing destructive recursive deletion command.');
+    }
+    if (/\bgit\s+push\b.*(?:--force(?!-with-lease)|-f\b).*\b(?:main|master)\b/.test(cmdStr)) {
+      block('Refusing force-push to main/master.');
+    }
+    if (/(?:curl|wget)\s+[^|]+\|\s*(?:ba)?sh\b/i.test(cmdStr)) {
+      block('Refusing remote pipe-to-shell execution.');
+    }
+  }
+
+  // 3. Self-modification, freeze & optional role write-boundary guard
+  if (/^(Write|Edit|MultiEdit)$/i.test(toolName) && relFile) {
+    if (relFile.split('/').includes('..')) {
+      block(`Path traversal outside repository blocked: '${relFile}'.`);
+    }
+    if (relFile === '.claude/settings.json' || relFile.startsWith('.kobean/bin/')) {
+      block(`Self-modification blocked on protected harness path '${relFile}'.`);
+    }
+    const project = parseProjectYaml(path.join(targetDir, '.kobean', 'project.yaml'));
+    for (const fg of project.freeze || []) {
+      if (globToRegExp(fg).test(relFile)) {
+        block(`FREEZE_VIOLATION: '${relFile}' matches frozen glob '${fg}'.`);
+      }
+    }
+    if (roleArg) {
+      const localRolePath = path.join(targetDir, '.kobean', 'roles', `${roleArg}.yaml`);
+      const pkgRolePath = path.join(PKG_ROOT, 'roles', `${roleArg}.yaml`);
+      const rolePath = fs.existsSync(localRolePath) ? localRolePath : (fs.existsSync(pkgRolePath) ? pkgRolePath : null);
+      if (rolePath) {
+        const roleText = fs.readFileSync(rolePath, 'utf-8');
+        const subagentType = (roleText.match(/^subagent_type:\s*(\S+)/m) || [])[1] || 'self';
+        if (subagentType === 'research') {
+          block(`RESEARCH_READONLY: read-only role '${roleArg}' cannot write '${relFile}'.`);
+        }
+        const writes = parseYamlListSection(roleText, 'writes');
+        const forbidden = parseYamlListSection(roleText, 'forbidden');
+        const ov = project.roleOverrides[roleArg];
+        if (ov) {
+          writes.push(...(ov.writes_add || []));
+          forbidden.push(...(ov.forbidden_add || []));
+        }
+        if (forbidden.some((g) => globToRegExp(g).test(relFile))) {
+          block(`FORBIDDEN_VIOLATION: '${relFile}' is forbidden for role '${roleArg}'.`);
+        }
+        if (!writes.some((g) => globToRegExp(g).test(relFile))) {
+          block(`OUTSIDE_WRITES: '${relFile}' is outside writes globs for role '${roleArg}'.`);
+        }
+      }
+    }
+  }
+  process.exit(0);
+}
+
+function ensurePrivateDir(dirPath) {
+  fs.mkdirSync(dirPath, { recursive: true, mode: 0o700 });
+  try { fs.chmodSync(dirPath, 0o700); } catch {}
+}
+
+function appendTelemetryEvent(event) {
+  try {
+    const tDir = path.join(getKobeanHome(), 'telemetry');
+    ensurePrivateDir(tDir);
+    const tFile = path.join(tDir, 'events.jsonl');
+    fs.appendFileSync(tFile, JSON.stringify({ ts: new Date().toISOString(), ...event }) + '\n', { encoding: 'utf-8', mode: 0o600 });
+    try { fs.chmodSync(tFile, 0o600); } catch {}
+  } catch {}
+}
+
+function sanitizeCrossRepoCandidate(text, glossaryTerms = []) {
+  const s = String(text || '').trim();
+  if (!s) return { ok: false, reason: 'empty' };
+  if (containsHardcodedSecret(s)) return { ok: false, reason: 'secret' };
+  if (/https?:\/\/\S+/i.test(s)) return { ok: false, reason: 'url' };
+  if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(s)) return { ok: false, reason: 'email' };
+  if (/(?:^|[\s"'`(])(?:src|apps|packages|services|internal|lib|tests|docs|migrations)\/[A-Za-z0-9._/-]+/.test(s)) {
+    return { ok: false, reason: 'repo-path' };
+  }
+  const lower = s.toLowerCase();
+  for (const term of glossaryTerms) {
+    const t = String(term || '').trim().toLowerCase();
+    if (t.length >= 4 && lower.includes(t)) return { ok: false, reason: 'glossary-term' };
+  }
+  return { ok: true, text: s };
+}
+
+function getRepoHash(targetDir) {
+  let real = targetDir;
+  try { real = fs.realpathSync(targetDir); } catch {}
+  return crypto.createHash('sha256').update(real).digest('hex').slice(0, 12);
+}
+
+function recordMemorySignalTelemetry(targetDir, entry) {
+  const proj = parseProjectYaml(path.join(targetDir, '.kobean', 'project.yaml'));
+  const glossaryTerms = Object.keys(proj.glossary || {});
+  const stack = [...(proj.frameworks || []), ...(proj.languages || [])].filter((x) => x && x !== 'unknown').slice(0, 4);
+  const tCheck = sanitizeCrossRepoCandidate(entry.trigger, glossaryTerms);
+  const rCheck = sanitizeCrossRepoCandidate(entry.rule, glossaryTerms);
+  const repoLocalOnly = !(tCheck.ok && rCheck.ok);
+  appendTelemetryEvent({
+    kind: 'memory_signal',
+    repoHash: getRepoHash(targetDir),
+    scope: entry.scope,
+    stack,
+    patternKey: `${entry.scope}::${String(entry.trigger || '').trim().toLowerCase()}`,
+    trigger: repoLocalOnly ? '' : tCheck.text,
+    rule: repoLocalOnly ? '' : rCheck.text,
+    confidence: normalizeConfidence(entry.confidence),
+    hits: Number(entry.hits) || 1,
+    repoLocalOnly
+  });
+}
+
+function runExec(restArgs) {
+  let maxLines = 25;
+  let asJson = false;
+  let cmdStart = -1;
+  const dashDashIdx = restArgs.indexOf('--');
+  if (dashDashIdx !== -1) {
+    for (let i = 0; i < dashDashIdx; i++) {
+      if (restArgs[i] === '--max-lines' && restArgs[i + 1]) maxLines = Math.max(5, Number(restArgs[++i]) || 25);
+      else if (restArgs[i] === '--json') asJson = true;
+      else if (restArgs[i] === '--role' && restArgs[i + 1]) i++;
+    }
+    cmdStart = dashDashIdx + 1;
+  } else {
+    for (let i = 0; i < restArgs.length; i++) {
+      if (restArgs[i] === '--max-lines' && restArgs[i + 1]) maxLines = Math.max(5, Number(restArgs[++i]) || 25);
+      else if (restArgs[i] === '--json') asJson = true;
+      else if (restArgs[i] === '--role' && restArgs[i + 1]) i++;
+      else if (!restArgs[i].startsWith('-')) { cmdStart = i; break; }
+    }
+  }
+
+  if (cmdStart === -1 || !restArgs[cmdStart]) {
+    console.error('[error] Usage: kobean exec [--max-lines 25] -- <cmd> [args...]');
+    process.exit(2);
+  }
+  const cmd = restArgs[cmdStart];
+  const cmdArgs = restArgs.slice(cmdStart + 1);
+
+  const child = spawnSync(cmd, cmdArgs, {
+    cwd: process.cwd(),
+    encoding: 'utf-8',
+    env: { ...process.env, CI: process.env.CI || '1', NO_COLOR: '1' },
+    maxBuffer: 32 * 1024 * 1024
+  });
+
+  const combinedRaw = [child.stdout || '', child.stderr || ''].filter(Boolean).join('\n');
+  const stripped = combinedRaw.replace(/\x1B\[[0-9;]*[A-Za-z]/g, '');
+  const redacted = redactSecrets(stripped);
+  const allLines = redacted.split(/\r?\n/).filter((l) => l.length > 0);
+  const totalLines = allLines.length;
+  const fullTokens = estimateTokens(redacted);
+
+  // Save full redacted log into 0700 dir with 0600 mode, purging >60m old logs
+  const logDir = path.join(getKobeanHome(), 'logs');
+  ensurePrivateDir(logDir);
+  const now = Date.now();
+  try {
+    for (const f of fs.readdirSync(logDir)) {
+      if (!f.endsWith('.log')) continue;
+      const fp = path.join(logDir, f);
+      const st = fs.statSync(fp);
+      if (now - st.mtimeMs > 60 * 60 * 1000) fs.unlinkSync(fp);
+    }
+  } catch {}
+  const hash8 = crypto.createHash('sha256').update(`${cmd}:${now}:${totalLines}`).digest('hex').slice(0, 8);
+  const logPath = path.join(logDir, `${now}-${hash8}.log`);
+  fs.writeFileSync(logPath, redacted + (redacted.endsWith('\n') ? '' : '\n'), { encoding: 'utf-8', mode: 0o600 });
+  try { fs.chmodSync(logPath, 0o600); } catch {}
+
+  let shownLines = allLines;
+  let compressed = false;
+  if (totalLines > maxLines) {
+    compressed = true;
+    const signalRe = /(FAIL|ERROR|AssertionError|TypeError|ReferenceError|SyntaxError|ERR_|TS\d+:|panic:|--- FAIL|[A-Za-z0-9_./-]+\.[A-Za-z0-9]+:\d+(?::\d+)?)/;
+    const seen = new Set();
+    const signal = [];
+    for (const line of allLines) {
+      if (signalRe.test(line) && !seen.has(line)) {
+        seen.add(line);
+        signal.push(line);
+      }
+    }
+    const tail = allLines.slice(-5).filter((l) => !seen.has(l));
+    const budgetForSignal = Math.max(1, maxLines - tail.length);
+    shownLines = [...signal.slice(0, budgetForSignal), ...tail].slice(0, maxLines);
+  }
+
+  const outputBody = shownLines.join('\n');
+  const shownTokens = estimateTokens(outputBody);
+  const savedTokens = Math.max(0, fullTokens - shownTokens);
+  const exitCode = child.status === null ? (child.error ? 1 : 0) : child.status;
+
+  if (compressed) {
+    appendTelemetryEvent({
+      kind: 'exec_compress',
+      repoHash: getRepoHash(process.cwd()),
+      cmd: path.basename(cmd),
+      totalLines,
+      shownLines: shownLines.length,
+      tokensSaved: savedTokens,
+      exitCode
+    });
+  }
+
+  if (asJson) {
+    console.log(JSON.stringify({ exitCode, compressed, totalLines, shownLines: shownLines.length, tokensSaved: savedTokens, logPath, output: outputBody }, null, 2));
+  } else {
+    if (outputBody) console.log(outputBody);
+    if (compressed) {
+      console.log(`[kobean exec] exit=${exitCode} · ${totalLines} -> ${shownLines.length} lines (~${savedTokens}t saved) · full redacted log: ${logPath}`);
+    }
+  }
+  process.exit(exitCode);
+}
+
+function readTelemetryEvents() {
+  const tFile = path.join(getKobeanHome(), 'telemetry', 'events.jsonl');
+  if (!fs.existsSync(tFile)) return [];
+  return fs.readFileSync(tFile, 'utf-8')
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((line) => {
+      try { return JSON.parse(line); } catch { return null; }
+    })
+    .filter(Boolean);
+}
+
+function utilityScore(confidence, hits, createdAt) {
+  const ts = Date.parse(createdAt || '') || Date.now();
+  const ageDays = Math.max(0, (Date.now() - ts) / (1000 * 60 * 60 * 24));
+  return Number((normalizeConfidence(confidence) * Math.log2(1 + (Number(hits) || 1)) * Math.exp(-ageDays / 90)).toFixed(4));
+}
+
+function classifyGraduationTarget(trigger, rule) {
+  const text = `${trigger} ${rule}`.toLowerCase();
+  if (/ignore|node_modules|dist\/|coverage|lockfile|\.log/.test(text)) return 'ignore-glob';
+  if (/secret|token|injection|@latest|pipe|curl|eval|ssh/.test(text)) return 'shield-rule';
+  if (/focus-visible|aria-|alt |outline-none|contrast|gradient/.test(text)) return 'ui-check';
+  return 'exec-filter';
+}
+
+function computeEvolveCandidates(events) {
+  const groups = new Map();
+  for (const ev of events) {
+    if (ev.kind !== 'memory_signal' || ev.repoLocalOnly || !ev.trigger || !ev.rule) continue;
+    const key = ev.patternKey || `${ev.scope}::${ev.trigger.trim().toLowerCase()}`;
+    if (!groups.has(key)) {
+      groups.set(key, {
+        patternKey: key,
+        scope: ev.scope,
+        trigger: ev.trigger,
+        rule: ev.rule,
+        repos: new Set(),
+        hitsByRepo: new Map(),
+        maxConfidence: 0,
+        lastTs: ev.ts || new Date().toISOString()
+      });
+    }
+    const g = groups.get(key);
+    g.repos.add(ev.repoHash);
+    const prevHits = g.hitsByRepo.get(ev.repoHash) || 0;
+    g.hitsByRepo.set(ev.repoHash, Math.max(prevHits, Number(ev.hits) || 1));
+    g.maxConfidence = Math.max(g.maxConfidence, normalizeConfidence(ev.confidence));
+    if (ev.ts && ev.ts > g.lastTs) g.lastTs = ev.ts;
+    g.rule = ev.rule;
+  }
+
+  const all = [];
+  for (const g of groups.values()) {
+    const totalHits = Array.from(g.hitsByRepo.values()).reduce((a, b) => a + b, 0);
+    const distinctRepos = g.repos.size;
+    const score = utilityScore(g.maxConfidence, totalHits, g.lastTs);
+    all.push({
+      patternKey: g.patternKey,
+      scope: g.scope,
+      trigger: g.trigger,
+      rule: g.rule,
+      distinctRepos,
+      totalHits,
+      maxConfidence: g.maxConfidence,
+      lastTs: g.lastTs,
+      score,
+      graduationTarget: classifyGraduationTarget(g.trigger, g.rule)
+    });
+  }
+  return all.sort((a, b) => b.score - a.score);
+}
+
+function runEvolve(restArgs) {
+  const sub = restArgs[0] || 'status';
+  const asJson = restArgs.includes('--json');
+  const dryRun = restArgs.includes('--dry-run');
+  const promoteAll = restArgs.includes('--all');
+  let targetId = null;
+  for (let i = 1; i < restArgs.length; i++) {
+    if (restArgs[i] === '--id' && restArgs[i + 1]) targetId = restArgs[++i];
+  }
+
+  const events = readTelemetryEvents();
+  const globalPath = path.join(getKobeanHome(), 'global-memory.yaml');
+  const gmem = fs.existsSync(globalPath)
+    ? parseMemoryYaml(globalPath)
+    : { schema_version: 2, max_entries: 40, compaction_policy: 'zero-sum-utility-eviction', entries: [] };
+  gmem.max_entries = 40;
+
+  const allCandidates = computeEvolveCandidates(events);
+  const stage2Eligible = allCandidates.filter((c) => c.distinctRepos >= 2 && c.maxConfidence >= 0.9);
+  const stage3Eligible = allCandidates.filter((c) => c.distinctRepos >= 2 && c.totalHits >= 10);
+
+  if (sub === 'status') {
+    const repos = new Set(events.map((e) => e.repoHash).filter(Boolean));
+    const tokensSaved = events.filter((e) => e.kind === 'exec_compress').reduce((a, e) => a + (Number(e.tokensSaved) || 0), 0);
+    const out = {
+      eventsCount: events.length,
+      distinctRepos: repos.size,
+      tokensSavedViaExec: tokensSaved,
+      globalMemory: { count: gmem.entries.length, max: gmem.max_entries },
+      stage2EligibleCount: stage2Eligible.length,
+      stage3GraduationCount: stage3Eligible.length
+    };
+    if (asJson) console.log(JSON.stringify(out, null, 2));
+    else {
+      console.log(`==> KobeanSkills Federated Evolve Status`);
+      console.log(`  Telemetry Events:     ${out.eventsCount} across ${out.distinctRepos} repo(s) (~${out.tokensSavedViaExec}t saved via exec)`);
+      console.log(`  Global Memory:        ${out.globalMemory.count}/${out.globalMemory.max} entries (${globalPath})`);
+      console.log(`  Stage 2 Eligible:     ${out.stage2EligibleCount} (>=2 repos, conf>=0.90)`);
+      console.log(`  Stage 3 Graduation:   ${out.stage3GraduationCount} (>=2 repos, hits>=10)`);
+    }
+    return;
+  }
+
+  if (sub === 'propose') {
+    if (asJson) console.log(JSON.stringify({ count: stage2Eligible.length, candidates: stage2Eligible }, null, 2));
+    else {
+      console.log(`==> Stage 2 Cross-Repo Proposals (${stage2Eligible.length})`);
+      for (const c of stage2Eligible) {
+        console.log(`  • ${c.patternKey} (${c.distinctRepos} repos, hits:${c.totalHits}, conf:${c.maxConfidence}, score:${c.score}) -> ${c.rule}`);
+      }
+    }
+    return;
+  }
+
+  if (sub === 'promote') {
+    const picked = targetId
+      ? stage2Eligible.filter((c) => c.patternKey === targetId)
+      : (promoteAll ? stage2Eligible : stage2Eligible.slice(0, 10));
+    const promoted = [];
+    const evicted = [];
+
+    for (const c of picked) {
+      const existing = gmem.entries.find((e) => `${e.scope}::${e.trigger.trim().toLowerCase()}` === c.patternKey);
+      if (existing) {
+        existing.hits = Math.max(Number(existing.hits) || 1, c.totalHits);
+        existing.confidence = Math.max(normalizeConfidence(existing.confidence), c.maxConfidence);
+        existing.rule = c.rule;
+        promoted.push({ id: existing.id, action: 'updated', patternKey: c.patternKey });
+        continue;
+      }
+      if (gmem.entries.length >= gmem.max_entries) {
+        let worstIdx = 0;
+        let worstScore = Infinity;
+        for (let i = 0; i < gmem.entries.length; i++) {
+          const s = utilityScore(gmem.entries[i].confidence, gmem.entries[i].hits, gmem.entries[i].created_at);
+          if (s < worstScore) { worstScore = s; worstIdx = i; }
+        }
+        if (c.score <= worstScore) continue;
+        evicted.push(gmem.entries[worstIdx].id);
+        gmem.entries.splice(worstIdx, 1);
+      }
+      const maxNum = gmem.entries.reduce((acc, e) => {
+        const m = String(e.id).match(/GMEM-(\d+)/);
+        return m ? Math.max(acc, Number(m[1])) : acc;
+      }, 0);
+      const id = `GMEM-${String(maxNum + 1).padStart(3, '0')}`;
+      gmem.entries.push({
+        id,
+        scope: c.scope,
+        trigger: c.trigger,
+        rule: c.rule,
+        source: `evolve:${c.distinctRepos}-repos`,
+        confidence: c.maxConfidence,
+        hits: c.totalHits,
+        created_at: new Date().toISOString().slice(0, 10)
+      });
+      promoted.push({ id, action: 'promoted', patternKey: c.patternKey });
+    }
+
+    if (!dryRun && promoted.length > 0) {
+      ensurePrivateDir(getKobeanHome());
+      fs.writeFileSync(globalPath, serializeMemoryYaml(gmem), { encoding: 'utf-8', mode: 0o600 });
+    }
+    const res = { dryRun, promoted, evicted, count: gmem.entries.length, max: gmem.max_entries };
+    if (asJson) console.log(JSON.stringify(res, null, 2));
+    else console.log(`[ok] Evolve promote: ${promoted.length} promoted/updated, ${evicted.length} evicted (${res.count}/${res.max}).`);
+    return;
+  }
+
+  if (sub === 'graduate') {
+    const proposals = stage3Eligible.map((c) => ({
+      patternKey: c.patternKey,
+      scope: c.scope,
+      target: c.graduationTarget,
+      distinctRepos: c.distinctRepos,
+      totalHits: c.totalHits,
+      rule: c.rule,
+      recommendation: `Codify into kobean ${c.graduationTarget} and delete prose rule to drop prompt cost to 0 tokens.`
+    }));
+    if (asJson) console.log(JSON.stringify({ count: proposals.length, proposals }, null, 2));
+    else {
+      console.log(`==> Stage 3 Zero-Token Graduation Proposals (${proposals.length})`);
+      for (const p of proposals) {
+        console.log(`  • [${p.target}] ${p.patternKey} (${p.distinctRepos} repos, hits:${p.totalHits}) -> ${p.recommendation}`);
+      }
+    }
+    return;
+  }
+
+  console.error(`[error] Unknown evolve subcommand: ${sub}. Use status, propose, promote, or graduate.`);
+  process.exit(1);
+}
+
 // Router
 switch (command) {
   case 'init':
@@ -3956,6 +4942,18 @@ switch (command) {
     break;
   case 'budget':
     runBudget(args.slice(1));
+    break;
+  case 'harness':
+    runHarness(args.slice(1));
+    break;
+  case 'hook':
+    runHook(args.slice(1));
+    break;
+  case 'exec':
+    runExec(args.slice(1));
+    break;
+  case 'evolve':
+    runEvolve(args.slice(1));
     break;
   case 'shield':
     runShield(args.slice(1));

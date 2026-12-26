@@ -37,7 +37,7 @@ Distilled from **Superpowers** (`subagent-driven-development`, `test-driven-deve
    - `N >= 3` slices or `Tier C: Deep` waves: execute topological **GSD Waves** (spawning fresh subagents per wave when orchestrator context exceeds ~50%, or `run_workflow` for fan-out/fan-in).
 
 ### 3. Enforce Red-Green-Refactor TDD, Surgical Diffs & Circuit-Breaker Caps
-1. **RED:** Write a small automated test reproducing the required behavior and run a quiet/targeted test command (`--silent` or single file) to watch it fail.
+1. **RED:** Write a small automated test reproducing the required behavior and run a quiet/targeted test command via `kobean exec -- <test-cmd>` (redacted `0700` log tee, `<= 25` lines) to watch it fail.
 2. **GREEN (Ponytail Full Mode + Karpathy Surgical-Diff Law):**
    - Think before coding; reuse existing helpers -> stdlib -> installed packages; write the **smallest complete change** with zero speculative abstractions.
    - **Surgical Diffs Only:** Every changed line in `git diff` MUST trace to the active Bead. Never reformat adjacent lines, reorder untouched imports, or alter unrelated comments; delete only orphans created *by your own edit*.

@@ -241,6 +241,57 @@ Prompt (PR Architecture Delta):
 
 ---
 
+### Playbook 11: Enterprise Cache, Token & `$450 / $900` Budget Governance
+
+Keep team AI spend strictly inside soft/hard caps without sacrificing frontier intelligence:
+
+```bash
+# 1. Initialize or sync the deterministic multi-CLI harness
+kobean harness sync
+
+# 2. Audit passive budget, <= 600t doctrine-core.md, and KV-cache prefix hygiene
+kobean budget --cache-lint
+
+# 3. Switch session-boundary budget mode (apply on NEW /clear sessions, never mid-thread)
+kobean budget mode conserve --soft 450 --hard 900 --zdr false
+
+# 4. Run verbose test/build commands through the redacted 0700 log tee (<= 25 lines returned)
+kobean exec -- npm test
+```
+
+**What gets enforced deterministically:**
+- **Claude Code (`.claude/settings.json`):** `ENABLE_TOOL_SEARCH=auto` (defers idle MCP schemas), `permissions.deny` on `.env*`/`.ssh`/`.aws`, and `PreToolUse` hook (`kobean hook pre-tool`, exit `2` on secrets, `freeze:`, self-mod, or `rm -rf`).
+- **Codex CLI (`.codex/config.toml`):** `model_reasoning_effort = "medium"`, `model_verbosity = "low"`, `model_auto_compact_token_limit = 75000`, and `prompt_cache_retention = "24h"` (`"in_memory"` when `--zdr true`).
+- **Gemini CLI (`.gemini/settings.json`):** `general.plan.modelRouting = true` and `tools.sandbox = true`.
+- **80/20 Subagent Export:** `kobean roles export` pins `explorer` to shell-free `haiku` (`tools: [Read, Grep, Glob]`), routes builders to `sonnet`, and reserves `opus` for `architect`/`threat-modeler`/`security`/`reviewer`/`debugger` (capped at `sonnet` in `conserve` mode unless `--frontier` is passed).
+
+---
+
+### Playbook 12: Federated Cross-Repo Self-Learning & Zero-Token Graduation (`kobean evolve`)
+
+Improve `KobeanSkills` day by day across multiple repositories with **zero prompt bloat** and **zero cross-repo IP leakage**:
+
+```bash
+# 1. View anonymized telemetry stats, exec token savings & global memory count
+kobean evolve status
+
+# 2. Review Stage 2 proposals (seen in >= 2 distinct repos, confidence >= 0.90, IP-scrubbed)
+kobean evolve propose
+
+# 3. Promote vetted rules into ~/.kobean/global-memory.yaml (<= 40 cap, zero-sum eviction)
+kobean evolve promote --all
+
+# 4. Review Stage 3 zero-token graduation proposals (hits >= 10 -> codify into CLI checks)
+kobean evolve graduate
+```
+
+**3-Stage Graduation Ladder:**
+1. **Stage 1 (`.kobean/memory.yaml`):** Repo-local `schema_version: 2` rules (`<= 30`), loaded lazily via `kobean memory index` -> `list`.
+2. **Stage 2 (`~/.kobean/global-memory.yaml`):** Cross-repo patterns (`>= 2` repos, `confidence >= 0.90`), scrubbed of secrets, URLs, emails, repo paths, and `glossary:` terms.
+3. **Stage 3 (`kobean evolve graduate`):** Recurring deterministic rules (`hits >= 10`) graduate from prose into CLI code (`exec-filter`, `ignore-glob`, `shield-rule`, `ui-check`), dropping runtime prompt cost to `0` tokens.
+
+---
+
 ## 3. Power Controls & Steering
 
 | If you want to... | What to say |
@@ -248,7 +299,11 @@ Prompt (PR Architecture Delta):
 | **Document business logic & draw clean diagrams** | `"Use kb-atlas to map business workflows and generate interactive diagrams"` |
 | **Diagnose architecture cycles, god-modules & layer leaks** | `"Use kb-atlas in diagnose mode with editorial-svg style"` |
 | **Verify docs citations, git drift & SVG geometry** | Run `bunx kobean-skills atlas check --editorial` (or `--strict` in CI) |
-| **Enforce passive Context-Bill token ceiling (`<= 1,800t`)** | Run `bunx kobean-skills budget` |
+| **Enforce passive Context-Bill token ceiling (`<= 1,800t`)** | Run `bunx kobean-skills budget --cache-lint` |
+| **Switch `$450 / $900` session-boundary budget mode / ZDR** | Run `bunx kobean-skills budget mode conserve --zdr false` |
+| **Sync Claude/Codex/Gemini ignore, hooks & cache caps** | Run `bunx kobean-skills harness sync` |
+| **Run noisy tests via redacted `0700` log tee** | Run `bunx kobean-skills exec -- npm test` |
+| **Promote cross-repo learnings / graduate to 0t CLI** | Run `bunx kobean-skills evolve propose && kobean evolve graduate` |
 | **Scan rules, skills & MCPs for prompt injection / secrets** | Run `bunx kobean-skills shield --strict` |
 | **Lock protected directories across all 24 roles** | Run `bunx kobean-skills freeze add "migrations/locked/**"` |
 | **Register shared Ubiquitous Language domain nouns** | Run `bunx kobean-skills glossary add "Term" "1-line definition"` |
@@ -273,7 +328,9 @@ Prompt (PR Architecture Delta):
 
 | File / Folder | Purpose |
 | :--- | :--- |
-| `.kobean/` | Engine folder containing 10 skills, 24 role contracts, stack & diagram guides, and doctrine. |
+| `.kobean/` | Engine folder containing `doctrine-core.md` (`482t`), offline `.kobean/bin/kobean.js`, 10 skills, 24 role contracts, stack & diagram guides, and `doctrine.md`. |
+| `~/.kobean/global-memory.yaml` | Federated Stage-2 cross-repo memory (`<= 40` entries, zero-sum eviction, IP/secret-scrubbed). |
+| `~/.kobean/logs/` | `0700` private redacted `kobean exec` full logs (`0600` files, auto-purged after 60m). |
 | `docs/atlas/` | Living business-logic wiki, C4/workflow diagrams, `atlas.json` provenance manifest, and interactive HTML explainers (`kb-atlas`). |
 | `.kobean/mcp.json` | Single source of truth for Model Context Protocol (MCP) server connectors. |
 | `.mcp.json` | Claude Code MCP configuration (auto-synced from `.kobean/mcp.json`). |

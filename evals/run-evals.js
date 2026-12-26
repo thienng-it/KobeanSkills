@@ -17,11 +17,12 @@ const CLI_BIN = path.join(REPO_ROOT, 'bin', 'kobean.js');
 const CASES = JSON.parse(fs.readFileSync(path.join(__dirname, 'cases', 'core-v04-cases.json'), 'utf-8'));
 const asJson = process.argv.includes('--json');
 
-function runCli(cliArgs, cwd = REPO_ROOT) {
+function runCli(cliArgs, cwd = REPO_ROOT, extraOpts = {}) {
   const res = spawnSync(process.execPath, [CLI_BIN, ...cliArgs], {
     cwd,
+    input: extraOpts.input,
     encoding: 'utf-8',
-    env: { ...process.env, NO_COLOR: '1' }
+    env: { ...process.env, NO_COLOR: '1', ...(extraOpts.env || {}) }
   });
   return { status: res.status, stdout: res.stdout || '', stderr: res.stderr || '' };
 }
@@ -142,6 +143,54 @@ results.push({
   suite: 'ui-and-editorial-svg-gates',
   passed: slopRate >= CASES.thresholds.minUiAndAtlasSlopCatchRate,
   metric: `${slopCaught}/${CASES.uiAndAtlasSlopCases.length} planted UI/SVG defects caught (${(slopRate * 100).toFixed(0)}%)`
+});
+
+// 5. Suite 5: Cache Harness, Redacted Exec Compression & Cross-Repo Evolve Firewall (v0.5.0)
+const suite5 = withTempDir('kobean-eval-v05-home-', (homeDir) => {
+  const env = { KOBEAN_HOME: homeDir };
+  const fakeKey = 'sk-' + 'proj_' + 'EvalKey1234567890abcdefghij';
+  const script = [
+    'for (let i = 1; i <= 160; i++) console.log("ok - noisy passing step " + i + " metadata");',
+    `console.error("AssertionError: token mismatch at src/auth/jwt.ts:88 key=${fakeKey}");`,
+    'process.exit(1);'
+  ].join(' ');
+  const execRes = JSON.parse(runCli(['exec', '--max-lines', '25', '--json', '--', process.execPath, '-e', script], REPO_ROOT, { env }).stdout);
+  const fullTok = Math.ceil(Buffer.byteLength(fs.readFileSync(execRes.logPath, 'utf-8'), 'utf8') / 4);
+  const outTok = Math.max(1, Math.ceil(Buffer.byteLength(execRes.output, 'utf8') / 4));
+  const execRatio = Number((fullTok / outTok).toFixed(2));
+  const assertionKept = execRes.output.includes('AssertionError') && execRes.output.includes('src/auth/jwt.ts:88');
+  const secretRedacted = !execRes.output.includes(fakeKey) && !fs.readFileSync(execRes.logPath, 'utf-8').includes(fakeKey);
+
+  const hookBlocked = withTempDir('kobean-eval-hook-', (dir) => {
+    runCli(['init', dir], REPO_ROOT, { env });
+    runCli(['freeze', 'add', 'migrations/locked/**', dir], REPO_ROOT, { env });
+    const envBlock = runCli(['hook', 'pre-tool', dir], REPO_ROOT, { env, input: JSON.stringify({ tool_name: 'Read', tool_input: { file_path: '.env' } }) }).status === 2;
+    const freezeBlock = runCli(['hook', 'pre-tool', dir], REPO_ROOT, { env, input: JSON.stringify({ tool_name: 'Edit', tool_input: { file_path: 'migrations/locked/001.sql' } }) }).status === 2;
+    return envBlock && freezeBlock;
+  });
+
+  const leakBlocked = withTempDir('kobean-eval-evolve-a-', (rA) => withTempDir('kobean-eval-evolve-b-', (rB) => {
+    runCli(['init', rA], REPO_ROOT, { env });
+    runCli(['init', rB], REPO_ROOT, { env });
+    runCli(['glossary', 'add', 'SecretVault', 'Internal proprietary vault.', rA], REPO_ROOT, { env });
+    runCli(['memory', 'add', '--scope', 'auth', '--trigger', 'SecretVault token', '--rule', 'Wrap SecretVault calls safely.', '--confidence', '0.95', rA], REPO_ROOT, { env });
+    runCli(['memory', 'add', '--scope', 'auth', '--trigger', 'SecretVault token', '--rule', 'Wrap SecretVault calls safely.', '--confidence', '0.95', rB], REPO_ROOT, { env });
+    const prop = JSON.parse(runCli(['evolve', 'propose', '--json'], REPO_ROOT, { env }).stdout);
+    return prop.count === 0;
+  }));
+
+  return { execRatio, assertionKept, secretRedacted, hookBlocked, leakBlocked };
+});
+
+results.push({
+  suite: 'cache-harness-exec-and-evolve-firewall',
+  passed:
+    suite5.execRatio >= CASES.thresholds.minExecCompressionRatio &&
+    suite5.assertionKept &&
+    suite5.secretRedacted &&
+    suite5.hookBlocked &&
+    suite5.leakBlocked,
+  metric: `${suite5.execRatio}x exec log compression · assertions=${suite5.assertionKept ? '100%' : 'MISS'} · redacted=${suite5.secretRedacted ? 'yes' : 'NO'} · hookBlock=${suite5.hookBlocked ? '100%' : 'MISS'} · crossRepoLeak=${suite5.leakBlocked ? '0%' : 'LEAK'}`
 });
 
 const allPassed = results.every((r) => r.passed);

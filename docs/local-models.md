@@ -96,3 +96,13 @@ npx github:thienng-it/KobeanSkills pr-receipt --markdown
 1. **Plan & Threat-Model (`kb-spec`, `kb-plan`):** Use cloud `pro` (or 70B+ local) to lock `spec.md`, `glossary:`, and `.beads/` waves.
 2. **Build & Test (`kb-build`, `kb-debug`, `kb-ui`):** Run local `14B–32B` models on small, bounded `.beads/` slices backed by TDD and `kobean role verify`.
 3. **Final Gate (`kb-review`, `kb-git`):** Run offline `kobean shield`, `betterleaks`, `npm test`, and `kobean pr-receipt`, plus an optional cloud `pro` diff review before merging.
+
+---
+
+## 5. Protecting Small Local Windows (`16K–32K`) with `v0.5.0`
+
+- **Fast-Path Doctrine (`doctrine-core.md`):** Reads only `482 / 600` tokens on `Tier A / B` tasks instead of loading the entire `doctrine.md`.
+- **Loss-Aware Log Tee (`kobean exec -- <cmd>`):** Prevents `4,000`-line test or compiler dumps from overflowing `16K–32K` local context windows by storing full secret-redacted output in `0700 ~/.kobean/logs/` and returning `<= 25` high-signal lines (`27.24×` compression).
+- **Deterministic Harness (`kobean harness sync`):** Keeps MCP schemas pinned and alphabetically sorted so llama.cpp / Ollama KV caches stay warm across turns.
+- **Cloud Budget Survival Mode (`kobean budget mode survival`):** When team cloud spend nears the `$900` hard cap, keep cloud endpoints strictly for warm-cache diffs while offloading routine builds and scouts to local `14B–32B` models.
+

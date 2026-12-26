@@ -19,7 +19,6 @@ forbidden:
 tools:
   - graphify
   - read_file
-  - run_command
 doctrine:
   - graph-first-routing
   - read-only-discovery

@@ -6,10 +6,10 @@
 
 Zero npm dependencies. Strict token budgets. Verified before you ship.
 
-[![Version](https://img.shields.io/badge/version-v0.4.1-0071E3?style=flat-square)](https://github.com/thienng-it/KobeanSkills/releases/tag/v0.4.1)
+[![Version](https://img.shields.io/badge/version-v0.5.0-0071E3?style=flat-square)](https://github.com/thienng-it/KobeanSkills/releases/tag/v0.5.0)
 [![Passive Budget](https://img.shields.io/badge/passive%20budget-1%2C185%20%2F%201%2C800t-16A34A?style=flat-square)](#why-kobeanskills)
 [![Roles](https://img.shields.io/badge/roles-24%20v3%20contracts-1D1D1F?style=flat-square)](#the-organization)
-[![Tests & Evals](https://img.shields.io/badge/check-19%20tests%20%C2%B7%204%20evals-16A34A?style=flat-square)](#verification--integrity)
+[![Tests & Evals](https://img.shields.io/badge/check-27%20tests%20%C2%B7%205%20evals-16A34A?style=flat-square)](#verification--integrity)
 [![Zero Deps](https://img.shields.io/badge/dependencies-0-6E6E73?style=flat-square)](#quick-start)
 
 [**Live Docs Portal**](https://thienng-it.github.io/KobeanSkills/) · [**Quick Start**](#quick-start) · [**How It Works**](#how-it-works) · [**Example Prompts**](#just-ask-in-plain-english) · [**CLI Reference**](#cli-commands) · [**MCP Marketplace**](#universal-mcp-manager)
@@ -65,10 +65,11 @@ Most agent setups either dump 300+ bloated skills into your prompt or let one ge
 
 | Pillar | What You Get | Measured Proof |
 | :--- | :--- | :--- |
-| **Tiny Token Bill** | Strictly **10 entry skills** + 24-line always-on rules. Roles load on demand (`0t` passive tax). | **`1,185 / 1,800t`** CI-enforced cap |
-| **24 Isolated v3 Roles** | Every role declares `when_to_use`, `workspace_mode`, `reads`, `writes`, `forbidden`, and `escalates_to`. | **`0`** write-glob collisions |
-| **Self-Proving Security** | Offline `kobean shield` (prompt injection, MCP traps, secrets), `kobean freeze`, and commit-bound `kobean pr-receipt`. | **`5/5`** attack recall · **`0`** FPs |
-| **Smarter Memory** | Shared domain `glossary:` + 2-tier `kobean memory index` -> `list` (`<= 30` scoped rules). | **`3.65×`** token compression |
+| **Tiny Token Bill** | Strictly **10 entry skills** + 24-line rules + `482t` `doctrine-core.md` fast-path. Roles load on demand (`0t` passive tax). | **`1,185 / 1,800t`** CI-enforced cap |
+| **Cache-Safe Harness** | `kobean harness sync` wires deferred MCP (`ENABLE_TOOL_SEARCH=auto`), sorted/pinned configs, Codex `24h`/ZDR retention & `0700` redacted `kobean exec`. | **`27.24×`** noisy log compression |
+| **24 Isolated v3 Roles** | Every role declares `when_to_use`, `workspace_mode`, `reads`, `writes`, `forbidden`, `escalates_to`; `explorer` is shell-quarantined. | **`0`** write-glob collisions |
+| **Self-Proving Security** | `kobean hook pre-tool` (`exit 2`), offline `kobean shield` (injection, `@latest`, MCP traps, secrets), `freeze`, and `pr-receipt`. | **`6/6`** attack recall · **`0`** FPs |
+| **Federated Memory** | Domain `glossary:` + 2-tier `memory index` + `kobean evolve` (`>= 2`-repo IP firewall, zero-token graduation). | **`3.65×`** index compression · **`0%`** leak |
 | **Minimalist UI & Atlas** | Domain-driven `DESIGN.md`, `kobean ui check`, Computed DOM Finish Gate, and `ATLAS-SVG` editorial linting. | **`4/4`** UI/SVG defect catch |
 | **Multi-Host Native** | One source of truth for **Antigravity, Gemini CLI, Claude Code, and Codex**—plus opt-in `kobean roles export` & `kobean mcp sync`. | **`0`** runtime npm dependencies |
 
@@ -189,23 +190,29 @@ bunx github:thienng-it/KobeanSkills mcp sync             # Re-sync anytime
 The most-used commands fit on one screen:
 
 ```bash
-kobean init [--upgrade] [--persona <p>]   # Scaffold or safely upgrade .kobean/
-kobean status                             # 1-screen project compass & next step
-kobean role verify <role>                 # Enforce freeze -> forbidden -> writes on git diff
-kobean shield [--strict]                  # Scan for prompt injection, MCP traps & secrets
-kobean budget                             # Verify passive token ceiling (<= 1,800t)
+kobean init [--upgrade] [--harness]       # Scaffold .kobean/ (+ optional multi-CLI harness)
+kobean harness sync                       # Wire Claude/Codex/Gemini ignore, hooks, search & cache caps
+kobean exec -- <cmd>                      # Secret-redacted 0700 log tee (<= 25 diagnostic lines)
+kobean budget [--cache-lint | mode <m>]   # Enforce 1,800t cap, cache hygiene & $450/$900 budget zone
+kobean shield [--strict]                  # Scan injection, @latest MCPs, pipe-to-shell & secrets
+kobean evolve status|propose|graduate     # Cross-repo learning & zero-token code graduation
 kobean pr-receipt --markdown              # Generate commit-bound PR evidence receipt
 ```
 
 <details>
-<summary><strong>Full CLI Command Reference (31 Commands)</strong></summary>
+<summary><strong>Full CLI Command Reference (36 Commands)</strong></summary>
 
 | Command | Purpose |
 | :--- | :--- |
-| `kobean init [--upgrade] [--persona <p>]` | Auto-detect stack into `.kobean/project.yaml`, preserve local files, wire all agents. |
-| `kobean status` | Show stack, persona, Beads queue, memory count, and next step. |
-| `kobean budget [--max-passive 1800]` | Enforce passive Context-Bill cap across `AGENTS.md` + 10 skill frontmatters. |
-| `kobean shield [--strict]` | Offline AgentShield scanner (bidi/injection, MCP pipe-to-shell, hardcoded secrets). |
+| `kobean init [--upgrade] [--harness] [--persona <p>]` | Auto-detect stack into `.kobean/project.yaml`, copy `.kobean/bin/kobean.js`, preserve local files, wire all agents. |
+| `kobean status` | Show stack, budget zone/ZDR, `mcpSchemaHash`, Beads queue, memory count, and next step. |
+| `kobean budget [--max-passive 1800] [--cache-lint]` | Enforce passive cap, `<= 600t` `doctrine-core.md`, and KV-cache prefix hygiene (`CACHE-001..003`). |
+| `kobean budget mode [normal\|conserve\|survival]` | Switch `$450 / $900` session-boundary budget mode and `--zdr true\|false` cache policy. |
+| `kobean harness <sync\|status>` | Sync `.claudeignore`, `.geminiignore`, `.claude/settings.json`, `.codex/config.toml`, `.gemini/settings.json`. |
+| `kobean hook pre-tool [--role <r>]` | Deterministic `PreToolUse` guard (`exit 2` blocks `.env`, `freeze:`, self-mod, `rm -rf`). |
+| `kobean exec [--max-lines 25] -- <cmd...>` | Redact secrets, save full log (`0700`/`0600`), return `<= 25` high-signal assertion/stack lines. |
+| `kobean evolve <status\|propose\|promote\|graduate>` | Federated `>= 2`-repo memory promotion (`<= 40` zero-sum cap) & Stage 3 zero-token graduation. |
+| `kobean shield [--strict]` | Offline AgentShield scanner (bidi/injection, MCP pipe-to-shell, `@latest`, hardcoded secrets). |
 | `kobean freeze <list\|add\|remove> [glob]` | Manage immutable `freeze:` globs overriding all 24 roles. |
 | `kobean glossary <list\|add\|remove>` | Manage Ubiquitous Language domain nouns in `.kobean/project.yaml`. |
 | `kobean pr-receipt [--base <ref>]` | Generate commit-bound `HEAD` SHA + SHA-256 `inputHash` PR evidence table. |
@@ -230,7 +237,7 @@ kobean pr-receipt --markdown              # Generate commit-bound PR evidence re
 Every change in this repository is verified offline with zero external runtime dependencies:
 
 ```bash
-# Run full CI gate: lint (v3 roles + glob overlap + budget + shield) + 19 tests + 4 evals
+# Run full CI gate: lint (v3 roles + glob overlap + budget + shield) + 27 tests + 5 evals
 npm run check
 
 # Generate a commit-bound PR Evidence Receipt
@@ -245,14 +252,15 @@ betterleaks dir . -v
 
 ```text
 KobeanSkills/
-├── bin/kobean.js         # Zero-dep Node CLI (31 commands, 48 MCP presets, native role exporter)
-├── rules/AGENTS.md       # Always-on engineering rules (24 lines, ~550 tokens)
+├── bin/kobean.js         # Zero-dep Node CLI (36 commands, 48 pinned MCPs, harness/hook/exec/evolve)
+├── doctrine-core.md      # Fast-path binding doctrine (482 / 600 tokens) for Tier A/B turns
+├── rules/AGENTS.md       # Always-on engineering rules (24 lines, 550 tokens)
 ├── skills/kb-*/SKILL.md  # Strictly 10 progressive-disclosure entry skills (<= 1,800t total)
 ├── roles/*.yaml          # 24 specialist v3 role contracts (0 glob collisions, 0 passive tokens)
 ├── references/           # Curated checklists (OWASP, WCAG, UI/DOM, Atlas SVG) & stack guides
 ├── templates/            # Dual-Layer spec/plan, DESIGN.md, project.yaml v2, memory.yaml v2
-├── tests/                # 19 zero-dep node:test unit & integration suites
-├── evals/                # Empirical scorecard (Context-Bill, Shield, Freeze, UI/SVG)
+├── tests/                # 27 zero-dep node:test unit & integration suites
+├── evals/                # Empirical scorecard (Context-Bill, Shield, Freeze, UI/SVG, Harness/Evolve)
 ├── docs/                 # Apple-style GitHub Pages portal (docs/index.html), Atlas & ADRs
 ├── scripts/              # Portable global installer (install.sh) & CI linter (lint.sh)
 ├── doctrine.md           # Binding precedence, ASD-STE100, Surgical-Diff, GSD Waves & gates
